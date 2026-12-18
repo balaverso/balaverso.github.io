@@ -1,4 +1,4 @@
-# balaverso.github.io
+# Rumo Financeiro · por Balajhones
 
 Página inicial: **Monitor de Mercado**, um painel educacional sobre o mercado financeiro brasileiro.
 

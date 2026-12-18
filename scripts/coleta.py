@@ -28,7 +28,7 @@ import requests
 
 BRT = ZoneInfo("America/Sao_Paulo")
 AGORA = datetime.now(BRT)
-UA = {"User-Agent": "Mozilla/5.0 (Monitor de Mercado educacional; +https://balaverso.github.io/)"}
+UA = {"User-Agent": "Mozilla/5.0 (Monitor de Mercado educacional; +https://balajhones.github.io/)"}
 SAIDA = os.path.join(os.path.dirname(__file__), "..", "dados", "mercado.json")
 ERROS: list[str] = []
 
