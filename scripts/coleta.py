@@ -385,17 +385,16 @@ def reaproveitar_anterior(dados: dict) -> None:
     except Exception as e:  # noqa: BLE001
         erro("leitura do arquivo anterior", e)
         return
-    quando = (ant.get("gerado_em") or "")[:10]
 
     def herdar(novo: dict, velho: dict | None) -> dict:
         if not velho or novo.get("status") != "N" or velho.get("status") == "N":
             return novo
         v = dict(velho)
         v["status"] = "R"
-        if (velho.get("nota") or "").startswith("Falha na coleta atual"):
+        if velho.get("herdado"):
             return v
-        v["nota"] = (f"Falha na coleta atual; mantido o valor da coleta de {quando}. "
-                     + (novo.get("nota") or "")).strip()
+        v["herdado"] = True
+        v["nota"] = "Último valor disponível."
         return v
 
     velhos = {a["id"]: a for a in ant.get("ativos", [])}

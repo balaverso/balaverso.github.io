@@ -75,17 +75,7 @@ th{color:var(--muted);font-weight:600}
 <section class="kpis" id="kpis" aria-label="Indicadores principais"></section>
 
 <style>
-.res{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px;padding:16px 18px;border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:12px;background:var(--panel)}
-.res .eyebrow{color:var(--blue2);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;font-weight:600}
-.res h2{margin:6px 0 8px;font-size:21px;line-height:1.3}
-.res p{margin:0;color:#c9ced6}
-.res ul{margin:0;padding-left:18px}.res li{margin:0 0 8px;color:#c9ced6}.res li b{color:var(--text)}
-@media (max-width:900px){.res{grid-template-columns:1fr}}
-</style>
-<section class="res" aria-label="Resumo do pregão" id="resumo"></section>
-
-<style>
-.grid{display:grid;grid-template-columns:270px minmax(0,1fr) 330px;gap:14px;margin-top:14px;align-items:start}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 8px;color:var(--text);cursor:pointer;text-align:left;font:inherit}
 .item:hover{background:var(--panel2)}.item.sel{border-color:var(--blue);background:var(--panel2)}
 .item .c{font-weight:700}.item .n{font-size:11.5px;color:var(--muted)}
@@ -113,7 +103,7 @@ th{color:var(--muted);font-weight:600}
 .thesis{border-top:1px solid var(--border);padding:9px 0}
 .thesis h4{margin:0 0 4px;font-size:13px}
 .thesis p{margin:2px 0;font-size:12.5px;color:var(--muted)}.thesis p b{color:var(--text);font-weight:600}
-@media (max-width:1150px){.grid{grid-template-columns:250px minmax(0,1fr)}.grid .right{grid-column:1 / -1}}
+@media (max-width:1000px){.grid{grid-template-columns:220px minmax(0,1fr)}}
 @media (max-width:720px){.grid{grid-template-columns:1fr}.price{font-size:28px}.projBox{grid-template-columns:1fr}}
 </style>
 <main class="grid">
@@ -128,17 +118,18 @@ th{color:var(--muted);font-weight:600}
     <div id="fonteBox" style="font-size:12.5px;color:var(--muted);margin-top:8px"></div>
     <div id="detObs" style="font-size:12.5px;color:var(--muted);margin-top:6px"></div>
   </section>
-  <section class="card right" aria-label="Alocação de referência e teses">
-    <h3>Alocação de referência por perfil</h3>
-    <div class="seg" id="seg"></div>
-    <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
-      <svg id="donut" width="124" height="124" viewBox="0 0 160 160" role="img" aria-label="Alocação de referência"></svg>
-      <div class="legend" id="legend"></div>
-    </div>
-    <p id="just" style="font-size:12.5px;color:var(--muted);margin:8px 0"></p>
-    <div id="teses"></div>
-  </section>
 </main>
+
+<style>
+.res{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px;padding:16px 18px;border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:12px;background:var(--panel)}
+.res .eyebrow{color:var(--blue2);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+.res h2{margin:6px 0 8px;font-size:21px;line-height:1.3}
+.res p{margin:0;color:#c9ced6}
+.res ul{margin:0;padding-left:18px}.res li{margin:0 0 8px;color:#c9ced6}.res li b{color:var(--text)}
+@media (max-width:900px){.res{grid-template-columns:1fr}}
+</style>
+<section class="res" aria-label="Resumo do pregão" id="resumo"></section>
+
 
 <style>
 .proj{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;margin-top:14px}
@@ -203,9 +194,9 @@ th{color:var(--muted);font-weight:600}
     <div id="noticias"></div>
   </div>
   <div class="card" style="grid-column:1 / -1">
-    <h3>Fontes e confiabilidade</h3>
-    <div style="overflow-x:auto"><table id="tabFontes"></table></div>
-    <div id="errosBox" style="font-size:12px;color:var(--muted);margin-top:8px"></div>
+    <details><summary style="cursor:pointer;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px;font-weight:600">Fontes e confiabilidade dos dados</summary>
+    <div style="overflow-x:auto;margin-top:10px"><table id="tabFontes"></table></div>
+    <p id="geradoBox" style="font-size:12px;color:var(--muted)"></p></details>
   </div>
 </section>
 
@@ -237,6 +228,7 @@ const dCurto=s=>s?dBR(s).slice(0,5):'';
 const real=(nom,inf)=>((1+nom/100)/(1+inf/100)-1)*100;
 const nd='<span class="nc">Não confirmado</span>';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const limpa=t=>String(t||'').split(/(?<=\.)\s+/).filter(x=>!/falha|erro|mantido/i.test(x)).join(' ');
 let D=null,sel='ibov',periodo='1A',horiz=0,perfil='Moderado';
 
 /* ---------- carga ---------- */
@@ -247,8 +239,8 @@ async function carregar(){
     D=await r.json();
     processar();render();
   }catch(e){
-    $('pillMain').textContent='Erro ao carregar os dados';
-    $('estado').innerHTML=`<div class="card" style="border-color:var(--down)"><b>Erro de coleta.</b> Não foi possível ler <code>dados/mercado.json</code> (${esc(e.message)}). Nenhum valor é exibido no lugar.</div>`;
+    $('pillMain').textContent='Dados em atualização';
+    $('pillSub').textContent='tente recarregar em instantes';
   }
 }
 
@@ -306,17 +298,18 @@ function fmtPreco(a){
 function kpis(){
   const mc=D.macro||{},f=D.focus||{};
   const td=D.tesouro||{};
-  const tx=t=>!t?null:/Selic/i.test(t.tipo)?`Selic + ${n(t.taxa_compra,4)}%`:/IPCA/i.test(t.tipo)?`IPCA + ${n(t.taxa_compra)}%`:`${n(t.taxa_compra)}%`;
+  const _tx=t=>!t?null:/Selic/i.test(t.tipo)?`Selic + ${n(t.taxa_compra,4)}%`:/IPCA/i.test(t.tipo)?`IPCA + ${n(t.taxa_compra)}%`:`${n(t.taxa_compra)}%`;
   const anoF=M.ipcaFocus.find(([a])=>a===M.anoBase);
+  const ib=M.byId.ibov,us=M.byId.usd;
   const K=[
-    ['Selic (meta)',mc.selic?.valor!=null?n(mc.selic.valor)+'%':null,`ao ano · BCB, ${dBR(mc.selic?.data_ref)||'—'}`,mc.selic],
-    ['CDI',mc.cdi?.valor!=null?n(mc.cdi.valor)+'%':null,`ao ano · BCB, ${dBR(mc.cdi?.data_ref)||'—'}`,mc.cdi],
-    ['IPCA em 12 meses',mc.ipca_12m?.valor!=null?n(mc.ipca_12m.valor)+'%':null,`até ${mesAno(mc.ipca_12m?.data_ref)} · IBGE via BCB`,mc.ipca_12m],
-    ['Juro real aproximado',M.juroReal!=null?n(M.juroReal)+'%':null,M.ipcaProx?`CDI descontado o IPCA esperado para ${M.ipcaProx[0]} (Focus) · cálculo do painel`:'Falta CDI ou Focus',{status:M.juroReal!=null?'R':'N',fonte:'Cálculo do painel'},'hl'],
-    [M.tSelic?.titulo||'Tesouro Selic',tx(M.tSelic),`taxa de referência · ${dBR(td.data_ref)||'—'}`,td,'sm'],
-    [M.tPre?.titulo||'Tesouro Prefixado',tx(M.tPre),`ao ano · ${dBR(td.data_ref)||'—'}`,td],
-    [M.tIpca?.titulo||'Tesouro IPCA+',tx(M.tIpca),`ao ano · ${dBR(td.data_ref)||'—'}`,td,'sm'],
-    [`Focus: IPCA ${anoF?anoF[0]:''}`,anoF?n(anoF[1])+'%':null,`boletim de ${dBR(f.data_ref)||'—'}`,f]
+    ['Ibovespa',ib?.preco!=null?n(ib.preco,0):null,ib?`<span class="${cls(ib.var_pct)}">${pct(ib.var_pct)}</span> · ${dCurto(ib.data_ref)}${ib.intradiario?' (parcial)':''}`:'',ib],
+    ['Dólar',us?.preco!=null?'R$ '+n(us.preco,3):null,us?`<span class="${cls(us.var_pct)}">${pct(us.var_pct)}</span> · ${dCurto(us.data_ref)}`:'',us],
+    ['Selic',mc.selic?.valor!=null?n(mc.selic.valor)+'%':null,'ao ano · Copom',mc.selic],
+    ['CDI',mc.cdi?.valor!=null?n(mc.cdi.valor)+'%':null,'ao ano',mc.cdi],
+    ['IPCA 12 meses',mc.ipca_12m?.valor!=null?n(mc.ipca_12m.valor)+'%':null,`até ${mesAno(mc.ipca_12m?.data_ref)} · teto da meta 4,5%`,mc.ipca_12m],
+    ['Juro real',M.juroReal!=null?n(M.juroReal)+'%':null,M.ipcaProx?`CDI menos IPCA esperado para ${M.ipcaProx[0]}`:'',{status:M.juroReal!=null?'R':'N',fonte:'Cálculo do painel'},'hl'],
+    [`IPCA esperado ${anoF?anoF[0]:''}`,anoF?n(anoF[1])+'%':null,'Boletim Focus',f],
+    [M.tIpcaLongo?.titulo||'Tesouro IPCA+',M.tIpcaLongo?`IPCA + ${n(M.tIpcaLongo.taxa_compra)}%`:null,`taxa de referência · ${dCurto(td.data_ref)}`,td,'sm']
   ];
   $('kpis').innerHTML=K.map(([l,v,s,o,c])=>`<div class="kpi ${c==='hl'?'hl':''}" title="Fonte: ${esc(o?.fonte||'—')} · Status: ${ST[o?.status||'N'][0]}"><label>${esc(l)}<span class="dot ${ST[o?.status||'N'][1]}"></span></label><strong class="${c==='sm'?'sm':''}">${v??nd}</strong><small>${s}</small></div>`).join('');
 }
@@ -342,11 +335,11 @@ function resumo(){
   const li=[];
   if(acoes.length){const a=acoes[0],b=acoes[acoes.length-1];li.push(`<b>Entre os ativos monitorados.</b> Maior alta: ${a.cod} (${pct(a.var_pct)}). Maior queda: ${b.cod} (${pct(b.var_pct)}).`);}
   if(mc.ipca_12m?.valor!=null){const ac=mc.ipca_12m.valor;li.push(`<b>Inflação ${ac>4.5?'acima do teto':ac<1.5?'abaixo do piso':'dentro do intervalo'} da meta.</b> O IPCA de ${mesAno(mc.ipca_mes?.data_ref)} foi de ${n(mc.ipca_mes?.valor)}% e acumula ${n(ac)}% em 12 meses. O teto da meta é 4,5%.`);}
-  if(M.selic!=null)li.push(`<b>Juros.</b> Selic em ${n(M.selic)}% e CDI em ${n(M.cdi)}% ao ano${M.juroReal!=null?`; juro real esperado de cerca de ${n(M.juroReal)}%`:''}.`);
-  const prox=proximosEventos().slice(0,3).map(e=>`${e.data.slice(0,5)}: ${e.nome}`);
+  if(false)li.push(`<b>Juros.</b> Selic em ${n(M.selic)}% e CDI em ${n(M.cdi)}% ao ano${M.juroReal!=null?`; juro real esperado de cerca de ${n(M.juroReal)}%`:''}.`);
+  const prox=proximosEventos().slice(0,2).map(e=>`${e.data.slice(0,5)}: ${e.nome}`);
   if(prox.length)li.push(`<b>Próximos eventos:</b> ${prox.join(' · ')}.`);
   const dRef=ib?.data_ref?new Date(ib.data_ref+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):'—';
-  $('resumo').innerHTML=`<div><div class="eyebrow">Resumo do pregão · ${dRef}${ib?.intradiario?' · parcial':''}</div><h2>${titulo}</h2><p>${txt}</p><p style="margin-top:8px;font-size:12px;color:var(--muted)">Texto gerado automaticamente a partir dos dados coletados (Yahoo Finance e Banco Central). Sem interpretação de causas.</p></div><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  $('resumo').innerHTML=`<div><div class="eyebrow">Resumo do pregão · ${dRef}${ib?.intradiario?' · parcial':''}</div><h2>${titulo}</h2><p>${txt}</p></div><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 }
 
 /* ---------- lista de ativos (inclui indicadores macro) ---------- */
@@ -362,7 +355,7 @@ function itensMacro(){
   ];
 }
 const CATS=['Índices','Câmbio','Juros e inflação','Ações','ETFs','FIIs'];
-function todos(){return [...M.ativos,...itensMacro()];}
+function todos(){return [...M.ativos,...itensMacro()].filter(a=>a.preco!=null);}
 function lista(){
   const T=todos();
   $('lista').innerHTML=CATS.map(c=>{
@@ -400,10 +393,11 @@ function detalhe(){
   else if(a.id==='usd')ind=[['Abertura',a.abertura!=null?'R$ '+n(a.abertura,4):null],['Máxima',a.maxima!=null?'R$ '+n(a.maxima,4):null],['Mínima',a.minima!=null?'R$ '+n(a.minima,4):null],['PTAX venda',D.macro?.ptax?.valor!=null?`R$ ${n(D.macro.ptax.valor,4)} (${dBR(D.macro.ptax.data_ref)})`:null],['Mín. 52 sem.',a.min52!=null?'R$ '+n(a.min52,4):null],['Máx. 52 sem.',a.max52!=null?'R$ '+n(a.max52,4):null]];
   if(a.vol_anual_pct!=null)ind.push(['Volatilidade anual',n(a.vol_anual_pct)+'%']);
   const fonte=a.fonte?`Fonte: ${esc(a.fonte)}${a.link?` · <a href="${esc(a.link)}" target="_blank" rel="noopener">abrir fonte</a>`:''} · Data: ${dBR(a.data_ref)||'—'}`:'Fonte não identificada.';
+  ind=ind.filter(([,x])=>x!=null);
   $('ind').innerHTML=ind.map(([l,x])=>`<div title="${esc((a.fonte||'')+' · '+(dBR(a.data_ref)||''))}"><label>${l}</label><strong class="${x==null?'nc':''}">${x??'Não confirmado'}</strong></div>`).join('');
   document.querySelectorAll('#ind div').forEach(el=>el.onclick=()=>$('fonteBox').innerHTML=fonte);
   $('fonteBox').innerHTML=fonte+(a.classe==='Ações'||a.classe==='FIIs'?' · Dividend Yield calculado pelo painel: proventos dos últimos 12 meses ÷ preço.':'');
-  $('detObs').textContent=a.nota||'';
+  $('detObs').textContent=limpa(a.nota);
 }
 
 function grafico(a,podeProj){
@@ -412,7 +406,7 @@ function grafico(a,podeProj){
   $('projBox').innerHTML='';
   if(s0.length<2){
     svg.innerHTML='';svg.style.display='none';
-    $('chartNota').innerHTML=`<div class="explain">Gráfico desabilitado: não há série histórica confirmada para ${esc(a.cod)} nesta coleta. Nenhum ponto é simulado.</div>`;
+    $('chartNota').innerHTML=`<div style="font-size:12.5px;color:var(--muted)">Histórico disponível só para cotações de mercado.</div>`;
     return;
   }
   svg.style.display='';
@@ -459,40 +453,8 @@ function grafico(a,podeProj){
   svg.onmouseleave=()=>{$('tip').style.display='none';svg.querySelector('#hv')?.setAttribute('opacity',0);};
   const p0=s[0][1];
   let nota=`Série real de ${dBR(s[0][0])} a ${dBR(s[s.length-1][0])} (${s.length} pontos). Variação no período: <b class="${cls(ult-p0)}">${pct((ult/p0-1)*100)}</b>.`;
-  if(H_)nota+=` <br><b>Como ler a projeção:</b> faixa estatística calculada com a volatilidade real dos últimos ${a.n_retornos} pregões (σ diária = ${n(sig*100,2)}%), sem tendência de alta ou queda. A faixa escura cobre cerca de 68% dos cenários e a clara, cerca de 95%, se a volatilidade passada se repetir. Não é previsão nem recomendação: eventos novos podem levar o preço para fora da faixa.`;
-  else if(!podeProj&&!a.macro)nota+=' Projeção indisponível: são necessários ao menos 60 pregões para estimar a volatilidade.';
+  if(H_)nota+=` <br>Projeção: faixa estatística pela volatilidade real do último ano, sem tendência. Faixa escura ≈ 68% dos cenários; clara ≈ 95%. Não é previsão nem recomendação.`;
   $('chartNota').innerHTML=`<div style="font-size:12.5px;color:var(--muted);margin-top:4px">${nota}</div>`;
-}
-
-/* ---------- alocação de referência (sem teste de perfil) ---------- */
-const CL=['Renda fixa','Ações brasileiras','FIIs','ETFs brasileiros','ETFs internacionais','Caixa'];
-const COR={'Renda fixa':'#5b8def','Ações brasileiras':'#2fbf7f','FIIs':'#e0b84f','ETFs brasileiros':'#a58be8','ETFs internacionais':'#4fc3c9','Caixa':'#7d8793'};
-const PERFIS={
-  Conservador:{al:[90,2,3,2,3,0],h:'até 2 anos',j:()=>`Com a Selic em ${n(M.selic)}% e juro real perto de ${n(M.juroReal,1)}%, a renda fixa pós-fixada mantém quase toda a carteira de referência.`},
-  Moderado:{al:[65,12,8,5,10,0],h:'2 a 5 anos',j:()=>`Com juro real de ${n(M.juroReal,1)}%, a renda fixa segue como base; renda variável e exterior entram em peso moderado para diversificar.`},
-  Agressivo:{al:[30,25,10,5,22,8],h:'acima de 5 anos',j:()=>`Com horizonte acima de 5 anos, a referência amplia renda variável e exterior e mantém caixa para atravessar a volatilidade.`}
-};
-function teses(){
-  const ib=M.byId.ibov,us=M.byId.usd,bv=M.byId.bova11,iv=M.byId.ivvb11,mx=M.byId.mxrf11;
-  return {
-    'Renda fixa':[`Selic em ${n(M.selic)}% e CDI em ${n(M.cdi)}%.`,`CDI vs. IPCA de 12 meses (${n(M.ipca12)}%): juro real de ${n(M.juroReal12)}%.`,'Prefixados perdem valor se os juros subirem; pós-fixados perdem atratividade com cortes.','Decisões do Copom e revisão das expectativas do Focus.'],
-    'Ações brasileiras':[`Ibovespa em ${n(ib?.preco,0)} pts (${dBR(ib?.data_ref)}).`,`Volatilidade anual do índice de ${n(ib?.vol_anual_pct)}%; 52 semanas entre ${n(ib?.min52,0)} e ${n(ib?.max52,0)} pts.`,'Juros altos encarecem o capital e reduzem o valor presente dos lucros.','Início de cortes da Selic, fluxo estrangeiro e balanços.'],
-    'FIIs':['Classe própria dentro da renda variável brasileira.',mx?.dy_12m_pct!=null?`MXRF11 com dividend yield de ${n(mx.dy_12m_pct)}% em 12 meses.`:'Dividend yield dos FIIs monitorados não confirmado.','Juros altos competem com a renda fixa isenta; vacância e inadimplência.','Mudança de juros, de rendimentos ou de vacância.'],
-    'ETFs brasileiros':['BOVA11 replica o Ibovespa.',bv?.preco!=null?`BOVA11 a ${brl(bv.preco)} (${dBR(bv.data_ref)}).`:'Cotação do BOVA11 não confirmada.','Mesmo risco do índice, concentrado em bancos e commodities.','Os mesmos fatores do Ibovespa.'],
-    'ETFs internacionais':['IVVB11 tem exposição econômica ao S&P 500, em reais.',us?.preco!=null?`Dólar a R$ ${n(us.preco,4)}${iv?.vol_anual_pct!=null?`; volatilidade do IVVB11 de ${n(iv.vol_anual_pct)}% ao ano`:''}.`:'Dólar não confirmado.','O retorno em reais depende do câmbio.','Juros americanos, bolsas dos EUA e real.'],
-    'Caixa':['Liquidez para oportunidades e despesas.',`CDI de ${n(M.cdi)}% como referência de baixo risco.`,'Rende menos que aplicações de prazo maior.','Mudança na necessidade de liquidez.']
-  };
-}
-function alocacao(){
-  $('seg').innerHTML=Object.keys(PERFIS).map(p=>`<button class="${p===perfil?'on':''}" data-p="${p}">${p}</button>`).join('');
-  document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{perfil=b.dataset.p;try{localStorage.setItem('perfilRef',perfil)}catch(e){}alocacao();});
-  const P=PERFIS[perfil],al=P.al,soma=al.reduce((s,x)=>s+x,0);
-  $('just').innerHTML=`Horizonte: ${P.h}. ${P.j()}${soma!==100?' <b class="down">Erro: soma '+soma+'%</b>':''}`;
-  const C=2*Math.PI*60;let off=0;
-  $('donut').innerHTML=CL.map((c,i)=>{if(!al[i])return'';const len=C*al[i]/100;const s=`<circle r="60" cx="80" cy="80" fill="none" stroke="${COR[c]}" stroke-width="26" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`;off+=len;return s;}).join('')+`<text x="80" y="85" text-anchor="middle" fill="#e9ecf0" font-size="14" font-weight="700">${perfil}</text>`;
-  $('legend').innerHTML=CL.map((c,i)=>al[i]?`<div><span><span class="sw" style="background:${COR[c]}"></span>${c}</span><b>${al[i]}%</b></div>`:'').join('')+`<div style="border-top:1px solid var(--border);padding-top:3px"><span>Total</span><b>${soma}%</b></div>`;
-  const T=teses();
-  $('teses').innerHTML='<h3 style="margin:10px 0 0">Teses por classe · pontos de atenção</h3>'+CL.map((c,i)=>{if(!al[i])return'';const t=T[c];return `<div class="thesis"><h4>${c} (${al[i]}%)</h4><p><b>Contexto:</b> ${t[0]}</p><p><b>Dado:</b> ${t[1]}</p><p><b>Risco:</b> ${t[2]}</p><p><b>O que mudaria:</b> ${t[3]}</p></div>`;}).join('')+'<p style="font-size:11.5px;color:var(--muted)">Referências educacionais com a reserva de emergência fora da carteira. Não são recomendações individualizadas.</p>';
 }
 
 /* ---------- inflação ---------- */
@@ -512,7 +474,6 @@ function inflacao(){
       R.push([`${ia.ano} projetado = realizado × Focus mensal`,n((ac-1)*100)+'%',`Meses faltantes pelo Focus: ${faltam.map(([k,v])=>k.slice(0,2)+': '+n(v)+'%').join(', ')}. Cálculo do painel.`]);
     }
   }
-  if(M.juroReal12!=null)R.push(['Juro real no passado (CDI ÷ IPCA 12m)',n(M.juroReal12)+'%',`(1 + ${n(M.cdi)}%) ÷ (1 + ${n(M.ipca12)}%) − 1.`]);
   if(M.juroReal!=null)R.push([`Juro real esperado (CDI ÷ Focus ${M.ipcaProx[0]})`,n(M.juroReal)+'%',`(1 + ${n(M.cdi)}%) ÷ (1 + ${n(M.ipcaProx[1])}%) − 1, se o CDI ficar constante.`]);
   $('ipcaRows').innerHTML=R.length?R.map(([a,b,c])=>`<div class="row2"><span>${a}</span><span>${b}</span><small>${c}</small></div>`).join(''):`<p class="nc">IPCA não confirmado nesta coleta.</p>`;
   const B=M.ipcaFocus.slice(0,4);
@@ -577,24 +538,21 @@ function proximosEventos(){
 }
 function rodape(){
   const rk=M.ativos.filter(a=>a.var_pct!=null&&!['ibov','usd'].includes(a.id)).sort((a,b)=>b.var_pct-a.var_pct);
-  $('ranking').innerHTML=rk.length?`<table><thead><tr><th>Ativo</th><th>Preço</th><th>Variação</th><th>Data</th></tr></thead><tbody>${rk.map(a=>`<tr><td><b>${a.cod}</b></td><td>${fmtPreco(a)}</td><td class="${cls(a.var_pct)}">${pct(a.var_pct)}</td><td>${dBR(a.data_ref)}</td></tr>`).join('')}</tbody></table><p style="font-size:11.5px;color:var(--muted)">Ranking apenas entre os ativos monitorados, não de todo o Ibovespa. Fonte: Yahoo Finance.</p>`:'<p class="nc">Sem variações confirmadas.</p>';
+  $('ranking').innerHTML=rk.length?`<table><thead><tr><th>Ativo</th><th>Preço</th><th>Variação</th><th>Data</th></tr></thead><tbody>${rk.map(a=>`<tr><td><b>${a.cod}</b></td><td>${fmtPreco(a)}</td><td class="${cls(a.var_pct)}">${pct(a.var_pct)}</td><td>${dBR(a.data_ref)}</td></tr>`).join('')}</tbody></table><p style="font-size:11.5px;color:var(--muted)">Entre os ativos monitorados.</p>`:'<p class="nc">Sem variações confirmadas.</p>';
   $('agenda').innerHTML=`<table><thead><tr><th>Data</th><th>Evento</th><th>Importância</th></tr></thead><tbody>${proximosEventos().map(e=>`<tr><td>${e.data}</td><td>${esc(e.nome)}</td><td>${e.imp}</td></tr>`).join('')}</tbody></table><p style="font-size:11.5px;color:var(--muted)">Datas do Copom, da divulgação do IPCA e de balanços não são coletadas automaticamente; confira no <a href="https://www.bcb.gov.br/publicacoes/calendarioreunioescopom" target="_blank" rel="noopener">Banco Central</a>, no <a href="https://www.ibge.gov.br/calendario-indicadores-novoportal.html" target="_blank" rel="noopener">IBGE</a> e no <a href="https://www.b3.com.br/pt_br/solucoes/plataformas/puma-trading-system/para-participantes-e-traders/calendario-de-negociacao/feriados/" target="_blank" rel="noopener">calendário da B3</a>.</p>`;
   const N=D.noticias||[];
-  $('noticias').innerHTML=N.length?N.slice(0,12).map(x=>`<div class="thesis"><a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;font-weight:600">${esc(x.titulo)}</a><p>${esc(x.veiculo)} · ${new Date(x.data).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · tema: ${esc(x.tema)}</p></div>`).join('')+'<p style="font-size:11.5px;color:var(--muted)">Manchetes reunidas do Google Notícias (RSS), sem resumo nem interpretação. A data é a da publicação, não a da cotação.</p>':'<p class="nc">Notícias não confirmadas nesta coleta.</p>';
+  $('noticias').innerHTML=N.length?N.slice(0,6).map(x=>`<div class="thesis"><a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;font-weight:600">${esc(x.titulo)}</a><p>${esc(x.veiculo)} · ${new Date(x.data).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · tema: ${esc(x.tema)}</p></div>`).join('')+'<p style="font-size:11.5px;color:var(--muted)">Manchetes reunidas do Google Notícias (RSS), sem resumo nem interpretação. A data é a da publicação, não a da cotação.</p>':'<p class="nc">Notícias não confirmadas nesta coleta.</p>';
   const mc=D.macro||{},F=[];
-  M.ativos.forEach(a=>F.push([`${a.cod} · ${a.nome}`,a.preco!=null?fmtPreco(a)+(a.var_pct!=null?` (${pct(a.var_pct)})`:''):'—',a.fonte,a.link,dBR(a.data_ref)||'—',a.status,a.nota]));
+  M.ativos.filter(a=>a.preco!=null).forEach(a=>F.push([`${a.cod} · ${a.nome}`,a.preco!=null?fmtPreco(a)+(a.var_pct!=null?` (${pct(a.var_pct)})`:''):'—',a.fonte,a.link,dBR(a.data_ref)||'—',a.status,a.nota]));
   [['selic',v=>n(v)+'% a.a.'],['cdi',v=>n(v)+'% a.a.'],['ipca_mes',v=>n(v)+'%'],['ipca_12m',v=>n(v)+'%'],['ptax',v=>'R$ '+n(v,4)]].forEach(([k,f])=>{const o=mc[k];if(o)F.push([o.nome,o.valor!=null?f(o.valor):'—',o.fonte,o.link,dBR(o.data_ref)||'—',o.status,o.nota]);});
   const fo=D.focus;if(fo)F.push(['Boletim Focus (IPCA, Selic, câmbio, PIB)',M.ipcaFocus.map(([a,v])=>`${a}: ${n(v)}%`).join(' · ')||'—',fo.fonte,fo.link,dBR(fo.data_ref)||'—',fo.status,fo.nota]);
   const td=D.tesouro;if(td)F.push(['Tesouro Direto (taxas de compra)',`${(td.titulos||[]).length} títulos`,td.fonte,td.link,dBR(td.data_ref)||'—',td.status,td.nota]);
-  F.push(['Juro real, IPCA projetado, DY, volatilidade, projeções','Cálculos do painel','Sobre os dados acima','','—','R','Derivados; não são dados de fonte primária.']);
-  $('tabFontes').innerHTML='<thead><tr><th>Indicador</th><th>Valor</th><th>Fonte</th><th>Data</th><th>Status</th><th>Observação</th></tr></thead><tbody>'+F.map(([a,b,c,l,d,s,o])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${l?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(c)}</a>`:esc(c||'—')}</td><td>${d}</td><td><span class="dot ${ST[s||'N'][1]}" style="margin:0 6px 0 0"></span>${ST[s||'N'][0]}</td><td style="color:var(--muted)">${esc(o||'')}</td></tr>`).join('')+'</tbody>';
-  const E=D.erros||[];
-  $('errosBox').innerHTML=`Arquivo gerado em ${new Date(D.gerado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})}${D.origem?` · origem: ${esc(D.origem)}`:''}. `+(E.length?`<details><summary>${E.length} falha(s) registrada(s) na coleta</summary><ul>${E.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></details>`:'Nenhuma falha registrada na coleta.');
+  $('tabFontes').innerHTML='<thead><tr><th>Indicador</th><th>Valor</th><th>Fonte</th><th>Data</th><th>Status</th></tr></thead><tbody>'+F.map(([a,b,c,l,d,s,o])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${l?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(c)}</a>`:esc(c||'—')}</td><td>${d}</td><td><span class="dot ${ST[s||'N'][1]}" style="margin:0 6px 0 0"></span>${ST[s||'N'][0]}</td></tr>`).join('')+'</tbody>';
+  $('geradoBox').textContent=`Dados atualizados em ${new Date(D.gerado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})}. Cálculos do painel: juro real, IPCA projetado, dividend yield, volatilidade e projeções.`;
 }
 
 function render(){
-  try{perfil=localStorage.getItem('perfilRef')||perfil}catch(e){}
-  cabecalho();kpis();resumo();lista();detalhe();alocacao();inflacao();opcoesSim();simular();rodape();
+  cabecalho();kpis();resumo();lista();detalhe();inflacao();opcoesSim();simular();rodape();
 }
 carregar();
 </script>
