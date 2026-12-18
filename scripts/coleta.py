@@ -372,6 +372,38 @@ def noticias():
     return itens[:24]
 
 
+# ---------------------------------------------------------------- Agenda
+# Links conferidos em pesquisa (18/12/2026). Data sem link conhecido sai sem link
+# e o painel mostra "fonte não confirmada". Nunca montar endereço por padrão.
+FONTE_NATAL_2026 = ("B3", "https://www.b3.com.br/pt_br/noticias/confira-o-funcionamento-da-b3-nos-feriados-de-natal-e-ano-novo.htm")
+FONTE_FERIADOS = {
+    "2026": ("B3", "https://www.b3.com.br/pt_br/noticias/calendario-de-negociacao-da-b3-confira-o-funcionamento-da-bolsa-em-2026.htm"),
+    "2027": ("B3 · Ofício Circular 057/2026", "https://www.b3.com.br/data/files/30/44/54/98/ECAE1A108E6A2C1AAC094EA8/OC%20057-2026-VNC%20CALENDARIO%20DE%20FERIADOS%20EM%202027%20E%20FUNCIONAMENTO%20DA%20B3%20EM%2010022027%20QUARTAFEIRA%20DE%20CINZAS_PT.pdf"),
+}
+
+
+def agenda(feriados: dict[str, str], focus_link: str | None) -> list[dict]:
+    hoje = AGORA.date()
+    ini, fim = hoje - timedelta(days=7), hoje + timedelta(days=21)
+    ev = []
+    for d, nome in feriados.items():
+        dt = date.fromisoformat(d)
+        if not (ini <= dt <= fim):
+            continue
+        if d in ("2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"):
+            fonte, link = FONTE_NATAL_2026
+        else:
+            fonte, link = FONTE_FERIADOS.get(d[:4], (None, None))
+        ev.append({"data": d, "hora": None, "titulo": f"{nome} · sem pregão na B3", "tipo": "feriado", "fonte": fonte, "link": link})
+    dt = ini
+    while dt <= fim:
+        if dt.weekday() == 0 and dt.isoformat() not in feriados:
+            ev.append({"data": dt.isoformat(), "hora": "08:30", "titulo": "Boletim Focus (Banco Central)", "tipo": "focus", "fonte": "Banco Central", "link": focus_link})
+        dt += timedelta(days=1)
+    ev.sort(key=lambda x: (x["data"], x["hora"] or ""))
+    return ev
+
+
 # ---------------------------------------------------------------- continuidade
 def reaproveitar_anterior(dados: dict) -> None:
     """Se uma fonte falhou agora, mantém o último valor válido do arquivo
@@ -449,7 +481,8 @@ def main() -> int:
         erro("IPCA no ano", e)
     dados["focus"] = focus()
     dados["tesouro"] = tesouro()
-    dados["noticias"] = noticias()
+    dados["noticias"] = [x for x in noticias() if x.get("link", "").startswith("https://")]
+    dados["agenda"] = agenda(feriados, dados["focus"].get("link"))
     dados["erros"] = ERROS
 
     reaproveitar_anterior(dados)

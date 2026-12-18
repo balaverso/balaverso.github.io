@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeção e simulador · Rumo Financeiro</title>
+<meta name="description" content="Projeção da inflação (IPCA) pelo Boletim Focus e simulador de rendimento descontada a inflação. Rumo Financeiro, por Balajhones.">
+<link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<script>try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="css/rumo.css">
+<style>
+.proj{display:grid;grid-template-columns:400px minmax(0,1fr);gap:14px;margin-top:6px}
+.row2{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--border)}
+.row2 span:last-child{font-weight:700;text-align:right;font-family:"JetBrains Mono",ui-monospace,monospace}
+.row2 small{grid-column:1 / -1;color:var(--muted);font-size:11.5px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;margin:18px 0 24px;position:relative;border-bottom:1px solid var(--border)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;z-index:1}
+.bar div{width:100%;max-width:48px;border-radius:6px 6px 0 0}
+.bar b{font-size:12px;margin-bottom:3px}.bar span{font-size:11px;color:var(--muted);position:absolute;bottom:-18px;white-space:nowrap}
+.lineRef{position:absolute;left:0;right:0;border-top:1px dashed;font-size:10.5px;z-index:0}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.form label{display:block;font-size:12px;color:var(--muted)}
+.form input,.form select{width:100%;margin-top:4px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:8px;font:inherit}
+.form input:focus,.form select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.form input:disabled{opacity:.4}
+.out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.out div{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:9px}
+.out label{display:block;font-size:11.5px;color:var(--muted)}.out strong{font-size:17px}.out .hl{border-color:var(--blue);background:var(--blue-bg)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.formula{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--panel2);border-radius:8px;padding:8px 10px;color:var(--soft);margin-top:10px;overflow-x:auto}
+.nota{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+@media (max-width:1000px){.proj{grid-template-columns:1fr}}
+@media (max-width:620px){.form,.out{grid-template-columns:1fr 1fr}.wrap{padding-bottom:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd">
+  <a class="brand" href="./" aria-label="Voltar ao Monitor de Mercado">
+    <img class="lg-escuro" src="imagens/rumo-financeiro-logo.svg" alt="Rumo Financeiro, por Balajhones" width="237" height="46">
+    <img class="lg-claro" src="imagens/rumo-financeiro-logo-claro.svg" alt="Rumo Financeiro, por Balajhones" width="237" height="46">
+    <div class="t"><h1>Projeção e simulador</h1><div class="sub"><b id="fech">Carregando dados…</b><span id="atualiz"></span></div></div>
+  </a>
+  <div class="hd-dir">
+    <a class="btn" href="./"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Monitor de Mercado</a>
+    <div class="tema" role="group" aria-label="Tema">
+      <button data-t="light" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button>
+      <button data-t="dark" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button>
+    </div>
+  </div>
+</header>
+
+<section class="proj" aria-label="Projeção de inflação e simulador">
+  <div class="card">
+    <div class="h3">Projeção da inflação (IPCA)<span class="r" id="fFocus"></span></div>
+    <div id="ipcaRows"></div>
+    <div class="bars" id="bars"></div>
+    <p class="nota">Barras: IPCA anual esperado (mediana do Boletim Focus, projeção). Linhas tracejadas: centro da meta (3%) e teto (4,5%).</p>
+    <div id="poder" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <div class="h3">Simulador: rendimento descontada a inflação</div>
+    <div class="form">
+      <label>Valor inicial (R$)<input id="fIni" type="number" min="0" step="100" value="10000"></label>
+      <label>Aporte mensal (R$)<input id="fApo" type="number" min="0" step="50" value="500"></label>
+      <label>Prazo (anos)<input id="fAnos" type="number" min="1" max="30" step="1" value="5"></label>
+      <label>Imposto de Renda<select id="fIR"><option value="sim">Descontar (tabela regressiva)</option><option value="nao">Sem IR (bruto)</option></select></label>
+      <label style="grid-column:span 2">Investimento<select id="fInv"></select></label>
+      <label>Taxa personalizada (% a.a.)<input id="fTaxa" type="number" step="0.01" value="12"></label>
+      <label>Cenário de inflação<select id="fCen"></select></label>
+      <label>Inflação personalizada (% a.a.)<input id="fInf" type="number" step="0.01" value="5"></label>
+    </div>
+    <div class="out" id="out"></div>
+    <svg id="simChart" viewBox="0 0 720 230" width="100%" style="margin-top:12px" role="img" aria-label="Projeção nominal e real"></svg>
+    <div class="lg"><span><span class="sw" style="background:var(--blue2)"></span>Saldo nominal</span><span><span class="sw" style="background:var(--up)"></span>Saldo em reais de hoje</span><span><span class="sw" style="background:var(--muted)"></span>Total aportado</span></div>
+    <div class="formula" id="formula"></div>
+    <p class="nota">Simulação, não previsão. Taxas nominais constantes no prazo; no cenário Focus, a inflação segue as medianas anuais disponíveis e repete a última depois delas. O IR incide sobre todo o ganho na alíquota do prazo total (simplificação). Sem taxas de custódia ou administração.</p>
+  </div>
+</section>
+
+<p class="aviso" id="aviso"></p>
+<footer class="foot">
+  <div><a href="./">← Monitor de Mercado</a><a href="politica-de-privacidade.html">Privacidade</a></div>
+  <div><a href="https://www.linkedin.com/in/henrique-balaton-9a90b827/">LinkedIn</a><a href="https://twitter.com/balajhones">Twitter</a><a href="https://www.instagram.com/balajhones/">Instagram</a></div>
+</footer>
+</div>
+
+<script src="js/rumo-comum.js"></script>
+<script>
+/* ---------- inflação ---------- */
+function inflacao(){
+  const mc=D.macro||{},f=D.focus||{};
+  const mens=f.medianas?.['IPCA mensal']||{};
+  $('fFocus').innerHTML=`${dot(f.status)} ${linkFonte(f.link,'Boletim Focus · '+(dCurto(f.data_ref)||'—'))}`;
+  const R=[];
+  if(mc.ipca_mes?.valor!=null)R.push([`IPCA de ${mesAno(mc.ipca_mes.data_ref)}`,n(mc.ipca_mes.valor)+'%','IBGE, via SGS 433 do Banco Central.']);
+  if(mc.ipca_12m?.valor!=null)R.push(['Acumulado em 12 meses',n(mc.ipca_12m.valor)+'%',mc.ipca_12m.valor>4.5?'Acima do teto de 4,5% da meta.':'Dentro do intervalo da meta (1,5% a 4,5%).']);
+  const ia=mc.ipca_ano;
+  if(ia?.valor!=null){
+    R.push([`Acumulado em ${ia.ano} (${ia.meses} meses)`,n(ia.valor)+'%','Cálculo do painel: produto dos IPCAs mensais.']);
+    const faltam=[];for(let m=ia.meses+1;m<=12;m++){const k=String(m).padStart(2,'0')+'/'+ia.ano;if(mens[k]!=null)faltam.push([k,mens[k]]);}
+    if(ia.meses<12&&faltam.length===12-ia.meses){
+      let ac=1+ia.valor/100;faltam.forEach(([,v])=>ac*=1+v/100);
+      R.push([`${ia.ano} projetado = realizado × Focus mensal`,n((ac-1)*100)+'%',`Projeção. Meses faltantes pelo Focus: ${faltam.map(([k,v])=>k.slice(0,2)+': '+n(v)+'%').join(', ')}. Cálculo do painel.`]);
+    }
+  }
+  if(M.juroReal!=null)R.push([`Juro real esperado (CDI ÷ Focus ${M.ipcaProx[0]})`,n(M.juroReal)+'%',`Projeção. (1 + ${n(M.cdi)}%) ÷ (1 + ${n(M.ipcaProx[1])}%) − 1, se o CDI ficar constante.`]);
+  $('ipcaRows').innerHTML=R.length?R.map(([a,b,c])=>`<div class="row2"><span>${a}</span><span>${b}</span><small>${c}</small></div>`).join(''):`<p class="nc">IPCA não confirmado nesta coleta.</p>`;
+  const B=M.ipcaFocus.slice(0,4);
+  if(B.length){
+    const max=Math.max(6,...B.map(b=>b[1]+.5)),y=v=>v/max*100;
+    $('bars').innerHTML=`<div class="lineRef" style="bottom:${y(4.5)}%;border-color:var(--down);color:var(--down)"><span style="position:absolute;right:0;top:-14px">teto 4,5%</span></div><div class="lineRef" style="bottom:${y(3)}%;border-color:var(--muted);color:var(--muted)"><span style="position:absolute;right:0;top:-14px">meta 3%</span></div>`+
+      B.map(([a,v])=>`<div class="bar"><b>${n(v)}%</b><div style="height:${y(v)}%;background:${v>4.5?'var(--amber)':'var(--blue)'}"></div><span>${a}</span></div>`).join('');
+    let p=1000;const fut=B.filter(([a])=>a>M.anoBase);
+    $('poder').innerHTML=fut.length?fut.map(([a,v])=>{p/=1+v/100;return `<div class="row2"><span>R$ 1.000 de hoje valerão, no fim de ${a}</span><span>${brl(p)}</span></div>`;}).join('')+'<p class="nota">Poder de compra descontado pelo IPCA esperado pelo Focus (projeção) a partir do fim do ano corrente.</p>':'';
+  }else{$('bars').innerHTML='<p class="nc" style="align-self:center">Focus não confirmado nesta coleta.</p>';}
+}
+
+/* ---------- simulador ---------- */
+function opcoesSim(){
+  const op=[];
+  if(M.cdi!=null)op.push(['cdi',`100% do CDI (${n(M.cdi)}% a.a.)`,()=>M.cdi,false]);
+  if(M.tSelic&&M.selic!=null)op.push(['tsel',`${M.tSelic.titulo} (Selic + ${n(M.tSelic.taxa_compra,4)}%)`,()=>((1+M.selic/100)*(1+M.tSelic.taxa_compra/100)-1)*100,false]);
+  if(M.tPreLongo)op.push(['pre',`${M.tPreLongo.titulo} (${n(M.tPreLongo.taxa_compra)}% a.a.)`,()=>M.tPreLongo.taxa_compra,false]);
+  if(M.tIpcaLongo)op.push(['ipca',`${M.tIpcaLongo.titulo} (IPCA + ${n(M.tIpcaLongo.taxa_compra)}%)`,()=>M.tIpcaLongo.taxa_compra,true]);
+  op.push(['custom','Taxa personalizada',()=>+$('fTaxa').value||0,false]);
+  M.opSim=op;
+  $('fInv').innerHTML=op.map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('');
+  const c=[];
+  if(M.ipcaFocus.length)c.push(['focus',`Focus, projeção (${M.ipcaFocus.filter(([a])=>a>M.anoBase).map(([,v])=>n(v)+'%').join(' → ')})`]);
+  c.push(['meta','Centro da meta (3,00%)'],['teto','Teto da meta (4,50%)'],['custom','Inflação personalizada']);
+  $('fCen').innerHTML=c.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+}
+function infPath(anos){
+  const c=$('fCen').value,arr=[];const fut=M.ipcaFocus.filter(([a])=>a>M.anoBase).map(x=>x[1]);
+  for(let i=0;i<anos;i++)arr.push(c==='focus'?(fut[i]??fut[fut.length-1]):c==='meta'?3:c==='teto'?4.5:(+$('fInf').value||0));
+  return arr;
+}
+const aliqIR=m=>{const d=m*30;return d<=180?22.5:d<=360?20:d<=720?17.5:15;};
+function simular(){
+  if(!M.opSim)return;
+  const ini=Math.max(0,+$('fIni').value||0),apo=Math.max(0,+$('fApo').value||0);
+  const anos=Math.min(30,Math.max(1,Math.round(+$('fAnos').value||1)));
+  const o=M.opSim.find(x=>x[0]===$('fInv').value)||M.opSim[0],inf=infPath(anos);
+  $('fTaxa').disabled=o[0]!=='custom';$('fInf').disabled=$('fCen').value!=='custom';
+  const nom=i=>o[3]?((1+o[2]()/100)*(1+inf[i]/100)-1)*100:o[2]();
+  let saldo=ini,ap=ini,defl=1;const pts=[{m:0,nom:ini,real:ini,ap:ini}];
+  for(let i=0;i<anos;i++){const rm=Math.pow(1+nom(i)/100,1/12)-1,im=Math.pow(1+inf[i]/100,1/12)-1;for(let k=0;k<12;k++){saldo=saldo*(1+rm)+apo;ap+=apo;defl*=1+im;}pts.push({m:(i+1)*12,nom:saldo,real:saldo/defl,ap});}
+  const al=$('fIR').value==='sim'?aliqIR(anos*12):0,ir=Math.max(0,saldo-ap)*al/100,liq=saldo-ir,lr=liq/defl;
+  $('out').innerHTML=[['Total aportado',brl(ap)],['Saldo bruto',brl(saldo)],[`IR (${n(al,1)}%)`,brl(ir)],['Saldo líquido',brl(liq)],['Inflação acumulada no prazo',n((defl-1)*100)+'%'],['Líquido em reais de hoje',brl(lr),'hl'],['Ganho real sobre o aportado',pct((lr/ap-1)*100)],['Juro real no 1º ano',n(real(nom(0),inf[0]))+'% a.a.']].map(([a,b,c])=>`<div class="${c||''}"><label>${a}</label><strong class="mono">${b}</strong></div>`).join('');
+  const W=720,H=230,pl=64,pr=12,pt=10,pb=26,mx=Math.max(...pts.map(x=>x.nom))*1.05,mM=pts[pts.length-1].m;
+  const X=m=>pl+(W-pl-pr)*m/mM,Y=v=>pt+(H-pt-pb)*(1-v/mx);
+  const cG=cssv('--grid'),cM=cssv('--muted');
+  let g='';for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${cG}"/><text x="${pl-6}" y="${Y(v)+4}" fill="${cM}" font-size="11" text-anchor="end">${v>=1e6?n(v/1e6,1)+' mi':n(v/1e3,0)+' mil'}</text>`;}
+  const st=Math.ceil(pts.length/10);pts.forEach((x,i)=>{if(i%st===0||i===pts.length-1)g+=`<text x="${X(x.m)}" y="${H-8}" fill="${cM}" font-size="11" text-anchor="middle">${x.m/12}a</text>`;});
+  const ln=(k,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.2" points="${pts.map(x=>X(x.m)+','+Y(x[k])).join(' ')}"/>`;
+  $('simChart').innerHTML=g+ln('ap',cM)+ln('real',cssv('--up'))+ln('nom',cssv('--blue2'));
+  $('formula').innerHTML=`Juro real = (1 + nominal) ÷ (1 + inflação) − 1 → (1 + ${n(nom(0))}%) ÷ (1 + ${n(inf[0])}%) − 1 = <b>${n(real(nom(0),inf[0]))}%</b> no 1º ano<br>Saldo em reais de hoje = saldo líquido ÷ inflação acumulada → ${brl(liq)} ÷ ${n(defl,4)} = <b>${brl(lr)}</b>`;
+}
+['fIni','fApo','fAnos','fInv','fTaxa','fCen','fInf','fIR'].forEach(id=>{$(id).addEventListener('input',simular);$(id).addEventListener('change',simular);});
+
+$('aviso').innerHTML='<b>Aviso.</b> '+AVISO;
+iniciarTema();
+document.addEventListener('tema',()=>{if(D)simular();});
+carregar(()=>{const t=textoAtualizacao();$('fech').textContent=t.fech;$('atualiz').textContent=t.atual;inflacao();opcoesSim();simular();});
+</script>
+</body>
+</html>
