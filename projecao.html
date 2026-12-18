@@ -7,6 +7,9 @@
 <meta name="description" content="Projeção da inflação (IPCA) pelo Boletim Focus e simulador de rendimento descontada a inflação. Rumo Financeiro, por Balajhones.">
 <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="imagens/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="imagens/icone-180.png">
+<meta name="theme-color" content="#0d1016">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
 <script>try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -167,6 +170,7 @@ $('aviso').innerHTML='<b>Aviso.</b> '+AVISO;
 iniciarTema();
 document.addEventListener('tema',()=>{if(D)simular();});
 carregar(()=>{const t=textoAtualizacao();$('fech').textContent=t.fech;$('atualiz').textContent=t.atual;inflacao();opcoesSim();simular();});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

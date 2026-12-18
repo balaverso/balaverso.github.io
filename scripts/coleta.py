@@ -47,7 +47,7 @@ ATIVOS = [
     ("bova11", "BOVA11", "BOVA11.SA", "iShares Ibovespa", "ETFs"),
     ("ivvb11", "IVVB11", "IVVB11.SA", "iShares S&P 500 (em reais)", "ETFs"),
     ("bthf11", "BTHF11", "BTHF11.SA", "BTHF11", "FIIs"),
-    ("cpts11m", "CPTS11M", "CPTS11M.SA", "CPTS11M", "FIIs"),
+    ("cpts11", "CPTS11", "CPTS11.SA", "Capitânia Securities II", "FIIs"),
     ("ggrc11", "GGRC11", "GGRC11.SA", "Zagros Renda Imobiliária", "FIIs"),
     ("mxrf11", "MXRF11", "MXRF11.SA", "Maxi Renda", "FIIs"),
     ("rbva11", "RBVA11", "RBVA11.SA", "Rio Bravo Renda Varejo", "FIIs"),
@@ -276,10 +276,10 @@ def focus():
     base = "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/"
     out = {"fonte": "Banco Central — Boletim Focus (Olinda)", "link": "https://www.bcb.gov.br/publicacoes/focus", "status": "N"}
     try:
-        res = {}
-        data_pub = None
+        res, ant = {}, {}
+        data_pub = data_ant = None
         for ind in ("IPCA", "Selic", "Câmbio", "PIB Total"):
-            q = (f"ExpectativasMercadoAnuais?$top=60&$format=json&$orderby=Data%20desc"
+            q = (f"ExpectativasMercadoAnuais?$top=120&$format=json&$orderby=Data%20desc"
                  f"&$filter=Indicador%20eq%20'{requests.utils.quote(ind)}'%20and%20baseCalculo%20eq%200"
                  f"&$select=Indicador,Data,DataReferencia,Mediana")
             r = requests.get(base + q, headers=UA, timeout=40)
@@ -290,6 +290,13 @@ def focus():
             ult = max(v["Data"] for v in vals)
             data_pub = max(data_pub or ult, ult)
             res[ind] = {v["DataReferencia"]: v["Mediana"] for v in vals if v["Data"] == ult}
+            # mesma pesquisa uma semana antes (data mais recente até 7 dias antes)
+            lim = (date.fromisoformat(ult) - timedelta(days=7)).isoformat()
+            antes = [v["Data"] for v in vals if v["Data"] <= lim]
+            if antes:
+                d_ant = max(antes)
+                ant[ind] = {v["DataReferencia"]: v["Mediana"] for v in vals if v["Data"] == d_ant}
+                data_ant = max(data_ant or d_ant, d_ant)
         # IPCA mensal do mês corrente e do próximo
         q = ("ExpectativaMercadoMensais?$top=40&$format=json&$orderby=Data%20desc"
              "&$filter=Indicador%20eq%20'IPCA'%20and%20baseCalculo%20eq%200&$select=Data,DataReferencia,Mediana")
@@ -300,6 +307,8 @@ def focus():
             ult = max(v["Data"] for v in vals)
             res["IPCA mensal"] = {v["DataReferencia"]: v["Mediana"] for v in vals if v["Data"] == ult}
         out.update({"data_ref": data_pub, "medianas": res})
+        if ant:
+            out.update({"data_anterior": data_ant, "medianas_anterior": ant})
         out["status"] = "C" if res.get("IPCA") else "N"
     except Exception as e:  # noqa: BLE001
         out["nota"] = "Erro de coleta: " + erro("Focus", e)
@@ -369,7 +378,34 @@ def noticias():
         except Exception as e:  # noqa: BLE001
             erro(f"notícias {q}", e)
     itens.sort(key=lambda x: x["data"], reverse=True)
-    return itens[:24]
+    itens = itens[:24]
+    resolver_links(itens)
+    return itens
+
+
+def resolver_links(itens: list[dict]) -> None:
+    """Troca o link do Google News pelo endereço final da matéria. Se não der,
+    mantém o link do Google News (que redireciona para a matéria)."""
+    try:
+        from googlenewsdecoder import gnewsdecoder
+    except Exception as e:  # noqa: BLE001
+        erro("googlenewsdecoder", e)
+        return
+    ok = 0
+    for x in itens:
+        if "news.google.com" not in x.get("link", ""):
+            continue
+        try:
+            r = gnewsdecoder(x["link"], interval=1)
+            url = (r or {}).get("decoded_url") or ""
+            if r.get("status") and url.startswith("https://") and "news.google.com" not in url:
+                x["link_google"] = x["link"]
+                x["link"] = url
+                x["dominio"] = url.split("/")[2].removeprefix("www.")
+                ok += 1
+        except Exception as e:  # noqa: BLE001
+            erro("link da notícia", e)
+    log(f"links diretos de notícias: {ok}/{len(itens)}")
 
 
 # ---------------------------------------------------------------- Agenda
@@ -380,6 +416,17 @@ FONTE_FERIADOS = {
     "2026": ("B3", "https://www.b3.com.br/pt_br/noticias/calendario-de-negociacao-da-b3-confira-o-funcionamento-da-bolsa-em-2026.htm"),
     "2027": ("B3 · Ofício Circular 057/2026", "https://www.b3.com.br/data/files/30/44/54/98/ECAE1A108E6A2C1AAC094EA8/OC%20057-2026-VNC%20CALENDARIO%20DE%20FERIADOS%20EM%202027%20E%20FUNCIONAMENTO%20DA%20B3%20EM%2010022027%20QUARTAFEIRA%20DE%20CINZAS_PT.pdf"),
 }
+
+
+# Datas oficiais conferidas em 18/12/2026 (Copom: calendário 2027 do BC; IBGE: calendário
+# de divulgações). Horários: decisão do Copom a partir das 18h30; IBGE às 9h.
+LINK_COPOM_2027 = ("InvestNews · calendário do Copom 2027", "https://investnews.com.br/economia/calendario-do-copom-2027-selic-juros/")
+LINK_IBGE = ("IBGE · calendário de divulgações", "https://www.ibge.gov.br/calendario/conjunturais.html")
+CALENDARIO_FIXO = [
+    ("2026-12-23", "09:00", "IPCA-15 de dezembro (IBGE)", "ibge", LINK_IBGE),
+    ("2027-01-12", "09:00", "IPCA de dezembro de 2026 (IBGE)", "ibge", LINK_IBGE),
+] + [(d, "18:30", "Copom: decisão da Selic", "copom", LINK_COPOM_2027) for d in (
+    "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-16", "2027-08-04", "2027-09-22", "2027-10-27", "2027-12-08")]
 
 
 def agenda(feriados: dict[str, str], focus_link: str | None) -> list[dict]:
@@ -400,6 +447,9 @@ def agenda(feriados: dict[str, str], focus_link: str | None) -> list[dict]:
         if dt.weekday() == 0 and dt.isoformat() not in feriados:
             ev.append({"data": dt.isoformat(), "hora": "08:30", "titulo": "Boletim Focus (Banco Central)", "tipo": "focus", "fonte": "Banco Central", "link": focus_link})
         dt += timedelta(days=1)
+    for d, hora, titulo, tipo, (fonte, link) in CALENDARIO_FIXO:
+        if ini <= date.fromisoformat(d) <= hoje + timedelta(days=45):
+            ev.append({"data": d, "hora": hora, "titulo": titulo, "tipo": tipo, "fonte": fonte, "link": link})
     ev.sort(key=lambda x: (x["data"], x["hora"] or ""))
     return ev
 
@@ -455,11 +505,11 @@ def main() -> int:
         dados["ativos"].append(coletar_ativo(*a))
 
     dados["macro"] = {
-        "selic": indicador_sgs("Selic meta", 432, "% a.a.", dias=120, max_defasagem=7),
-        "cdi": indicador_sgs("CDI anualizado", 4389, "% a.a.", dias=60, max_defasagem=7),
+        "selic": indicador_sgs("Selic meta", 432, "% a.a.", dias=60, max_defasagem=7, serie=True),
+        "cdi": indicador_sgs("CDI anualizado", 4389, "% a.a.", dias=60, max_defasagem=7, serie=True),
         "ipca_mes": indicador_sgs("IPCA mensal", 433, "%", dias=500, max_defasagem=60, serie=True),
         "ipca_12m": indicador_sgs("IPCA acumulado em 12 meses", 13522, "%", dias=500, max_defasagem=60, serie=True),
-        "ptax": indicador_sgs("Dólar PTAX venda", 1, "R$", dias=40, max_defasagem=7),
+        "ptax": indicador_sgs("Dólar PTAX venda", 1, "R$", dias=45, max_defasagem=7, serie=True),
     }
     if dados["macro"]["ipca_mes"]["status"] == "N" or dados["macro"]["ipca_12m"]["status"] == "N":
         try:
