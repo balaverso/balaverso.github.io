@@ -200,15 +200,49 @@ def coletar_ativo(aid, cod, yticker, nome, classe):
     return reg
 
 
+# ---------------------------------------------------------------- IBGE (SIDRA)
+def ipca_sidra():
+    """IPCA mensal (v63) e acumulado em 12 meses (v2265), tabela 1737 do IBGE."""
+    url = "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63,2265/p/last%2014"
+    r = requests.get(url, headers={**UA, "Accept": "application/json"}, timeout=40)
+    r.raise_for_status()
+    linhas = r.json()[1:]
+    mes, doze = [], []
+    for x in linhas:
+        if x.get("V") in (None, "", "...", "-"):
+            continue
+        p = x["D3C"]
+        d = f"{p[:4]}-{p[4:6]}-01"
+        (mes if x["D2C"] == "63" else doze).append((d, float(x["V"])))
+    if not mes or not doze:
+        raise ValueError("SIDRA sem dados")
+    return sorted(mes), sorted(doze)
+
+
+def reg_sidra(nome, s):
+    link = "https://sidra.ibge.gov.br/tabela/1737"
+    d, v = s[-1]
+    defas = (AGORA.date() - date.fromisoformat(d)).days
+    reg = {"nome": nome, "unidade": "%", "fonte": "IBGE — SIDRA, tabela 1737", "link": link,
+           "valor": v, "data_ref": d, "status": "C" if defas <= 60 else "R", "serie": [[a, b] for a, b in s]}
+    if len(s) > 1:
+        reg["anterior"], reg["data_anterior"] = s[-2][1], s[-2][0]
+    return reg
+
+
 # ---------------------------------------------------------------- Banco Central
 def sgs(codigo: int, dias: int = 400) -> list[tuple[str, float]]:
     ini = (AGORA.date() - timedelta(days=dias)).strftime("%d/%m/%Y")
     fim = AGORA.date().strftime("%d/%m/%Y")
     url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json&dataInicial={ini}&dataFinal={fim}"
-    r = requests.get(url, headers=UA, timeout=40)
+    r = requests.get(url, headers={**UA, "Accept": "application/json"}, timeout=40)
     r.raise_for_status()
+    try:
+        corpo = r.json()
+    except ValueError as e:
+        raise ValueError(f"resposta não é JSON (HTTP {r.status_code}, {r.headers.get('content-type')}): {r.text[:120]!r}") from e
     out = []
-    for item in r.json():
+    for item in corpo:
         d = datetime.strptime(item["data"], "%d/%m/%Y").date().isoformat()
         out.append((d, float(str(item["valor"]).replace(",", "."))))
     if not out:
@@ -358,6 +392,8 @@ def reaproveitar_anterior(dados: dict) -> None:
             return novo
         v = dict(velho)
         v["status"] = "R"
+        if (velho.get("nota") or "").startswith("Falha na coleta atual"):
+            return v
         v["nota"] = (f"Falha na coleta atual; mantido o valor da coleta de {quando}. "
                      + (novo.get("nota") or "")).strip()
         return v
@@ -394,6 +430,13 @@ def main() -> int:
         "ipca_12m": indicador_sgs("IPCA acumulado em 12 meses", 13522, "%", dias=500, max_defasagem=60, serie=True),
         "ptax": indicador_sgs("Dólar PTAX venda", 1, "R$", dias=40, max_defasagem=7),
     }
+    if dados["macro"]["ipca_mes"]["status"] == "N" or dados["macro"]["ipca_12m"]["status"] == "N":
+        try:
+            mes, doze = ipca_sidra()
+            dados["macro"]["ipca_mes"] = reg_sidra("IPCA mensal", mes)
+            dados["macro"]["ipca_12m"] = reg_sidra("IPCA acumulado em 12 meses", doze)
+        except Exception as e:  # noqa: BLE001
+            erro("IPCA (IBGE SIDRA)", e)
     # IPCA acumulado no ano corrente, a partir da série mensal
     try:
         m = dados["macro"]["ipca_mes"].get("serie", [])
@@ -402,7 +445,7 @@ def main() -> int:
         meses = [x for x in m if x[0].startswith(ano)]
         for _, v in meses:
             ac *= 1 + v / 100
-        dados["macro"]["ipca_ano"] = {"valor": round((ac - 1) * 100, 2), "ano": int(ano), "meses": len(meses), "status": dados["macro"]["ipca_mes"]["status"], "fonte": "Cálculo do painel sobre SGS 433", "link": link_sgs(433)}
+        dados["macro"]["ipca_ano"] = {"valor": round((ac - 1) * 100, 2), "ano": int(ano), "meses": len(meses), "status": dados["macro"]["ipca_mes"]["status"], "fonte": "Cálculo do painel sobre a série mensal do IPCA", "link": dados["macro"]["ipca_mes"].get("link")}
     except Exception as e:  # noqa: BLE001
         erro("IPCA no ano", e)
     dados["focus"] = focus()
