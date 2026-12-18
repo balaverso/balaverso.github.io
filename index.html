@@ -1,131 +1,602 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-  <head>
-    <!-- Meta tags Obrigatórias -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balaverso · Monitor de Mercado</title>
+<meta name="description" content="Monitor de Mercado educacional: Ibovespa, dólar, Selic, CDI, IPCA, Tesouro Direto, ações, ETFs e FIIs, com fontes rastreáveis, gráficos, projeção estatística e simulador de rendimento real.">
+<link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#15181d;--panel:#1d2128;--panel2:#252a32;--border:#2e343d;--text:#e9ecf0;--muted:#959fab;--up:#2fbf7f;--down:#e57a6e;--blue:#3d6ff0;--blue2:#6f95ff;--amber:#e0b84f;--grey:#7d8793}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+a{color:var(--blue2)}
+.up{color:var(--up)}.down{color:var(--down)}.nc{color:var(--muted);font-style:italic}
+.wrap{max-width:1440px;margin:0 auto;padding:0 18px 24px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
+.card h3,.h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:5px;vertical-align:middle}
+.ok{background:var(--up)}.rs{background:var(--amber)}.nn{background:var(--grey)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:6px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+#estado{margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+<style>
+.hd{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 0 12px}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit}
+.brand img{height:52px;width:auto;display:block}
+.brand .t{border-left:1px solid var(--border);padding-left:16px}
+.brand h1{margin:0;font-size:21px;font-weight:800}
+.brand .sub{color:var(--muted);font-size:12.5px}
+.pill{display:flex;align-items:center;gap:10px;border:1px solid #4a5568;background:#1b1f26;border-radius:999px;padding:9px 16px;flex-wrap:wrap}
+.pill .d{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:0 0 auto}
+.pill .d.aberto{background:var(--up);box-shadow:0 0 0 3px rgba(47,191,127,.2)}
+.pill b{font-size:15px}.pill span{color:var(--muted);font-size:12px}
+.tape{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:8px 0;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tape .run{display:inline-flex;gap:34px;animation:tape 110s linear infinite;padding-left:20px}
+.tape:hover .run{animation-play-state:paused}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tape .q{font-weight:700}.tape .q i{font-style:normal;margin-left:6px}
+.tape a{color:var(--blue2);text-decoration:none}.tape a small{color:var(--muted);margin-left:6px}
+@media (max-width:620px){.brand img{height:42px}.brand .t{display:none}}
+</style>
+<div class="wrap">
+<header class="hd">
+  <a class="brand" href="./" aria-label="Balaverso, página inicial">
+    <img src="imagens/balaverso-logo.svg" alt="Balaverso" width="244" height="52">
+    <div class="t"><h1>Monitor de Mercado</h1><div class="sub">B3, câmbio, juros e inflação para o investidor pessoa física</div></div>
+  </a>
+  <div class="pill"><span class="d" id="pillDot"></span><b id="pillMain">Carregando dados…</b><span id="pillSub"></span></div>
+</header>
+<div class="tape" aria-label="Cotações e manchetes"><div class="run" id="tape"></div></div>
+<div id="estado"></div>
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(8,1fr);border:1px solid var(--border);border-radius:12px;background:var(--panel);margin-top:14px;overflow:hidden}
+.kpi{padding:12px 14px;border-right:1px solid var(--border);min-width:0;cursor:help}
+.kpi:last-child{border-right:0}
+.kpi label{display:block;color:var(--muted);font-size:12px}
+.kpi strong{display:block;font-size:22px;font-weight:700;margin:3px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi strong.sm{font-size:17px;white-space:normal;line-height:1.25}
+.kpi small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
+.kpi.hl strong{background:var(--blue);color:#fff;display:inline-block;padding:0 4px;border-radius:3px}
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(4,1fr)}.kpi:nth-child(4){border-right:0}.kpi:nth-child(-n+4){border-bottom:1px solid var(--border)}}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi{border-bottom:1px solid var(--border)}.kpi:nth-child(odd){border-right:1px solid var(--border)}.kpi:nth-child(even){border-right:0}}
+</style>
+<section class="kpis" id="kpis" aria-label="Indicadores principais"></section>
 
+<style>
+.res{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px;padding:16px 18px;border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:12px;background:var(--panel)}
+.res .eyebrow{color:var(--blue2);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+.res h2{margin:6px 0 8px;font-size:21px;line-height:1.3}
+.res p{margin:0;color:#c9ced6}
+.res ul{margin:0;padding-left:18px}.res li{margin:0 0 8px;color:#c9ced6}.res li b{color:var(--text)}
+@media (max-width:900px){.res{grid-template-columns:1fr}}
+</style>
+<section class="res" aria-label="Resumo do pregão" id="resumo"></section>
 
-    <!-- Estilo customizado -->
-    <link rel="stylesheet" type="text/css" href="css/estilo.css">
-    <link rel="stylesheet" href=" css/font-awesome/css/all.min.css">
-    <title>Balaverso</title>
-    <link rel="icon" href="imagens/favicon.png">
-  </head>
-  <body>
-    <header><!-- Inicio Cabecalho -->
-      <nav class="navbar navbar-expand-sm navbar-light fixed-top navbar-transparente">
-        <div class="container">
-          <!-- Logo -->
-          <a href="index.html" class="navbar-brand">
-            <img src="imagens/logo.png" width="142">
-          </a> 
-          <!-- Menu -->
-          <button class="navbar-toggler" data-toggle="collapse" data-target="#nav-principal">
-            <i class="fas fa-bars text-white"></i>
-          </button>
+<style>
+.grid{display:grid;grid-template-columns:270px minmax(0,1fr) 330px;gap:14px;margin-top:14px;align-items:start}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 8px;color:var(--text);cursor:pointer;text-align:left;font:inherit}
+.item:hover{background:var(--panel2)}.item.sel{border-color:var(--blue);background:var(--panel2)}
+.item .c{font-weight:700}.item .n{font-size:11.5px;color:var(--muted)}
+.item .r{text-align:right;font-size:12.5px;white-space:nowrap}
+.price{font-size:34px;font-weight:800;margin:4px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 6px}
+.ctrl button{background:var(--panel2);color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.ctrl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ctrl button:disabled{opacity:.35;cursor:not-allowed}
+.ctrl .sep{width:1px;height:22px;background:var(--border);margin:0 6px}
+.chartBox{position:relative}
+.tip{position:absolute;pointer-events:none;background:#0e1014;border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:12px;display:none;white-space:nowrap}
+.explain{background:var(--panel2);border:1px dashed var(--border);border-radius:8px;padding:10px 12px;color:var(--muted);font-size:12.5px}
+.projBox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.projBox div{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:8px}
+.projBox label{display:block;font-size:11.5px;color:var(--muted)}
+.ind{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.ind div{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:8px;cursor:pointer}
+.ind div:hover{border-color:var(--blue)}
+.ind label{display:block;font-size:11.5px;color:var(--muted)}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px;font:inherit;font-size:12.5px;cursor:pointer}
+.seg button.on{background:var(--blue);border-color:var(--blue)}
+.legend{font-size:12.5px;flex:1}.legend div{display:flex;justify-content:space-between;gap:6px;margin:3px 0}
+.thesis{border-top:1px solid var(--border);padding:9px 0}
+.thesis h4{margin:0 0 4px;font-size:13px}
+.thesis p{margin:2px 0;font-size:12.5px;color:var(--muted)}.thesis p b{color:var(--text);font-weight:600}
+@media (max-width:1150px){.grid{grid-template-columns:250px minmax(0,1fr)}.grid .right{grid-column:1 / -1}}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.price{font-size:28px}.projBox{grid-template-columns:1fr}}
+</style>
+<main class="grid">
+  <section class="card" aria-label="Ativos monitorados"><h3>Ativos monitorados</h3><div id="lista"></div></section>
+  <section class="card" aria-label="Detalhes do ativo">
+    <div id="detTopo"></div>
+    <div class="ctrl" id="ctrl"></div>
+    <div class="chartBox"><svg id="chart" viewBox="0 0 760 280" width="100%" role="img" aria-label="Gráfico do ativo"></svg><div class="tip" id="tip"></div></div>
+    <div id="chartNota"></div>
+    <div class="projBox" id="projBox"></div>
+    <div class="ind" id="ind"></div>
+    <div id="fonteBox" style="font-size:12.5px;color:var(--muted);margin-top:8px"></div>
+    <div id="detObs" style="font-size:12.5px;color:var(--muted);margin-top:6px"></div>
+  </section>
+  <section class="card right" aria-label="Alocação de referência e teses">
+    <h3>Alocação de referência por perfil</h3>
+    <div class="seg" id="seg"></div>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+      <svg id="donut" width="124" height="124" viewBox="0 0 160 160" role="img" aria-label="Alocação de referência"></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+    <p id="just" style="font-size:12.5px;color:var(--muted);margin:8px 0"></p>
+    <div id="teses"></div>
+  </section>
+</main>
 
-      </nav>
-    </header><!--/fim Cabecalho -->  
+<style>
+.proj{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;margin-top:14px}
+.row2{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--border)}
+.row2 span:last-child{font-weight:700;text-align:right}.row2 small{grid-column:1 / -1;color:var(--muted);font-size:11.5px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:130px;margin:16px 0 22px;position:relative;border-bottom:1px solid var(--border)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;z-index:1}
+.bar div{width:100%;max-width:46px;border-radius:4px 4px 0 0}
+.bar b{font-size:12px;margin-bottom:3px}.bar span{font-size:11px;color:var(--muted);position:absolute;bottom:-18px;white-space:nowrap}
+.lineRef{position:absolute;left:0;right:0;border-top:1px dashed;font-size:10.5px;z-index:0}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.form label{display:block;font-size:12px;color:var(--muted)}
+.form input,.form select{width:100%;margin-top:4px;background:var(--panel2);border:1px solid var(--border);border-radius:7px;color:var(--text);padding:8px;font:inherit}
+.form input:focus,.form select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.form input:disabled{opacity:.4}
+.out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.out div{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:9px}
+.out label{display:block;font-size:11.5px;color:var(--muted)}.out strong{font-size:17px}.out .hl{border-color:var(--blue)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--panel2);border-radius:6px;padding:8px 10px;color:#c9ced6;margin-top:10px;overflow-x:auto}
+@media (max-width:1000px){.proj{grid-template-columns:1fr}}
+@media (max-width:620px){.form,.out{grid-template-columns:1fr 1fr}}
+</style>
+<section class="proj" aria-label="Projeção de inflação e simulador">
+  <div class="card">
+    <h3>Projeção da inflação (IPCA)</h3>
+    <div id="ipcaRows"></div>
+    <div class="bars" id="bars"></div>
+    <p style="font-size:12px;color:var(--muted);margin:0">Barras: IPCA anual esperado (mediana do Boletim Focus). Linhas tracejadas: centro da meta (3%) e teto (4,5%).</p>
+    <div id="poder" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h3>Simulador: rendimento descontada a inflação</h3>
+    <div class="form">
+      <label>Valor inicial (R$)<input id="fIni" type="number" min="0" step="100" value="10000"></label>
+      <label>Aporte mensal (R$)<input id="fApo" type="number" min="0" step="50" value="500"></label>
+      <label>Prazo (anos)<input id="fAnos" type="number" min="1" max="30" step="1" value="5"></label>
+      <label>Imposto de Renda<select id="fIR"><option value="sim">Descontar (tabela regressiva)</option><option value="nao">Sem IR (bruto)</option></select></label>
+      <label style="grid-column:span 2">Investimento<select id="fInv"></select></label>
+      <label>Taxa personalizada (% a.a.)<input id="fTaxa" type="number" step="0.01" value="12"></label>
+      <label>Cenário de inflação<select id="fCen"></select></label>
+      <label>Inflação personalizada (% a.a.)<input id="fInf" type="number" step="0.01" value="5"></label>
+    </div>
+    <div class="out" id="out"></div>
+    <svg id="simChart" viewBox="0 0 720 230" width="100%" style="margin-top:12px" role="img" aria-label="Projeção nominal e real"></svg>
+    <div class="lg"><span><span class="sw" style="background:#6f95ff"></span>Saldo nominal</span><span><span class="sw" style="background:#2fbf7f"></span>Saldo em reais de hoje</span><span><span class="sw" style="background:#7d8793"></span>Total aportado</span></div>
+    <div class="formula" id="formula"></div>
+    <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0">Simulação, não previsão. Taxas nominais constantes no prazo; no cenário Focus, a inflação segue as medianas anuais disponíveis e repete a última depois delas. O IR incide sobre todo o ganho na alíquota do prazo total (simplificação). Sem taxas de custódia ou administração.</p>
+  </div>
+</section>
 
-    <section id="home" class="d-flex"><!--home -->
-      <div class="container align-self-center"><!--container -->
-        <div class="row">
-          <div class="col-lg-6 col-lg-offset-2">
-            <img src="imagens/Logo2.jpeg" width="442">  
-          </div>
-          <div class="col-lg-6">
-            <h1>
-              Hello everyone. It's great to be here. Before I share anything, I decided to come here and tell you a little about myself. My name is Henrique, but I'm known as Balajhones. I'm 37 years old and I have a new hobby: creating content for social media.
-              
-              My initial idea is to create stories with what I'm learning in the English course and record them here.</h1>
-          </div>
-          </div>
-        </div>
-        <div class="row"><!--row -->
-          <div class="col-md-6 capa">
-            
-             
-            
+<section style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px" class="sec2">
+  <style>@media (max-width:900px){.sec2{grid-template-columns:1fr!important}}</style>
+  <div class="card">
+    <h3>Maiores altas e baixas · ativos monitorados</h3>
+    <div id="ranking"></div>
+    <h3 style="margin-top:16px">Agenda</h3>
+    <div id="agenda"></div>
+  </div>
+  <div class="card">
+    <h3>Notícias recentes</h3>
+    <div id="noticias"></div>
+  </div>
+  <div class="card" style="grid-column:1 / -1">
+    <h3>Fontes e confiabilidade</h3>
+    <div style="overflow-x:auto"><table id="tabFontes"></table></div>
+    <div id="errosBox" style="font-size:12px;color:var(--muted);margin-top:8px"></div>
+  </div>
+</section>
 
-           
-          
-        </div><!--/row -->
-      </div><!--/container -->
-    </section><!--/home -->  
-    
+<style>
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--border);margin-top:18px;padding-top:14px;font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--muted);text-decoration:none;margin-right:14px}.foot a:hover{color:var(--text)}
+</style>
+<p style="font-size:12px;color:var(--muted);margin-top:16px">Este painel tem finalidade exclusivamente educacional e informativa. Os dados são provenientes das fontes identificadas e podem apresentar atrasos ou limitações. As análises e alocações são referências gerais, não recomendações individualizadas de investimento. Este conteúdo não substitui a avaliação do perfil de risco, dos objetivos e da situação financeira de cada investidor.</p>
+<footer class="foot">
+  <div><b style="color:var(--text)">Outros conteúdos:</b> <a href="power.html">Power BI</a><a href="rest.html">API REST</a><a href="Pyspark.html">PySpark</a><a href="Explorando.html">Explorando dados</a><a href="Consumindo.html">Consumindo dados</a><a href="politica-de-privacidade.html">Privacidade</a></div>
+  <div><a href="https://www.linkedin.com/in/henrique-balaton-9a90b827/">LinkedIn</a><a href="https://twitter.com/balajhones">Twitter</a><a href="https://www.instagram.com/balajhones/">Instagram</a></div>
+</footer>
+</div>
 
+<script>
+/* =====================================================================
+   Monitor de Mercado — camada de apresentação.
+   Os dados vêm de dados/mercado.json, gerado por scripts/coleta.py
+   (GitHub Actions). Nada aqui inventa valores: campo ausente = "Não confirmado".
+   ===================================================================== */
+const ST={C:['Confirmado','ok'],R:['Confirmado com ressalva','rs'],N:['Não confirmado','nn']};
+const $=id=>document.getElementById(id);
+const n=(x,c=2)=>x==null||isNaN(x)?null:Number(x).toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
+const brl=x=>x==null?null:'R$ '+n(x,2);
+const pct=v=>v==null?null:(v>0?'+':'')+n(v)+'%';
+const cls=v=>v==null?'nc':v>0?'up':v<0?'down':'';
+const dBR=s=>{if(!s)return null;const[y,m,d]=s.slice(0,10).split('-');return `${d}/${m}/${y}`;};
+const dCurto=s=>s?dBR(s).slice(0,5):'';
+const real=(nom,inf)=>((1+nom/100)/(1+inf/100)-1)*100;
+const nd='<span class="nc">Não confirmado</span>';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null,sel='ibov',periodo='1A',horiz=0,perfil='Moderado';
 
-    <section id="recursos">
-      <div class="container">
-        <div class="row">
-        </div>
-      </div>
-    </section>
+/* ---------- carga ---------- */
+async function carregar(){
+  try{
+    const r=await fetch('dados/mercado.json?v='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    D=await r.json();
+    processar();render();
+  }catch(e){
+    $('pillMain').textContent='Erro ao carregar os dados';
+    $('estado').innerHTML=`<div class="card" style="border-color:var(--down)"><b>Erro de coleta.</b> Não foi possível ler <code>dados/mercado.json</code> (${esc(e.message)}). Nenhum valor é exibido no lugar.</div>`;
+  }
+}
 
-    <!-- About Section -->
-    <section class="success" id="about">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12 text-center">
-            
-            <hr class="star-light">
-          </div>
-        </div>
-        <div id="conteudo">
-          <div id="primario">
-            <div class="caixa destaque">
-              <img src="imagens/1.png" width="100%">				   
-            </div>
-          </div>
-        </div><!-- Fim conteudo -->
-        <div class="row">
-          <div class="col-lg-12 text-center">
-            
-            <hr class="star-light">
-          </div>
-        </div>
-        <div id="conteudo">
-          <div id="primario">
-            <div class="caixa destaque">
-              <img src="imagens/2.png" width="100%">				   
-            </div>
-          </div>
-        </div><!-- Fim conteudo -->
-      </div><!-- Fim container -->
-    </section>
+/* ---------- processamento ---------- */
+const M={};
+function processar(){
+  const f=D.focus?.medianas||{};
+  const ano=new Date().getFullYear();
+  const anoFocus=(D.focus?.data_ref||'').slice(0,4)||String(ano);
+  M.anoBase=+anoFocus;
+  M.ipcaFocus=Object.entries(f.IPCA||{}).map(([a,v])=>[+a,v]).sort((a,b)=>a[0]-b[0]);
+  M.selicFocus=f.Selic||{};
+  const prox=M.ipcaFocus.find(([a])=>a===M.anoBase+1)||M.ipcaFocus.find(([a])=>a>M.anoBase);
+  M.ipcaProx=prox;
+  M.cdi=D.macro?.cdi?.valor;M.selic=D.macro?.selic?.valor;M.ipca12=D.macro?.ipca_12m?.valor;
+  M.juroReal=(M.cdi!=null&&prox)?real(M.cdi,prox[1]):null;
+  M.juroReal12=(M.cdi!=null&&M.ipca12!=null)?real(M.cdi,M.ipca12):null;
+  const T=D.tesouro?.titulos||[];
+  const venda=T.filter(t=>t.taxa_compra>0);
+  const primeiro=re=>venda.filter(t=>re.test(t.tipo)).sort((a,b)=>a.vencimento.localeCompare(b.vencimento))[0];
+  M.tSelic=primeiro(/^Tesouro Selic$/i);M.tPre=primeiro(/^Tesouro Prefixado$/i);M.tIpca=primeiro(/^Tesouro IPCA\+$/i);
+  M.tPreLongo=venda.filter(t=>/^Tesouro Prefixado$/i.test(t.tipo)).sort((a,b)=>b.vencimento.localeCompare(a.vencimento))[0];
+  M.tIpcaLongo=venda.filter(t=>/^Tesouro IPCA\+$/i.test(t.tipo)).sort((a,b)=>b.vencimento.localeCompare(a.vencimento))[0];
+  M.ativos=D.ativos||[];
+  M.byId=Object.fromEntries(M.ativos.map(a=>[a.id,a]));
+}
 
+/* ---------- cabeçalho ---------- */
+function cabecalho(){
+  const m=D.mercado||{};
+  const aberto=m.situacao==='aberto';
+  const ib=M.byId.ibov;
+  const dRef=ib?.data_ref||m.ultima_sessao_valida;
+  const dia=dRef?new Date(dRef+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'}):'';
+  $('pillDot').className='d'+(aberto?' aberto':'');
+  $('pillMain').textContent=aberto&&ib?.intradiario?`Pregão em andamento · ${dCurto(dRef)}`:`Dados do fechamento de ${dia}, ${dCurto(dRef)}`;
+  const g=new Date(D.gerado_em);
+  $('pillSub').textContent=`Mercado ${m.situacao||'—'} · coleta em ${g.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
+  const q=M.ativos.filter(a=>a.preco!=null).map(a=>{
+    const v=a.var_pct==null?'<i class="nc">var. n/d</i>':`<i class="${cls(a.var_pct)}">${a.var_pct>0?'▲':a.var_pct<0?'▼':'■'} ${pct(a.var_pct)}</i>`;
+    return `<span class="q">${a.cod} ${fmtPreco(a)} ${v}</span>`;
+  });
+  const nw=(D.noticias||[]).slice(0,10).map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titulo)}<small>${esc(x.veiculo)} · ${dCurto(x.data)}</small></a>`);
+  const mix=[];let j=0;q.forEach((x,i)=>{mix.push(x);if(i%2===1&&nw[j])mix.push(nw[j++]);});
+  const h=mix.join('');$('tape').innerHTML=h+h;
+}
+function fmtPreco(a){
+  if(a.preco==null)return null;
+  if(a.id==='ibov')return n(a.preco,2);
+  if(a.id==='usd')return 'R$ '+n(a.preco,4);
+  return brl(a.preco);
+}
 
-    <footer>
-      <div class="container">
-        <div class="row">
-        
- 
-          <div class="col-md-6 d-flex justify-content-end">
-            <a href="https://www.linkedin.com/in/henrique-balaton-9a90b827/" class="btn btn-outline-dark">
-              <i class="fab fa-linkedin"></i>
-            </a>
-            <a href="https://twitter.com/balajhones" class="btn btn-outline-dark ml-2">
-              <i class="fab fa-twitter"></i>
-            </a>
-            <a href="https://www.instagram.com/balajhones/" class="btn btn-outline-dark ml-2">
-              <i class="fab fa-instagram"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
+/* ---------- KPIs ---------- */
+function kpis(){
+  const mc=D.macro||{},f=D.focus||{};
+  const td=D.tesouro||{};
+  const tx=t=>!t?null:/Selic/i.test(t.tipo)?`Selic + ${n(t.taxa_compra,4)}%`:/IPCA/i.test(t.tipo)?`IPCA + ${n(t.taxa_compra)}%`:`${n(t.taxa_compra)}%`;
+  const anoF=M.ipcaFocus.find(([a])=>a===M.anoBase);
+  const K=[
+    ['Selic (meta)',mc.selic?.valor!=null?n(mc.selic.valor)+'%':null,`ao ano · BCB, ${dBR(mc.selic?.data_ref)||'—'}`,mc.selic],
+    ['CDI',mc.cdi?.valor!=null?n(mc.cdi.valor)+'%':null,`ao ano · BCB, ${dBR(mc.cdi?.data_ref)||'—'}`,mc.cdi],
+    ['IPCA em 12 meses',mc.ipca_12m?.valor!=null?n(mc.ipca_12m.valor)+'%':null,`até ${mesAno(mc.ipca_12m?.data_ref)} · IBGE via BCB`,mc.ipca_12m],
+    ['Juro real aproximado',M.juroReal!=null?n(M.juroReal)+'%':null,M.ipcaProx?`CDI descontado o IPCA esperado para ${M.ipcaProx[0]} (Focus) · cálculo do painel`:'Falta CDI ou Focus',{status:M.juroReal!=null?'R':'N',fonte:'Cálculo do painel'},'hl'],
+    [M.tSelic?.titulo||'Tesouro Selic',tx(M.tSelic),`taxa de referência · ${dBR(td.data_ref)||'—'}`,td,'sm'],
+    [M.tPre?.titulo||'Tesouro Prefixado',tx(M.tPre),`ao ano · ${dBR(td.data_ref)||'—'}`,td],
+    [M.tIpca?.titulo||'Tesouro IPCA+',tx(M.tIpca),`ao ano · ${dBR(td.data_ref)||'—'}`,td,'sm'],
+    [`Focus: IPCA ${anoF?anoF[0]:''}`,anoF?n(anoF[1])+'%':null,`boletim de ${dBR(f.data_ref)||'—'}`,f]
+  ];
+  $('kpis').innerHTML=K.map(([l,v,s,o,c])=>`<div class="kpi ${c==='hl'?'hl':''}" title="Fonte: ${esc(o?.fonte||'—')} · Status: ${ST[o?.status||'N'][0]}"><label>${esc(l)}<span class="dot ${ST[o?.status||'N'][1]}"></span></label><strong class="${c==='sm'?'sm':''}">${v??nd}</strong><small>${s}</small></div>`).join('');
+}
+function mesAno(s){if(!s)return '—';const d=new Date(s+'T12:00');return d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});}
 
-    <!-- JavaScript (Opcional) -->
-    <!-- jQuery primeiro, depois Popper.js, depois Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
-  </body>
+/* ---------- resumo automático (somente fatos dos dados) ---------- */
+function resumo(){
+  const ib=M.byId.ibov,us=M.byId.usd,mc=D.macro||{};
+  const acoes=M.ativos.filter(a=>a.var_pct!=null&&!['ibov','usd'].includes(a.id)).sort((a,b)=>b.var_pct-a.var_pct);
+  let titulo='Dados do pregão indisponíveis';
+  let txt='Não foi possível confirmar o fechamento do Ibovespa nesta coleta.';
+  if(ib?.preco!=null){
+    const sobe=ib.var_pct>0;
+    titulo=`Ibovespa ${ib.var_pct==null?'sem variação confirmada':(sobe?'sobe ':'cai ')+n(Math.abs(ib.var_pct))+'%'}, aos ${n(ib.preco,0)} pontos`;
+    if(us?.var_pct!=null)titulo+=`; dólar ${us.var_pct>0?'sobe':'cai'} ${n(Math.abs(us.var_pct))}%`;
+    const s=ib.serie||[];
+    const ini=s.length>21?s[s.length-22]:null;
+    txt=`O Ibovespa ${ib.intradiario?'está em':'fechou em'} ${n(ib.preco,2)} pontos`+(ib.fech_anterior!=null?` (${pct(ib.var_pct)} frente a ${n(ib.fech_anterior,2)} em ${dBR(ib.data_anterior)}).`:` (${pct(ib.var_pct)} no dia).`);
+    if(ini)txt+=` Em cerca de um mês (21 pregões), a variação é de ${pct((ib.preco/ini[1]-1)*100)}.`;
+    if(ib.min52!=null)txt+=` Nas últimas 52 semanas, oscilou entre ${n(ib.min52,0)} e ${n(ib.max52,0)} pontos.`;
+    if(us?.preco!=null)txt+=` O dólar comercial está em R$ ${n(us.preco,4)}.`;
+  }
+  const li=[];
+  if(acoes.length){const a=acoes[0],b=acoes[acoes.length-1];li.push(`<b>Entre os ativos monitorados.</b> Maior alta: ${a.cod} (${pct(a.var_pct)}). Maior queda: ${b.cod} (${pct(b.var_pct)}).`);}
+  if(mc.ipca_12m?.valor!=null){const ac=mc.ipca_12m.valor;li.push(`<b>Inflação ${ac>4.5?'acima do teto':ac<1.5?'abaixo do piso':'dentro do intervalo'} da meta.</b> O IPCA de ${mesAno(mc.ipca_mes?.data_ref)} foi de ${n(mc.ipca_mes?.valor)}% e acumula ${n(ac)}% em 12 meses. O teto da meta é 4,5%.`);}
+  if(M.selic!=null)li.push(`<b>Juros.</b> Selic em ${n(M.selic)}% e CDI em ${n(M.cdi)}% ao ano${M.juroReal!=null?`; juro real esperado de cerca de ${n(M.juroReal)}%`:''}.`);
+  const prox=proximosEventos().slice(0,3).map(e=>`${e.data.slice(0,5)}: ${e.nome}`);
+  if(prox.length)li.push(`<b>Próximos eventos:</b> ${prox.join(' · ')}.`);
+  const dRef=ib?.data_ref?new Date(ib.data_ref+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):'—';
+  $('resumo').innerHTML=`<div><div class="eyebrow">Resumo do pregão · ${dRef}${ib?.intradiario?' · parcial':''}</div><h2>${titulo}</h2><p>${txt}</p><p style="margin-top:8px;font-size:12px;color:var(--muted)">Texto gerado automaticamente a partir dos dados coletados (Yahoo Finance e Banco Central). Sem interpretação de causas.</p></div><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+
+/* ---------- lista de ativos (inclui indicadores macro) ---------- */
+function itensMacro(){
+  const mc=D.macro||{};
+  const mk=(id,cod,nome,o,fmt,serie)=>({id,cod,nome,classe:'Juros e inflação',macro:true,preco:o?.valor,data_ref:o?.data_ref,status:o?.status||'N',fonte:o?.fonte,link:o?.link,nota:o?.nota||'',fmt,serie:serie||null,anterior:o?.anterior,data_anterior:o?.data_anterior});
+  return [
+    mk('selic','SELIC','Selic meta',mc.selic,v=>n(v)+'% a.a.'),
+    mk('cdi','CDI','CDI anualizado',mc.cdi,v=>n(v)+'% a.a.'),
+    mk('ipca12','IPCA 12M','IPCA acumulado em 12 meses',mc.ipca_12m,v=>n(v)+'%',mc.ipca_12m?.serie),
+    mk('ipcam','IPCA MÊS','IPCA mensal',mc.ipca_mes,v=>n(v)+'%',mc.ipca_mes?.serie),
+    mk('ptax','PTAX','Dólar PTAX venda',mc.ptax,v=>'R$ '+n(v,4))
+  ];
+}
+const CATS=['Índices','Câmbio','Juros e inflação','Ações','ETFs','FIIs'];
+function todos(){return [...M.ativos,...itensMacro()];}
+function lista(){
+  const T=todos();
+  $('lista').innerHTML=CATS.map(c=>{
+    const it=T.filter(a=>a.classe===c);if(!it.length)return '';
+    return `<div style="margin-bottom:10px"><h3 style="margin:6px 0">${c}</h3>`+it.map(a=>{
+      const p=a.macro?(a.preco!=null?a.fmt(a.preco):null):fmtPreco(a);
+      const v=a.macro?'':(a.var_pct==null?'<span class="nc">n/d</span>':`<span class="${cls(a.var_pct)}">${a.var_pct>0?'▲':a.var_pct<0?'▼':'■'} ${pct(a.var_pct)}</span>`);
+      return `<button class="item ${a.id===sel?'sel':''}" data-id="${a.id}"><span><span class="c">${a.cod}</span><span class="dot ${ST[a.status][1]}"></span><br><span class="n">${esc(a.nome)}</span></span><span class="r">${p??'<span class="nc">n/d</span>'}<br>${v}</span></button>`;
+    }).join('')+'</div>';
+  }).join('');
+  document.querySelectorAll('#lista .item').forEach(b=>b.onclick=()=>{sel=b.dataset.id;horiz=0;lista();detalhe();if(innerWidth<720)$('detTopo').scrollIntoView({behavior:'smooth'});});
+}
+
+/* ---------- detalhe + gráfico + projeção ---------- */
+const PER={'5D':5,'1M':21,'6M':126,'1A':Infinity};
+const HOR={0:'Sem projeção',21:'1 mês',63:'3 meses',126:'6 meses',252:'12 meses'};
+function detalhe(){
+  const a=todos().find(x=>x.id===sel);if(!a)return;
+  const p=a.macro?(a.preco!=null?a.fmt(a.preco):null):fmtPreco(a);
+  const v=a.macro?(a.anterior!=null&&a.preco!=null?`<span class="nc">Anterior: ${a.fmt(a.anterior)} (${dBR(a.data_anterior)})</span>`:''):(a.var_pct==null?'<span class="nc">Variação não confirmada</span>':`<span class="${cls(a.var_pct)}">${pct(a.var_pct)}</span>`+(a.fech_anterior!=null?` <span style="color:var(--muted);font-size:12.5px">vs. ${fmtPreco({...a,preco:a.fech_anterior})} em ${dBR(a.data_anterior)}</span>`:''));
+  $('detTopo').innerHTML=`<div style="color:var(--muted);font-size:12.5px">${a.classe} · ${a.cod}</div><div style="font-size:17px;font-weight:700">${esc(a.nome)}</div><div class="price">${p??'<span class="nc">Não confirmado</span>'}</div><div>${v}</div><div style="font-size:12px;color:var(--muted);margin-top:6px">${a.intradiario?'Cotação intradiária':'Data de referência'}: ${dBR(a.data_ref)||'não confirmada'} · <span class="dot ${ST[a.status][1]}" style="margin:0 4px 0 0"></span>${ST[a.status][0]}</div>`;
+  const s=a.serie||[];
+  const podeProj=!a.macro&&a.vol_diaria!=null&&s.length>=60;
+  $('ctrl').innerHTML=Object.keys(PER).map(k=>`<button data-p="${k}" class="${k===periodo?'on':''}" ${s.length<Math.min(PER[k],s.length?PER[k]:2)+1&&PER[k]!==Infinity?'disabled':''} ${!s.length?'disabled':''}>${k}</button>`).join('')+
+   `<span class="sep"></span><span style="font-size:12px;color:var(--muted)">Projeção:</span>`+Object.entries(HOR).map(([k,l])=>`<button data-h="${k}" class="${+k===horiz?'on':''}" ${(+k&&!podeProj)?'disabled':''}>${l}</button>`).join('');
+  document.querySelectorAll('#ctrl [data-p]').forEach(b=>b.onclick=()=>{periodo=b.dataset.p;detalhe();});
+  document.querySelectorAll('#ctrl [data-h]').forEach(b=>b.onclick=()=>{horiz=+b.dataset.h;detalhe();});
+  grafico(a,podeProj);
+  // indicadores
+  let ind=[];
+  if(a.classe==='Ações')ind=[['Abertura',brl(a.abertura)],['Máxima',brl(a.maxima)],['Mínima',brl(a.minima)],['Volume (ações)',a.volume!=null?n(a.volume,0):null],['P/L',a.pl!=null?n(a.pl)+'x':null],['Dividend Yield 12m',a.dy_12m_pct!=null?n(a.dy_12m_pct)+'%':null],['Mín. 52 sem.',brl(a.min52)],['Máx. 52 sem.',brl(a.max52)]];
+  else if(a.classe==='FIIs')ind=[['Dividend Yield 12m',a.dy_12m_pct!=null?n(a.dy_12m_pct)+'%':null],['Último rendimento',a.ult_rend!=null?`${brl(a.ult_rend)} (${dBR(a.ult_rend_data)})`:null],['P/VP',a.pvp!=null?n(a.pvp):null],['Patrimônio líquido',null],['Mín. 52 sem.',brl(a.min52)],['Máx. 52 sem.',brl(a.max52)],['Volume (cotas)',a.volume!=null?n(a.volume,0):null]];
+  else if(a.classe==='ETFs')ind=[['Abertura',brl(a.abertura)],['Máxima',brl(a.maxima)],['Mínima',brl(a.minima)],['Volume (cotas)',a.volume!=null?n(a.volume,0):null],['Mín. 52 sem.',brl(a.min52)],['Máx. 52 sem.',brl(a.max52)]];
+  else if(a.id==='ibov')ind=[['Abertura',n(a.abertura)],['Máxima',n(a.maxima)],['Mínima',n(a.minima)],['Mín. 52 sem.',n(a.min52)],['Máx. 52 sem.',n(a.max52)]];
+  else if(a.id==='usd')ind=[['Abertura',a.abertura!=null?'R$ '+n(a.abertura,4):null],['Máxima',a.maxima!=null?'R$ '+n(a.maxima,4):null],['Mínima',a.minima!=null?'R$ '+n(a.minima,4):null],['PTAX venda',D.macro?.ptax?.valor!=null?`R$ ${n(D.macro.ptax.valor,4)} (${dBR(D.macro.ptax.data_ref)})`:null],['Mín. 52 sem.',a.min52!=null?'R$ '+n(a.min52,4):null],['Máx. 52 sem.',a.max52!=null?'R$ '+n(a.max52,4):null]];
+  if(a.vol_anual_pct!=null)ind.push(['Volatilidade anual',n(a.vol_anual_pct)+'%']);
+  const fonte=a.fonte?`Fonte: ${esc(a.fonte)}${a.link?` · <a href="${esc(a.link)}" target="_blank" rel="noopener">abrir fonte</a>`:''} · Data: ${dBR(a.data_ref)||'—'}`:'Fonte não identificada.';
+  $('ind').innerHTML=ind.map(([l,x])=>`<div title="${esc((a.fonte||'')+' · '+(dBR(a.data_ref)||''))}"><label>${l}</label><strong class="${x==null?'nc':''}">${x??'Não confirmado'}</strong></div>`).join('');
+  document.querySelectorAll('#ind div').forEach(el=>el.onclick=()=>$('fonteBox').innerHTML=fonte);
+  $('fonteBox').innerHTML=fonte+(a.classe==='Ações'||a.classe==='FIIs'?' · Dividend Yield calculado pelo painel: proventos dos últimos 12 meses ÷ preço.':'');
+  $('detObs').textContent=a.nota||'';
+}
+
+function grafico(a,podeProj){
+  const svg=$('chart'),W=760,H=280,pl=58,pr=14,pt=12,pb=28;
+  const s0=a.serie||[];
+  $('projBox').innerHTML='';
+  if(s0.length<2){
+    svg.innerHTML='';svg.style.display='none';
+    $('chartNota').innerHTML=`<div class="explain">Gráfico desabilitado: não há série histórica confirmada para ${esc(a.cod)} nesta coleta. Nenhum ponto é simulado.</div>`;
+    return;
+  }
+  svg.style.display='';
+  const nPts=PER[periodo]===Infinity?s0.length:Math.min(s0.length,PER[periodo]+1);
+  const s=s0.slice(-nPts);
+  const ult=s[s.length-1][1];
+  const sig=a.vol_diaria;
+  const H_=podeProj?horiz:0;
+  // cone (lognormal, sem tendência): P·exp(±z·σ·√k)
+  const cone=[];
+  if(H_){for(let k=0;k<=H_;k++){const d=sig*Math.sqrt(k);cone.push([k,ult*Math.exp(-1.96*d),ult*Math.exp(-d),ult*Math.exp(d),ult*Math.exp(1.96*d)]);}}
+  const vals=s.map(x=>x[1]).concat(cone.flatMap(c=>[c[1],c[4]]));
+  let mn=Math.min(...vals),mx=Math.max(...vals);const pad=(mx-mn)*.06||mx*.01;mn-=pad;mx+=pad;
+  const total=(s.length-1)+H_;
+  const X=i=>pl+(W-pl-pr)*(total?i/total:0),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+  const fmtY=v=>a.id==='ibov'?n(v/1000,1)+' mil':a.id==='usd'?n(v,3):a.macro?n(v):n(v);
+  let g='';
+  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2e343d"/><text x="${pl-6}" y="${Y(v)+4}" fill="#959fab" font-size="11" text-anchor="end">${fmtY(v)}</text>`;}
+  const nt=Math.min(6,s.length);for(let i=0;i<nt;i++){const j=Math.round(i*(s.length-1)/Math.max(1,nt-1));g+=`<text x="${X(j)}" y="${H-8}" fill="#959fab" font-size="11" text-anchor="middle">${dCurto(s[j][0])}</text>`;}
+  const subiu=ult>=s[0][1];const cor=a.macro?'#6f95ff':subiu?'#2fbf7f':'#e57a6e';
+  const pts=s.map((x,i)=>`${X(i)},${Y(x[1])}`).join(' ');
+  g+=`<polygon points="${X(0)},${H-pb} ${pts} ${X(s.length-1)},${H-pb}" fill="${cor}" opacity=".08"/><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="2"/>`;
+  if(H_){
+    const o=s.length-1;
+    const band=(lo,hi,op)=>`<polygon points="${cone.map(c=>`${X(o+c[0])},${Y(c[hi])}`).join(' ')} ${cone.slice().reverse().map(c=>`${X(o+c[0])},${Y(c[lo])}`).join(' ')}" fill="#6f95ff" opacity="${op}"/>`;
+    g+=band(1,4,.12)+band(2,3,.22);
+    g+=`<line x1="${X(o)}" x2="${X(o+H_)}" y1="${Y(ult)}" y2="${Y(ult)}" stroke="#6f95ff" stroke-dasharray="4 4"/><line x1="${X(o)}" x2="${X(o)}" y1="${pt}" y2="${H-pb}" stroke="#4a5568" stroke-dasharray="2 3"/><text x="${X(o)+5}" y="${pt+11}" fill="#959fab" font-size="11">projeção →</text>`;
+    const c=cone[cone.length-1];
+    const f=x=>a.id==='ibov'?n(x,0)+' pts':a.id==='usd'?'R$ '+n(x,3):brl(x);
+    $('projBox').innerHTML=`<div><label>Preço de partida</label><strong>${f(ult)}</strong></div><div><label>Faixa de 68% em ${HOR[H_]}</label><strong>${f(c[2])} a ${f(c[3])}</strong></div><div><label>Faixa de 95% em ${HOR[H_]}</label><strong>${f(c[1])} a ${f(c[4])}</strong></div>`;
+  }
+  g+=`<circle cx="${X(s.length-1)}" cy="${Y(ult)}" r="3.5" fill="${cor}"/><line id="hv" y1="${pt}" y2="${H-pb}" stroke="#959fab" stroke-width="1" opacity="0"/>`;
+  svg.innerHTML=g;
+  // dica ao passar o mouse
+  svg.onmousemove=e=>{
+    const r=svg.getBoundingClientRect(),xs=(e.clientX-r.left)*W/r.width;
+    const i=Math.round((xs-pl)/((W-pl-pr)/Math.max(1,total)));
+    const tip=$('tip'),hv=svg.querySelector('#hv');
+    if(i<0||i>s.length-1){tip.style.display='none';hv.setAttribute('opacity',0);return;}
+    const x=s[i];hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i));hv.setAttribute('opacity',.5);
+    tip.innerHTML=`${dBR(x[0])} · <b>${a.macro?a.fmt(x[1]):fmtPreco({...a,preco:x[1]})}</b>`;
+    tip.style.display='block';tip.style.left=Math.min(r.width-150,(X(i)*r.width/W)+8)+'px';tip.style.top='6px';
+  };
+  svg.onmouseleave=()=>{$('tip').style.display='none';svg.querySelector('#hv')?.setAttribute('opacity',0);};
+  const p0=s[0][1];
+  let nota=`Série real de ${dBR(s[0][0])} a ${dBR(s[s.length-1][0])} (${s.length} pontos). Variação no período: <b class="${cls(ult-p0)}">${pct((ult/p0-1)*100)}</b>.`;
+  if(H_)nota+=` <br><b>Como ler a projeção:</b> faixa estatística calculada com a volatilidade real dos últimos ${a.n_retornos} pregões (σ diária = ${n(sig*100,2)}%), sem tendência de alta ou queda. A faixa escura cobre cerca de 68% dos cenários e a clara, cerca de 95%, se a volatilidade passada se repetir. Não é previsão nem recomendação: eventos novos podem levar o preço para fora da faixa.`;
+  else if(!podeProj&&!a.macro)nota+=' Projeção indisponível: são necessários ao menos 60 pregões para estimar a volatilidade.';
+  $('chartNota').innerHTML=`<div style="font-size:12.5px;color:var(--muted);margin-top:4px">${nota}</div>`;
+}
+
+/* ---------- alocação de referência (sem teste de perfil) ---------- */
+const CL=['Renda fixa','Ações brasileiras','FIIs','ETFs brasileiros','ETFs internacionais','Caixa'];
+const COR={'Renda fixa':'#5b8def','Ações brasileiras':'#2fbf7f','FIIs':'#e0b84f','ETFs brasileiros':'#a58be8','ETFs internacionais':'#4fc3c9','Caixa':'#7d8793'};
+const PERFIS={
+  Conservador:{al:[90,2,3,2,3,0],h:'até 2 anos',j:()=>`Com a Selic em ${n(M.selic)}% e juro real perto de ${n(M.juroReal,1)}%, a renda fixa pós-fixada mantém quase toda a carteira de referência.`},
+  Moderado:{al:[65,12,8,5,10,0],h:'2 a 5 anos',j:()=>`Com juro real de ${n(M.juroReal,1)}%, a renda fixa segue como base; renda variável e exterior entram em peso moderado para diversificar.`},
+  Agressivo:{al:[30,25,10,5,22,8],h:'acima de 5 anos',j:()=>`Com horizonte acima de 5 anos, a referência amplia renda variável e exterior e mantém caixa para atravessar a volatilidade.`}
+};
+function teses(){
+  const ib=M.byId.ibov,us=M.byId.usd,bv=M.byId.bova11,iv=M.byId.ivvb11,mx=M.byId.mxrf11;
+  return {
+    'Renda fixa':[`Selic em ${n(M.selic)}% e CDI em ${n(M.cdi)}%.`,`CDI vs. IPCA de 12 meses (${n(M.ipca12)}%): juro real de ${n(M.juroReal12)}%.`,'Prefixados perdem valor se os juros subirem; pós-fixados perdem atratividade com cortes.','Decisões do Copom e revisão das expectativas do Focus.'],
+    'Ações brasileiras':[`Ibovespa em ${n(ib?.preco,0)} pts (${dBR(ib?.data_ref)}).`,`Volatilidade anual do índice de ${n(ib?.vol_anual_pct)}%; 52 semanas entre ${n(ib?.min52,0)} e ${n(ib?.max52,0)} pts.`,'Juros altos encarecem o capital e reduzem o valor presente dos lucros.','Início de cortes da Selic, fluxo estrangeiro e balanços.'],
+    'FIIs':['Classe própria dentro da renda variável brasileira.',mx?.dy_12m_pct!=null?`MXRF11 com dividend yield de ${n(mx.dy_12m_pct)}% em 12 meses.`:'Dividend yield dos FIIs monitorados não confirmado.','Juros altos competem com a renda fixa isenta; vacância e inadimplência.','Mudança de juros, de rendimentos ou de vacância.'],
+    'ETFs brasileiros':['BOVA11 replica o Ibovespa.',bv?.preco!=null?`BOVA11 a ${brl(bv.preco)} (${dBR(bv.data_ref)}).`:'Cotação do BOVA11 não confirmada.','Mesmo risco do índice, concentrado em bancos e commodities.','Os mesmos fatores do Ibovespa.'],
+    'ETFs internacionais':['IVVB11 tem exposição econômica ao S&P 500, em reais.',us?.preco!=null?`Dólar a R$ ${n(us.preco,4)}${iv?.vol_anual_pct!=null?`; volatilidade do IVVB11 de ${n(iv.vol_anual_pct)}% ao ano`:''}.`:'Dólar não confirmado.','O retorno em reais depende do câmbio.','Juros americanos, bolsas dos EUA e real.'],
+    'Caixa':['Liquidez para oportunidades e despesas.',`CDI de ${n(M.cdi)}% como referência de baixo risco.`,'Rende menos que aplicações de prazo maior.','Mudança na necessidade de liquidez.']
+  };
+}
+function alocacao(){
+  $('seg').innerHTML=Object.keys(PERFIS).map(p=>`<button class="${p===perfil?'on':''}" data-p="${p}">${p}</button>`).join('');
+  document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{perfil=b.dataset.p;try{localStorage.setItem('perfilRef',perfil)}catch(e){}alocacao();});
+  const P=PERFIS[perfil],al=P.al,soma=al.reduce((s,x)=>s+x,0);
+  $('just').innerHTML=`Horizonte: ${P.h}. ${P.j()}${soma!==100?' <b class="down">Erro: soma '+soma+'%</b>':''}`;
+  const C=2*Math.PI*60;let off=0;
+  $('donut').innerHTML=CL.map((c,i)=>{if(!al[i])return'';const len=C*al[i]/100;const s=`<circle r="60" cx="80" cy="80" fill="none" stroke="${COR[c]}" stroke-width="26" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`;off+=len;return s;}).join('')+`<text x="80" y="85" text-anchor="middle" fill="#e9ecf0" font-size="14" font-weight="700">${perfil}</text>`;
+  $('legend').innerHTML=CL.map((c,i)=>al[i]?`<div><span><span class="sw" style="background:${COR[c]}"></span>${c}</span><b>${al[i]}%</b></div>`:'').join('')+`<div style="border-top:1px solid var(--border);padding-top:3px"><span>Total</span><b>${soma}%</b></div>`;
+  const T=teses();
+  $('teses').innerHTML='<h3 style="margin:10px 0 0">Teses por classe · pontos de atenção</h3>'+CL.map((c,i)=>{if(!al[i])return'';const t=T[c];return `<div class="thesis"><h4>${c} (${al[i]}%)</h4><p><b>Contexto:</b> ${t[0]}</p><p><b>Dado:</b> ${t[1]}</p><p><b>Risco:</b> ${t[2]}</p><p><b>O que mudaria:</b> ${t[3]}</p></div>`;}).join('')+'<p style="font-size:11.5px;color:var(--muted)">Referências educacionais com a reserva de emergência fora da carteira. Não são recomendações individualizadas.</p>';
+}
+
+/* ---------- inflação ---------- */
+function inflacao(){
+  const mc=D.macro||{},f=D.focus||{};
+  const mens=f.medianas?.['IPCA mensal']||{};
+  const R=[];
+  if(mc.ipca_mes?.valor!=null)R.push([`IPCA de ${mesAno(mc.ipca_mes.data_ref)}`,n(mc.ipca_mes.valor)+'%','IBGE, via SGS 433 do Banco Central.']);
+  if(mc.ipca_12m?.valor!=null)R.push(['Acumulado em 12 meses',n(mc.ipca_12m.valor)+'%',mc.ipca_12m.valor>4.5?'Acima do teto de 4,5% da meta.':'Dentro do intervalo da meta (1,5% a 4,5%).']);
+  const ia=mc.ipca_ano;
+  if(ia?.valor!=null){
+    R.push([`Acumulado em ${ia.ano} (${ia.meses} meses)`,n(ia.valor)+'%','Cálculo do painel: produto dos IPCAs mensais.']);
+    // completa o ano com as medianas mensais do Focus para os meses faltantes
+    const faltam=[];for(let m=ia.meses+1;m<=12;m++){const k=String(m).padStart(2,'0')+'/'+ia.ano;if(mens[k]!=null)faltam.push([k,mens[k]]);}
+    if(ia.meses<12&&faltam.length===12-ia.meses){
+      let ac=1+ia.valor/100;faltam.forEach(([,v])=>ac*=1+v/100);
+      R.push([`${ia.ano} projetado = realizado × Focus mensal`,n((ac-1)*100)+'%',`Meses faltantes pelo Focus: ${faltam.map(([k,v])=>k.slice(0,2)+': '+n(v)+'%').join(', ')}. Cálculo do painel.`]);
+    }
+  }
+  if(M.juroReal12!=null)R.push(['Juro real no passado (CDI ÷ IPCA 12m)',n(M.juroReal12)+'%',`(1 + ${n(M.cdi)}%) ÷ (1 + ${n(M.ipca12)}%) − 1.`]);
+  if(M.juroReal!=null)R.push([`Juro real esperado (CDI ÷ Focus ${M.ipcaProx[0]})`,n(M.juroReal)+'%',`(1 + ${n(M.cdi)}%) ÷ (1 + ${n(M.ipcaProx[1])}%) − 1, se o CDI ficar constante.`]);
+  $('ipcaRows').innerHTML=R.length?R.map(([a,b,c])=>`<div class="row2"><span>${a}</span><span>${b}</span><small>${c}</small></div>`).join(''):`<p class="nc">IPCA não confirmado nesta coleta.</p>`;
+  const B=M.ipcaFocus.slice(0,4);
+  if(B.length){
+    const max=Math.max(6,...B.map(b=>b[1]+.5)),y=v=>v/max*100;
+    $('bars').innerHTML=`<div class="lineRef" style="bottom:${y(4.5)}%;border-color:var(--down);color:var(--down)"><span style="position:absolute;right:0;top:-14px">teto 4,5%</span></div><div class="lineRef" style="bottom:${y(3)}%;border-color:var(--up);color:var(--up)"><span style="position:absolute;right:0;top:-14px">meta 3%</span></div>`+
+      B.map(([a,v])=>`<div class="bar"><b>${n(v)}%</b><div style="height:${y(v)}%;background:${v>4.5?'#c9685d':'#5b8def'}"></div><span>${a}</span></div>`).join('');
+    let p=1000;const fut=B.filter(([a])=>a>M.anoBase);
+    $('poder').innerHTML=fut.length?fut.map(([a,v])=>{p/=1+v/100;return `<div class="row2"><span>R$ 1.000 de hoje valerão, no fim de ${a}</span><span>${brl(p)}</span></div>`;}).join('')+'<p style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Poder de compra descontado pelo IPCA esperado pelo Focus a partir do fim do ano corrente.</p>':'';
+  }else{$('bars').innerHTML='<p class="nc" style="align-self:center">Focus não confirmado nesta coleta.</p>';}
+}
+
+/* ---------- simulador ---------- */
+function opcoesSim(){
+  const op=[];
+  if(M.cdi!=null)op.push(['cdi',`100% do CDI (${n(M.cdi)}% a.a.)`,()=>M.cdi,false]);
+  if(M.tSelic&&M.selic!=null)op.push(['tsel',`${M.tSelic.titulo} (Selic + ${n(M.tSelic.taxa_compra,4)}%)`,()=>((1+M.selic/100)*(1+M.tSelic.taxa_compra/100)-1)*100,false]);
+  if(M.tPreLongo)op.push(['pre',`${M.tPreLongo.titulo} (${n(M.tPreLongo.taxa_compra)}% a.a.)`,()=>M.tPreLongo.taxa_compra,false]);
+  if(M.tIpcaLongo)op.push(['ipca',`${M.tIpcaLongo.titulo} (IPCA + ${n(M.tIpcaLongo.taxa_compra)}%)`,()=>M.tIpcaLongo.taxa_compra,true]);
+  op.push(['custom','Taxa personalizada',()=>+$('fTaxa').value||0,false]);
+  M.opSim=op;
+  $('fInv').innerHTML=op.map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('');
+  const c=[];
+  if(M.ipcaFocus.length)c.push(['focus',`Focus (${M.ipcaFocus.filter(([a])=>a>M.anoBase).map(([a,v])=>n(v)+'%').join(' → ')})`]);
+  c.push(['meta','Centro da meta (3,00%)'],['teto','Teto da meta (4,50%)'],['custom','Inflação personalizada']);
+  $('fCen').innerHTML=c.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+}
+function infPath(anos){
+  const c=$('fCen').value,arr=[];const fut=M.ipcaFocus.filter(([a])=>a>M.anoBase).map(x=>x[1]);
+  for(let i=0;i<anos;i++)arr.push(c==='focus'?(fut[i]??fut[fut.length-1]):c==='meta'?3:c==='teto'?4.5:(+$('fInf').value||0));
+  return arr;
+}
+const aliqIR=m=>{const d=m*30;return d<=180?22.5:d<=360?20:d<=720?17.5:15;};
+function simular(){
+  if(!M.opSim)return;
+  const ini=Math.max(0,+$('fIni').value||0),apo=Math.max(0,+$('fApo').value||0);
+  const anos=Math.min(30,Math.max(1,Math.round(+$('fAnos').value||1)));
+  const o=M.opSim.find(x=>x[0]===$('fInv').value)||M.opSim[0],inf=infPath(anos);
+  $('fTaxa').disabled=o[0]!=='custom';$('fInf').disabled=$('fCen').value!=='custom';
+  const nom=i=>o[3]?((1+o[2]()/100)*(1+inf[i]/100)-1)*100:o[2]();
+  let saldo=ini,ap=ini,defl=1;const pts=[{m:0,nom:ini,real:ini,ap:ini}];
+  for(let i=0;i<anos;i++){const rm=Math.pow(1+nom(i)/100,1/12)-1,im=Math.pow(1+inf[i]/100,1/12)-1;for(let k=0;k<12;k++){saldo=saldo*(1+rm)+apo;ap+=apo;defl*=1+im;}pts.push({m:(i+1)*12,nom:saldo,real:saldo/defl,ap});}
+  const al=$('fIR').value==='sim'?aliqIR(anos*12):0,ir=Math.max(0,saldo-ap)*al/100,liq=saldo-ir,lr=liq/defl;
+  $('out').innerHTML=[['Total aportado',brl(ap)],['Saldo bruto',brl(saldo)],[`IR (${n(al,1)}%)`,brl(ir)],['Saldo líquido',brl(liq)],['Inflação acumulada no prazo',n((defl-1)*100)+'%'],['Líquido em reais de hoje',brl(lr),'hl'],['Ganho real sobre o aportado',pct((lr/ap-1)*100)],['Juro real no 1º ano',n(real(nom(0),inf[0]))+'% a.a.']].map(([a,b,c])=>`<div class="${c||''}"><label>${a}</label><strong>${b}</strong></div>`).join('');
+  const W=720,H=230,pl=64,pr=12,pt=10,pb=26,mx=Math.max(...pts.map(x=>x.nom))*1.05,mM=pts[pts.length-1].m;
+  const X=m=>pl+(W-pl-pr)*m/mM,Y=v=>pt+(H-pt-pb)*(1-v/mx);
+  let g='';for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2e343d"/><text x="${pl-6}" y="${Y(v)+4}" fill="#959fab" font-size="11" text-anchor="end">${v>=1e6?n(v/1e6,1)+' mi':n(v/1e3,0)+' mil'}</text>`;}
+  const st=Math.ceil(pts.length/10);pts.forEach((x,i)=>{if(i%st===0||i===pts.length-1)g+=`<text x="${X(x.m)}" y="${H-8}" fill="#959fab" font-size="11" text-anchor="middle">${x.m/12}a</text>`;});
+  const ln=(k,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.2" points="${pts.map(x=>X(x.m)+','+Y(x[k])).join(' ')}"/>`;
+  $('simChart').innerHTML=g+ln('ap','#7d8793')+ln('real','#2fbf7f')+ln('nom','#6f95ff');
+  $('formula').innerHTML=`Juro real = (1 + nominal) ÷ (1 + inflação) − 1 → (1 + ${n(nom(0))}%) ÷ (1 + ${n(inf[0])}%) − 1 = <b>${n(real(nom(0),inf[0]))}%</b> no 1º ano<br>Saldo em reais de hoje = saldo líquido ÷ inflação acumulada → ${brl(liq)} ÷ ${n(defl,4)} = <b>${brl(lr)}</b>`;
+}
+['fIni','fApo','fAnos','fInv','fTaxa','fCen','fInf','fIR'].forEach(id=>{$(id).addEventListener('input',simular);$(id).addEventListener('change',simular);});
+
+/* ---------- agenda, ranking, notícias, fontes ---------- */
+function proximosEventos(){
+  const hoje=new Date();hoje.setHours(0,0,0,0);const ev=[];
+  Object.entries(D.feriados_b3||{}).forEach(([d,nm])=>{const dt=new Date(d+'T12:00');if(dt>=hoje)ev.push({dt,data:dBR(d),nome:`${nm} · B3 sem pregão`,imp:'Calendário',fonte:'Calendário BVMF (pacote holidays)'});});
+  const seg=new Date(hoje);seg.setDate(seg.getDate()+((8-seg.getDay())%7||7));
+  ev.push({dt:seg,data:dBR(seg.toISOString().slice(0,10)),nome:'Boletim Focus (publicado às segundas)',imp:'Alta',fonte:'Banco Central'});
+  return ev.sort((a,b)=>a.dt-b.dt).slice(0,8);
+}
+function rodape(){
+  const rk=M.ativos.filter(a=>a.var_pct!=null&&!['ibov','usd'].includes(a.id)).sort((a,b)=>b.var_pct-a.var_pct);
+  $('ranking').innerHTML=rk.length?`<table><thead><tr><th>Ativo</th><th>Preço</th><th>Variação</th><th>Data</th></tr></thead><tbody>${rk.map(a=>`<tr><td><b>${a.cod}</b></td><td>${fmtPreco(a)}</td><td class="${cls(a.var_pct)}">${pct(a.var_pct)}</td><td>${dBR(a.data_ref)}</td></tr>`).join('')}</tbody></table><p style="font-size:11.5px;color:var(--muted)">Ranking apenas entre os ativos monitorados, não de todo o Ibovespa. Fonte: Yahoo Finance.</p>`:'<p class="nc">Sem variações confirmadas.</p>';
+  $('agenda').innerHTML=`<table><thead><tr><th>Data</th><th>Evento</th><th>Importância</th></tr></thead><tbody>${proximosEventos().map(e=>`<tr><td>${e.data}</td><td>${esc(e.nome)}</td><td>${e.imp}</td></tr>`).join('')}</tbody></table><p style="font-size:11.5px;color:var(--muted)">Datas do Copom, da divulgação do IPCA e de balanços não são coletadas automaticamente; confira no <a href="https://www.bcb.gov.br/publicacoes/calendarioreunioescopom" target="_blank" rel="noopener">Banco Central</a>, no <a href="https://www.ibge.gov.br/calendario-indicadores-novoportal.html" target="_blank" rel="noopener">IBGE</a> e no <a href="https://www.b3.com.br/pt_br/solucoes/plataformas/puma-trading-system/para-participantes-e-traders/calendario-de-negociacao/feriados/" target="_blank" rel="noopener">calendário da B3</a>.</p>`;
+  const N=D.noticias||[];
+  $('noticias').innerHTML=N.length?N.slice(0,12).map(x=>`<div class="thesis"><a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;font-weight:600">${esc(x.titulo)}</a><p>${esc(x.veiculo)} · ${new Date(x.data).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · tema: ${esc(x.tema)}</p></div>`).join('')+'<p style="font-size:11.5px;color:var(--muted)">Manchetes reunidas do Google Notícias (RSS), sem resumo nem interpretação. A data é a da publicação, não a da cotação.</p>':'<p class="nc">Notícias não confirmadas nesta coleta.</p>';
+  const mc=D.macro||{},F=[];
+  M.ativos.forEach(a=>F.push([`${a.cod} · ${a.nome}`,a.preco!=null?fmtPreco(a)+(a.var_pct!=null?` (${pct(a.var_pct)})`:''):'—',a.fonte,a.link,dBR(a.data_ref)||'—',a.status,a.nota]));
+  [['selic',v=>n(v)+'% a.a.'],['cdi',v=>n(v)+'% a.a.'],['ipca_mes',v=>n(v)+'%'],['ipca_12m',v=>n(v)+'%'],['ptax',v=>'R$ '+n(v,4)]].forEach(([k,f])=>{const o=mc[k];if(o)F.push([o.nome,o.valor!=null?f(o.valor):'—',o.fonte,o.link,dBR(o.data_ref)||'—',o.status,o.nota]);});
+  const fo=D.focus;if(fo)F.push(['Boletim Focus (IPCA, Selic, câmbio, PIB)',M.ipcaFocus.map(([a,v])=>`${a}: ${n(v)}%`).join(' · ')||'—',fo.fonte,fo.link,dBR(fo.data_ref)||'—',fo.status,fo.nota]);
+  const td=D.tesouro;if(td)F.push(['Tesouro Direto (taxas de compra)',`${(td.titulos||[]).length} títulos`,td.fonte,td.link,dBR(td.data_ref)||'—',td.status,td.nota]);
+  F.push(['Juro real, IPCA projetado, DY, volatilidade, projeções','Cálculos do painel','Sobre os dados acima','','—','R','Derivados; não são dados de fonte primária.']);
+  $('tabFontes').innerHTML='<thead><tr><th>Indicador</th><th>Valor</th><th>Fonte</th><th>Data</th><th>Status</th><th>Observação</th></tr></thead><tbody>'+F.map(([a,b,c,l,d,s,o])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${l?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(c)}</a>`:esc(c||'—')}</td><td>${d}</td><td><span class="dot ${ST[s||'N'][1]}" style="margin:0 6px 0 0"></span>${ST[s||'N'][0]}</td><td style="color:var(--muted)">${esc(o||'')}</td></tr>`).join('')+'</tbody>';
+  const E=D.erros||[];
+  $('errosBox').innerHTML=`Arquivo gerado em ${new Date(D.gerado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})}${D.origem?` · origem: ${esc(D.origem)}`:''}. `+(E.length?`<details><summary>${E.length} falha(s) registrada(s) na coleta</summary><ul>${E.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></details>`:'Nenhuma falha registrada na coleta.');
+}
+
+function render(){
+  try{perfil=localStorage.getItem('perfilRef')||perfil}catch(e){}
+  cabecalho();kpis();resumo();lista();detalhe();alocacao();inflacao();opcoesSim();simular();rodape();
+}
+carregar();
+</script>
+</body>
 </html>

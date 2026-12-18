@@ -1,0 +1,415 @@
+{
+"gerado_em": "2026-12-18T12:20:00-03:00",
+"origem": "coleta manual de 18/12/2026; aguardando a primeira coleta automática",
+"mercado": {
+"situacao": "aberto",
+"ultima_sessao_valida": "2026-12-17"
+},
+"feriados_b3": {
+"2026-12-24": "Véspera de Natal",
+"2026-12-25": "Natal",
+"2026-12-31": "Último dia útil do ano",
+"2027-01-01": "Confraternização Universal",
+"2027-02-08": "Carnaval",
+"2027-02-09": "Carnaval"
+},
+"ativos": [
+{
+"id": "ibov",
+"cod": "IBOV",
+"nome": "Ibovespa",
+"classe": "Índices",
+"preco": 162465.66,
+"var_pct": -0.66,
+"data_ref": "2026-12-15",
+"fonte": "Investalk/Broadcast; SpaceMoney",
+"link": "https://investalk.bb.com.br/noticias/mercado/mercado-agora-15-12-26",
+"status": "C",
+"nota": "Coleta manual. Pregões de 16 e 17/12 não confirmados.",
+"serie": []
+},
+{
+"id": "usd",
+"cod": "USD/BRL",
+"nome": "Dólar comercial",
+"classe": "Câmbio",
+"preco": 5.77,
+"var_pct": null,
+"data_ref": "2026-12-16",
+"fonte": "Brasil 61",
+"link": "https://brasil61.com/n/preco-do-dolar-fecha-em-r-5-77-e-euro-encerra-a-r-6-15-bras2617642",
+"status": "R",
+"nota": "Coleta manual; variação não confirmada.",
+"serie": []
+},
+{
+"id": "petr4",
+"cod": "PETR4",
+"nome": "Petrobras PN",
+"classe": "Ações",
+"preco": 39.8,
+"var_pct": null,
+"data_ref": "2026-12-11",
+"fonte": "Brasil 61 (Bora Investir)",
+"link": "https://brasil61.com/n/ibovespa-fecha-aos-165-1-mil-pontos-bras2617610",
+"status": "R",
+"nota": "Coleta manual; dado de 11/12.",
+"serie": []
+},
+{
+"id": "vale3",
+"cod": "VALE3",
+"nome": "Vale ON",
+"classe": "Ações",
+"preco": 58.02,
+"var_pct": 1.2,
+"data_ref": "2026-12-11",
+"fonte": "Brasil 61 (Bora Investir)",
+"link": "https://brasil61.com/n/ibovespa-fecha-aos-165-1-mil-pontos-bras2617610",
+"status": "R",
+"nota": "Coleta manual; dado de 11/12.",
+"serie": []
+},
+{
+"id": "itub4",
+"cod": "ITUB4",
+"nome": "Itaú Unibanco PN",
+"classe": "Ações",
+"preco": null,
+"var_pct": null,
+"data_ref": null,
+"fonte": null,
+"link": null,
+"status": "N",
+"nota": "Aguardando a primeira coleta automática.",
+"serie": []
+},
+{
+"id": "wege3",
+"cod": "WEGE3",
+"nome": "WEG ON",
+"classe": "Ações",
+"preco": 47.0,
+"var_pct": 0.71,
+"data_ref": "2026-12-17",
+"fonte": "SpaceMoney",
+"link": "https://www.spacemoney.com.br/cotacoes/wege3/",
+"status": "C",
+"nota": "Coleta manual; fechamento de 17/12.",
+"serie": [],
+"fech_anterior": 46.67,
+"data_anterior": "2026-12-16",
+"abertura": 46.99,
+"maxima": 47.52,
+"minima": 46.8,
+"pl": 31.5
+},
+{
+"id": "alos3",
+"cod": "ALOS3",
+"nome": "Allos ON",
+"classe": "Ações",
+"preco": null,
+"var_pct": null,
+"data_ref": null,
+"fonte": null,
+"link": null,
+"status": "N",
+"nota": "Aguardando a primeira coleta automática.",
+"serie": []
+},
+{
+"id": "alup11",
+"cod": "ALUP11",
+"nome": "Alupar Units",
+"classe": "Ações",
+"preco": null,
+"var_pct": null,
+"data_ref": null,
+"fonte": null,
+"link": null,
+"status": "N",
+"nota": "Aguardando a primeira coleta automática.",
+"serie": []
+},
+{
+"id": "egie3",
+"cod": "EGIE3",
+"nome": "Engie Brasil ON",
+"classe": "Ações",
+"preco": null,
+"var_pct": null,
+"data_ref": null,
+"fonte": null,
+"link": null,
+"status": "N",
+"nota": "Aguardando a primeira coleta automática.",
+"serie": []
+},
+{
+"id": "bbas3",
+"cod": "BBAS3",
+"nome": "Banco do Brasil ON",
+"classe": "Ações",
+"preco": 15.66,
+"var_pct": -3.09,
+"data_ref": "2026-12-09",
+"fonte": "SpaceMoney",
+"link": "https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-09-12-2026/",
+"status": "R",
+"nota": "Coleta manual; dado de 09/12.",
+"serie": []
+},
+{
+"id": "bova11",
+"cod": "BOVA11",
+"nome": "iShares Ibovespa",
+"classe": "ETFs",
+"preco": 167.2,
+"var_pct": -0.21,
+"data_ref": "2026-12-04",
+"fonte": "B3 / Bora Investir",
+"link": "https://borainvestir.b3.com.br/cotacoes/etfs/bova11/",
+"status": "R",
+"nota": "Coleta manual; dado de 04/12.",
+"serie": [],
+"minima": 167.0,
+"maxima": 169.36
+},
+{
+"id": "ivvb11",
+"cod": "IVVB11",
+"nome": "iShares S&P 500 (em reais)",
+"classe": "ETFs",
+"preco": 469.7,
+"var_pct": -1.04,
+"data_ref": "2026-12-04",
+"fonte": "SpaceMoney",
+"link": "https://www.spacemoney.com.br/cotacoes/ivvb11/",
+"status": "R",
+"nota": "Coleta manual; dado de 04/12.",
+"serie": [],
+"abertura": 474.64,
+"minima": 468.84,
+"maxima": 475.9,
+"fech_anterior": 474.65,
+"data_anterior": "2026-12-03"
+},
+{
+"id": "bthf11",
+"cod": "BTHF11",
+"nome": "BTHF11",
+"classe": "FIIs",
+"preco": null,
+"var_pct": null,
+"data_ref": null,
+"fonte": null,
+"link": null,
+"status": "N",
+"nota": "Aguardando a primeira coleta automática.",
+"serie": []
+},
+{
+"id": "cpts11m",
+"cod": "CPTS11M",
+"nome": "CPTS11M",
+"classe": "FIIs",
+"preco": null,
+"var_pct": null,
+"data_ref": null,
+"fonte": null,
+"link": null,
+"status": "N",
+"nota": "Aguardando a primeira coleta automática.",
+"serie": []
+},
+{
+"id": "ggrc11",
+"cod": "GGRC11",
+"nome": "Zagros Renda Imobiliária",
+"classe": "FIIs",
+"preco": null,
+"var_pct": null,
+"data_ref": null,
+"fonte": null,
+"link": null,
+"status": "N",
+"nota": "Aguardando a primeira coleta automática.",
+"serie": []
+},
+{
+"id": "mxrf11",
+"cod": "MXRF11",
+"nome": "Maxi Renda",
+"classe": "FIIs",
+"preco": 8.99,
+"var_pct": null,
+"data_ref": "2026-11-30",
+"fonte": "FIIs.com.br",
+"link": "https://fiis.com.br/noticias/bom-dia-fiis-011226/",
+"status": "R",
+"nota": "Coleta manual; fechamento de novembro.",
+"serie": [],
+"ult_rend": 0.095,
+"ult_rend_data": "2026-11-30"
+},
+{
+"id": "rbva11",
+"cod": "RBVA11",
+"nome": "Rio Bravo Renda Varejo",
+"classe": "FIIs",
+"preco": null,
+"var_pct": null,
+"data_ref": null,
+"fonte": null,
+"link": null,
+"status": "N",
+"nota": "Aguardando a primeira coleta automática.",
+"serie": []
+},
+{
+"id": "vgir11",
+"cod": "VGIR11",
+"nome": "Valora CRI CDI",
+"classe": "FIIs",
+"preco": null,
+"var_pct": null,
+"data_ref": null,
+"fonte": null,
+"link": null,
+"status": "N",
+"nota": "Aguardando a primeira coleta automática.",
+"serie": []
+}
+],
+"macro": {
+"selic": {
+"nome": "Selic meta",
+"valor": 13.75,
+"data_ref": "2026-12-09",
+"fonte": "O Povo / Agência Brasil (Copom)",
+"link": "https://opovo.com.br/noticias/economia/2026/12/09/copom-mantem-selic-em-1375-pela-segunda-vez-consecutiva.html",
+"status": "R",
+"nota": ""
+},
+"cdi": {
+"nome": "CDI anualizado",
+"valor": 13.65,
+"data_ref": "2026-12-03",
+"fonte": "brapi (séries do BCB)",
+"link": "https://brapi.dev/mercado/indicadores/cdi",
+"status": "R",
+"nota": ""
+},
+"ipca_mes": {
+"nome": "IPCA mensal",
+"valor": 0.36,
+"data_ref": "2026-11-01",
+"fonte": "SpaceMoney (IBGE)",
+"link": "https://www.spacemoney.com.br/economia/indicadores-economicos/ipca-novembro-alimentos-tomate-inflacao-12-meses/",
+"status": "C",
+"nota": ""
+},
+"ipca_12m": {
+"nome": "IPCA acumulado em 12 meses",
+"valor": 4.82,
+"data_ref": "2026-11-01",
+"fonte": "Jovem Pan (IBGE)",
+"link": "https://jovempan.com.br/economia/ipca-sobe-036-em-novembro-e-acumula-alta-de-482-em-12-meses/",
+"status": "C",
+"nota": ""
+},
+"ipca_ano": {
+"valor": 4.47,
+"ano": 2026,
+"meses": 11,
+"status": "C"
+},
+"ptax": {
+"nome": "Dólar PTAX venda",
+"valor": 5.7407,
+"data_ref": "2026-12-11",
+"fonte": "Canal Rural",
+"link": "https://www.canalrural.com.br/economia/ibovespa-fecha-em-queda-de-024-e-dolar-comercial-recua-054/",
+"status": "C",
+"nota": ""
+}
+},
+"focus": {
+"fonte": "Acionista e IstoÉ Dinheiro (Boletim Focus)",
+"link": "https://acionista.com.br/boletim-focus-ve-inflacao-maior-em-2026-e-pib-menor-em-2027/",
+"status": "R",
+"data_ref": "2026-12-14",
+"nota": "IPCA 2026 com coleta até 11/12; 2027 e 2028 do boletim de 07/12.",
+"medianas": {
+"IPCA": {
+"2026": 5.2,
+"2027": 5.32,
+"2028": 4.02
+},
+"IPCA mensal": {
+"12/2026": 0.7
+},
+"Selic": {
+"2026": 13.75
+}
+}
+},
+"tesouro": {
+"fonte": "InvestNews (Tesouro Direto)",
+"link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-prefixados-sobem-03122026/amp/",
+"status": "R",
+"data_ref": "2026-12-03",
+"nota": "Prefixados com taxa de 26/11; demais de 03/12.",
+"titulos": [
+{
+"titulo": "Tesouro Selic 2031",
+"tipo": "Tesouro Selic",
+"vencimento": "2031-03-01",
+"taxa_compra": 0.1203
+},
+{
+"titulo": "Tesouro Prefixado 2029",
+"tipo": "Tesouro Prefixado",
+"vencimento": "2029-01-01",
+"taxa_compra": 14.53
+},
+{
+"titulo": "Tesouro Prefixado 2032",
+"tipo": "Tesouro Prefixado",
+"vencimento": "2032-01-01",
+"taxa_compra": 14.92
+},
+{
+"titulo": "Tesouro IPCA+ 2050",
+"tipo": "Tesouro IPCA+",
+"vencimento": "2050-08-15",
+"taxa_compra": 7.1
+}
+]
+},
+"noticias": [
+{
+"titulo": "Ibovespa cai 0,66% com ata do Copom e pressão de NY; dólar sobe",
+"veiculo": "MoneyTimes",
+"data": "2026-12-15T18:53:00-03:00",
+"link": "https://www.moneytimes.com.br/ibovespa-15-12-26-lils/",
+"tema": "Ibovespa"
+},
+{
+"titulo": "Inflação em 12 meses vai a 4,82% e supera teto da meta",
+"veiculo": "SpaceMoney",
+"data": "2026-12-11T10:00:00-03:00",
+"link": "https://www.spacemoney.com.br/economia/indicadores-economicos/ipca-novembro-alimentos-tomate-inflacao-12-meses/",
+"tema": "IPCA inflação"
+},
+{
+"titulo": "Copom mantém Selic em 13,75% pela segunda vez seguida",
+"veiculo": "O Povo",
+"data": "2026-12-09T19:10:00-03:00",
+"link": "https://opovo.com.br/noticias/economia/2026/12/09/copom-mantem-selic-em-1375-pela-segunda-vez-consecutiva.html",
+"tema": "Copom Selic"
+}
+],
+"erros": []
+}
