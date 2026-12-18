@@ -76,10 +76,18 @@ th{color:var(--muted);font-weight:600}
 
 <style>
 .grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
-.item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 8px;color:var(--text);cursor:pointer;text-align:left;font:inherit}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tabsCat{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+.tabsCat button{flex:1;background:var(--panel2);color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:5px 6px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.tabsCat button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ag{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12.5px}.ag:last-child{border-bottom:0}
+.ag b{min-width:44px;color:var(--blue2)}.ag span{color:#c9ced6}
+.kpi.click{cursor:pointer}.kpi.click:hover{background:var(--panel2)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:transparent;border:1px solid transparent;border-radius:8px;padding:5px 8px;color:var(--text);cursor:pointer;text-align:left;font:inherit}
 .item:hover{background:var(--panel2)}.item.sel{border-color:var(--blue);background:var(--panel2)}
 .item .c{font-weight:700}.item .n{font-size:11.5px;color:var(--muted)}
 .item .r{text-align:right;font-size:12.5px;white-space:nowrap}
+.item .n{display:block;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .price{font-size:34px;font-weight:800;margin:4px 0}
 .ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 6px}
 .ctrl button{background:var(--panel2);color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
@@ -107,7 +115,10 @@ th{color:var(--muted);font-weight:600}
 @media (max-width:720px){.grid{grid-template-columns:1fr}.price{font-size:28px}.projBox{grid-template-columns:1fr}}
 </style>
 <main class="grid">
-  <section class="card" aria-label="Ativos monitorados"><h3>Ativos monitorados</h3><div id="lista"></div></section>
+  <div class="col">
+    <section class="card" aria-label="Ativos monitorados"><div class="tabsCat" id="tabsCat" role="tablist"></div><div id="lista"></div></section>
+    <section class="card" aria-label="Agenda"><h3>Agenda</h3><div id="agenda"></div></section>
+  </div>
   <section class="card" aria-label="Detalhes do ativo">
     <div id="detTopo"></div>
     <div class="ctrl" id="ctrl"></div>
@@ -181,23 +192,10 @@ th{color:var(--muted);font-weight:600}
   </div>
 </section>
 
-<section style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px" class="sec2">
-  <style>@media (max-width:900px){.sec2{grid-template-columns:1fr!important}}</style>
-  <div class="card">
-    <h3>Maiores altas e baixas · ativos monitorados</h3>
-    <div id="ranking"></div>
-    <h3 style="margin-top:16px">Agenda</h3>
-    <div id="agenda"></div>
-  </div>
-  <div class="card">
-    <h3>Notícias recentes</h3>
-    <div id="noticias"></div>
-  </div>
-  <div class="card" style="grid-column:1 / -1">
+<section class="card" style="margin-top:14px">
     <details><summary style="cursor:pointer;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px;font-weight:600">Fontes e confiabilidade dos dados</summary>
     <div style="overflow-x:auto;margin-top:10px"><table id="tabFontes"></table></div>
     <p id="geradoBox" style="font-size:12px;color:var(--muted)"></p></details>
-  </div>
 </section>
 
 <style>
@@ -283,8 +281,8 @@ function cabecalho(){
     const v=a.var_pct==null?'<i class="nc">var. n/d</i>':`<i class="${cls(a.var_pct)}">${a.var_pct>0?'▲':a.var_pct<0?'▼':'■'} ${pct(a.var_pct)}</i>`;
     return `<span class="q">${a.cod} ${fmtPreco(a)} ${v}</span>`;
   });
-  const nw=(D.noticias||[]).slice(0,10).map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titulo)}<small>${esc(x.veiculo)} · ${dCurto(x.data)}</small></a>`);
-  const mix=[];let j=0;q.forEach((x,i)=>{mix.push(x);if(i%2===1&&nw[j])mix.push(nw[j++]);});
+  const nw=(D.noticias||[]).slice(0,14).map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titulo)}<small>${esc(x.veiculo)} · ${dCurto(x.data)}</small></a>`);
+  const mix=nw.length?nw:q;
   const h=mix.join('');$('tape').innerHTML=h+h;
 }
 function fmtPreco(a){
@@ -311,7 +309,9 @@ function kpis(){
     [`IPCA esperado ${anoF?anoF[0]:''}`,anoF?n(anoF[1])+'%':null,'Boletim Focus',f],
     [M.tIpcaLongo?.titulo||'Tesouro IPCA+',M.tIpcaLongo?`IPCA + ${n(M.tIpcaLongo.taxa_compra)}%`:null,`taxa de referência · ${dCurto(td.data_ref)}`,td,'sm']
   ];
-  $('kpis').innerHTML=K.map(([l,v,s,o,c])=>`<div class="kpi ${c==='hl'?'hl':''}" title="Fonte: ${esc(o?.fonte||'—')} · Status: ${ST[o?.status||'N'][0]}"><label>${esc(l)}<span class="dot ${ST[o?.status||'N'][1]}"></span></label><strong class="${c==='sm'?'sm':''}">${v??nd}</strong><small>${s}</small></div>`).join('');
+  const alvo={Ibovespa:'ibov','Dólar':'usd'};
+  $('kpis').innerHTML=K.map(([l,v,s,o,c])=>`<div class="kpi ${c==='hl'?'hl':''} ${alvo[l]?'click':''}" ${alvo[l]?`data-go="${alvo[l]}" role="button" tabindex="0"`:''} title="Fonte: ${esc(o?.fonte||'—')} · Status: ${ST[o?.status||'N'][0]}"><label>${esc(l)}<span class="dot ${ST[o?.status||'N'][1]}"></span></label><strong class="${c==='sm'?'sm':''}">${v??nd}</strong><small>${s}</small></div>`).join('');
+  document.querySelectorAll('#kpis [data-go]').forEach(k=>k.onclick=()=>{selecionar(k.dataset.go);$('detTopo').scrollIntoView({behavior:'smooth',block:'center'});});
 }
 function mesAno(s){if(!s)return '—';const d=new Date(s+'T12:00');return d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});}
 
@@ -337,37 +337,25 @@ function resumo(){
   if(mc.ipca_12m?.valor!=null){const ac=mc.ipca_12m.valor;li.push(`<b>Inflação ${ac>4.5?'acima do teto':ac<1.5?'abaixo do piso':'dentro do intervalo'} da meta.</b> O IPCA de ${mesAno(mc.ipca_mes?.data_ref)} foi de ${n(mc.ipca_mes?.valor)}% e acumula ${n(ac)}% em 12 meses. O teto da meta é 4,5%.`);}
   if(false)li.push(`<b>Juros.</b> Selic em ${n(M.selic)}% e CDI em ${n(M.cdi)}% ao ano${M.juroReal!=null?`; juro real esperado de cerca de ${n(M.juroReal)}%`:''}.`);
   const prox=proximosEventos().slice(0,2).map(e=>`${e.data.slice(0,5)}: ${e.nome}`);
-  if(prox.length)li.push(`<b>Próximos eventos:</b> ${prox.join(' · ')}.`);
   const dRef=ib?.data_ref?new Date(ib.data_ref+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):'—';
   $('resumo').innerHTML=`<div><div class="eyebrow">Resumo do pregão · ${dRef}${ib?.intradiario?' · parcial':''}</div><h2>${titulo}</h2><p>${txt}</p></div><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 }
 
 /* ---------- lista de ativos (inclui indicadores macro) ---------- */
-function itensMacro(){
-  const mc=D.macro||{};
-  const mk=(id,cod,nome,o,fmt,serie)=>({id,cod,nome,classe:'Juros e inflação',macro:true,preco:o?.valor,data_ref:o?.data_ref,status:o?.status||'N',fonte:o?.fonte,link:o?.link,nota:o?.nota||'',fmt,serie:serie||null,anterior:o?.anterior,data_anterior:o?.data_anterior});
-  return [
-    mk('selic','SELIC','Selic meta',mc.selic,v=>n(v)+'% a.a.'),
-    mk('cdi','CDI','CDI anualizado',mc.cdi,v=>n(v)+'% a.a.'),
-    mk('ipca12','IPCA 12M','IPCA acumulado em 12 meses',mc.ipca_12m,v=>n(v)+'%',mc.ipca_12m?.serie),
-    mk('ipcam','IPCA MÊS','IPCA mensal',mc.ipca_mes,v=>n(v)+'%',mc.ipca_mes?.serie),
-    mk('ptax','PTAX','Dólar PTAX venda',mc.ptax,v=>'R$ '+n(v,4))
-  ];
-}
-const CATS=['Índices','Câmbio','Juros e inflação','Ações','ETFs','FIIs'];
-function todos(){return [...M.ativos,...itensMacro()].filter(a=>a.preco!=null);}
+const CATS={'Ações':['Ações'],'ETFs':['ETFs'],'FIIs':['FIIs'],'Índices':['Índices','Câmbio']};
+let aba='Ações';
+function todos(){return M.ativos.filter(a=>a.preco!=null);}
 function lista(){
   const T=todos();
-  $('lista').innerHTML=CATS.map(c=>{
-    const it=T.filter(a=>a.classe===c);if(!it.length)return '';
-    return `<div style="margin-bottom:10px"><h3 style="margin:6px 0">${c}</h3>`+it.map(a=>{
-      const p=a.macro?(a.preco!=null?a.fmt(a.preco):null):fmtPreco(a);
-      const v=a.macro?'':(a.var_pct==null?'<span class="nc">n/d</span>':`<span class="${cls(a.var_pct)}">${a.var_pct>0?'▲':a.var_pct<0?'▼':'■'} ${pct(a.var_pct)}</span>`);
-      return `<button class="item ${a.id===sel?'sel':''}" data-id="${a.id}"><span><span class="c">${a.cod}</span><span class="dot ${ST[a.status][1]}"></span><br><span class="n">${esc(a.nome)}</span></span><span class="r">${p??'<span class="nc">n/d</span>'}<br>${v}</span></button>`;
-    }).join('')+'</div>';
+  $('tabsCat').innerHTML=Object.keys(CATS).filter(c=>T.some(a=>CATS[c].includes(a.classe))).map(c=>`<button role="tab" class="${c===aba?'on':''}" data-c="${c}">${c}</button>`).join('');
+  document.querySelectorAll('#tabsCat button').forEach(b=>b.onclick=()=>{aba=b.dataset.c;lista();});
+  $('lista').innerHTML=T.filter(a=>CATS[aba].includes(a.classe)).map(a=>{
+    const v=a.var_pct==null?'<span class="nc">n/d</span>':`<span class="${cls(a.var_pct)}">${a.var_pct>0?'▲':a.var_pct<0?'▼':'■'} ${pct(a.var_pct)}</span>`;
+    return `<button class="item ${a.id===sel?'sel':''}" data-id="${a.id}"><span><span class="c">${a.cod}</span><span class="dot ${ST[a.status][1]}"></span><span class="n">${esc(a.nome)}</span></span><span class="r">${fmtPreco(a)}<br>${v}</span></button>`;
   }).join('');
-  document.querySelectorAll('#lista .item').forEach(b=>b.onclick=()=>{sel=b.dataset.id;horiz=0;lista();detalhe();if(innerWidth<720)$('detTopo').scrollIntoView({behavior:'smooth'});});
+  document.querySelectorAll('#lista .item').forEach(b=>b.onclick=()=>selecionar(b.dataset.id));
 }
+function selecionar(id){sel=id;horiz=0;lista();detalhe();if(innerWidth<720)$('detTopo').scrollIntoView({behavior:'smooth'});}
 
 /* ---------- detalhe + gráfico + projeção ---------- */
 const PER={'5D':5,'1M':21,'6M':126,'1A':Infinity};
@@ -537,11 +525,7 @@ function proximosEventos(){
   return ev.sort((a,b)=>a.dt-b.dt).slice(0,8);
 }
 function rodape(){
-  const rk=M.ativos.filter(a=>a.var_pct!=null&&!['ibov','usd'].includes(a.id)).sort((a,b)=>b.var_pct-a.var_pct);
-  $('ranking').innerHTML=rk.length?`<table><thead><tr><th>Ativo</th><th>Preço</th><th>Variação</th><th>Data</th></tr></thead><tbody>${rk.map(a=>`<tr><td><b>${a.cod}</b></td><td>${fmtPreco(a)}</td><td class="${cls(a.var_pct)}">${pct(a.var_pct)}</td><td>${dBR(a.data_ref)}</td></tr>`).join('')}</tbody></table><p style="font-size:11.5px;color:var(--muted)">Entre os ativos monitorados.</p>`:'<p class="nc">Sem variações confirmadas.</p>';
-  $('agenda').innerHTML=`<table><thead><tr><th>Data</th><th>Evento</th><th>Importância</th></tr></thead><tbody>${proximosEventos().map(e=>`<tr><td>${e.data}</td><td>${esc(e.nome)}</td><td>${e.imp}</td></tr>`).join('')}</tbody></table><p style="font-size:11.5px;color:var(--muted)">Datas do Copom, da divulgação do IPCA e de balanços não são coletadas automaticamente; confira no <a href="https://www.bcb.gov.br/publicacoes/calendarioreunioescopom" target="_blank" rel="noopener">Banco Central</a>, no <a href="https://www.ibge.gov.br/calendario-indicadores-novoportal.html" target="_blank" rel="noopener">IBGE</a> e no <a href="https://www.b3.com.br/pt_br/solucoes/plataformas/puma-trading-system/para-participantes-e-traders/calendario-de-negociacao/feriados/" target="_blank" rel="noopener">calendário da B3</a>.</p>`;
-  const N=D.noticias||[];
-  $('noticias').innerHTML=N.length?N.slice(0,6).map(x=>`<div class="thesis"><a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;font-weight:600">${esc(x.titulo)}</a><p>${esc(x.veiculo)} · ${new Date(x.data).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · tema: ${esc(x.tema)}</p></div>`).join('')+'<p style="font-size:11.5px;color:var(--muted)">Manchetes reunidas do Google Notícias (RSS), sem resumo nem interpretação. A data é a da publicação, não a da cotação.</p>':'<p class="nc">Notícias não confirmadas nesta coleta.</p>';
+  $('agenda').innerHTML=proximosEventos().slice(0,6).map(e=>`<div class="ag"><b>${e.data.slice(0,5)}</b><span>${esc(e.nome)}</span></div>`).join('')+'<p style="font-size:11.5px;color:var(--muted);margin:8px 0 0">Copom, IPCA e balanços: <a href="https://www.bcb.gov.br/publicacoes/calendarioreunioescopom" target="_blank" rel="noopener">BCB</a> · <a href="https://www.ibge.gov.br/calendario-indicadores-novoportal.html" target="_blank" rel="noopener">IBGE</a></p>';
   const mc=D.macro||{},F=[];
   M.ativos.filter(a=>a.preco!=null).forEach(a=>F.push([`${a.cod} · ${a.nome}`,a.preco!=null?fmtPreco(a)+(a.var_pct!=null?` (${pct(a.var_pct)})`:''):'—',a.fonte,a.link,dBR(a.data_ref)||'—',a.status,a.nota]));
   [['selic',v=>n(v)+'% a.a.'],['cdi',v=>n(v)+'% a.a.'],['ipca_mes',v=>n(v)+'%'],['ipca_12m',v=>n(v)+'%'],['ptax',v=>'R$ '+n(v,4)]].forEach(([k,f])=>{const o=mc[k];if(o)F.push([o.nome,o.valor!=null?f(o.valor):'—',o.fonte,o.link,dBR(o.data_ref)||'—',o.status,o.nota]);});
