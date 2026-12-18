@@ -391,21 +391,25 @@ def resolver_links(itens: list[dict]) -> None:
     except Exception as e:  # noqa: BLE001
         erro("googlenewsdecoder", e)
         return
-    ok = 0
+    ok, motivo = 0, ""
     for x in itens:
         if "news.google.com" not in x.get("link", ""):
             continue
         try:
             r = gnewsdecoder(x["link"], interval=1)
             url = (r or {}).get("decoded_url") or ""
-            if r.get("status") and url.startswith("https://") and "news.google.com" not in url:
+            if (r.get("success") or r.get("status")) and url.startswith("https://") and "news.google.com" not in url:
                 x["link_google"] = x["link"]
                 x["link"] = url
                 x["dominio"] = url.split("/")[2].removeprefix("www.")
                 ok += 1
+            elif not motivo:
+                motivo = str((r or {}).get("message") or r)[:200]
         except Exception as e:  # noqa: BLE001
             erro("link da notícia", e)
     log(f"links diretos de notícias: {ok}/{len(itens)}")
+    if ok == 0 and motivo:
+        ERROS.append("links das notícias: " + motivo)
 
 
 # ---------------------------------------------------------------- Agenda
