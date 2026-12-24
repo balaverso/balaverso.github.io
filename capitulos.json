@@ -1,0 +1,623 @@
+[
+ {
+  "n": 3,
+  "title": "Me le mido",
+  "place": "Cartagena",
+  "date": "2026-12-24",
+  "me": "Tú",
+  "hook": "Nochebuena na praça, um plano B e uma aula de champeta.",
+  "lines": [
+   {
+    "who": "Ella",
+    "es": "¡Hola, Henrique! Llegaste a las nueve en punto. ¡Qué milagro, un brasileño puntual!",
+    "pt": "Oi, Henrique! Você chegou às nove em ponto. Que milagre, um brasileiro pontual!"
+   },
+   {
+    "who": "Tú",
+    "es": "Jaja, normalmente llego tarde, pero por ti hago el esfuerzo.",
+    "pt": "Haha, normalmente chego atrasado, mas por você eu faço o esforço."
+   },
+   {
+    "who": "Ella",
+    "es": "Bueno, te cuento: no pude confirmar el horario del Café Havana. Si está cerrado, plan B: aquí en la plaza siempre hay música en Nochebuena. ¿Te animas?",
+    "pt": "Bom, vou te contar: não consegui confirmar o horário do Café Havana. Se estiver fechado, plano B: aqui na praça sempre tem música na véspera de Natal. Topa?"
+   },
+   {
+    "who": "Tú",
+    "es": "¡Me le mido! Con música y contigo, cualquier plan sirve.",
+    "pt": "Tô dentro! Com música e com você, qualquer plano serve."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Uy, ya hablas como costeño! Oye, cuéntame, ¿qué haces en São Paulo? ¿Cómo es un día normal para ti?",
+    "pt": "Nossa, você já fala como costeño! Escuta, me conta: o que você faz em São Paulo? Como é um dia normal para você?"
+   },
+   {
+    "who": "Tú",
+    "es": "Entre semana trabajo con datos, casi siempre frente a la computadora. Almorzo cerca de la oficina y por la noche estudio español o salgo a bailar.",
+    "pt": "Durante a semana trabalho com dados, quase sempre na frente do computador. Almoço perto do escritório e à noite estudo espanhol ou saio para dançar."
+   },
+   {
+    "who": "Ella",
+    "es": "Tercera corrección: no es \"almorzo\", es \"almuerzo\". Almorzar cambia la o por ue: almuerzo, almuerzas, almorzamos. Pero me encantó el \"salgo a bailar\". ¿Con qué frecuencia sales?",
+    "pt": "Terceira correção: não é \"almorzo\", é \"almuerzo\". Almorzar troca o o por ue: almuerzo, almuerzas, almorzamos. Mas adorei o \"salgo a bailar\". Com que frequência você sai?"
+   },
+   {
+    "who": "Tú",
+    "es": "Almuerzo, anotado. Salgo a las veces, una o dos veces por semana. Yo gusto mucho de bailar forró.",
+    "pt": "Almuerzo, anotado. Saio às vezes, uma ou duas vezes por semana. Eu gosto muito de dançar forró."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Dos errores en una frase, Henrique! Es \"a veces\", sin \"las\". Y no es \"yo gusto de\", es \"me gusta\": me gusta mucho bailar forró. Aquí manda lo que te gusta, no tú.",
+    "pt": "Dois erros numa frase, Henrique! É \"a veces\", sem \"las\". E não é \"yo gusto de\", é \"me gusta\": me gusta mucho bailar forró. Aqui quem manda é o que você gosta, não você."
+   },
+   {
+    "who": "Tú",
+    "es": "Me gusta mucho bailar forró. A veces salgo… ¡pero hoy salgo seguro!",
+    "pt": "Gosto muito de dançar forró. Às vezes eu saio… mas hoje eu saio com certeza!"
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja, eso sí. ¿Y la salsa? ¿Cuándo empezaste a bailar?",
+    "pt": "Haha, isso sim. E a salsa? Quando você começou a dançar?"
+   },
+   {
+    "who": "Tú",
+    "es": "Empecé hace poco. Pero me aficioné rápido: ahora no puedo dejar de practicar.",
+    "pt": "Comecei há pouco tempo. Mas peguei gosto rápido: agora não consigo parar de praticar."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Eso! \"Empecé\", \"me aficioné\", \"dejar de\": hablas como alumno aplicado. ¿Y sabes bailar champeta?",
+    "pt": "Isso! \"Empecé\", \"me aficioné\", \"dejar de\": você fala como aluno caprichoso. E você sabe dançar champeta?"
+   },
+   {
+    "who": "Tú",
+    "es": "No, no sé bailar champeta. Pero puedo aprender esta noche, si tengo una buena profesora.",
+    "pt": "Não, não sei dançar champeta. Mas posso aprender hoje à noite, se eu tiver uma boa professora."
+   },
+   {
+    "who": "Ella",
+    "es": "Perfecto: no sabes, pero puedes. Esa es la diferencia entre saber y poder. Y sí, tienes profesora.",
+    "pt": "Perfeito: você não sabe, mas pode. Essa é a diferença entre saber e poder. E sim, você tem professora."
+   },
+   {
+    "who": "Tú",
+    "es": "¿Y tú? ¿Qué haces en tu tiempo libre en Cali, además de bailar?",
+    "pt": "E você? O que você faz no tempo livre em Cali, além de dançar?"
+   },
+   {
+    "who": "Ella",
+    "es": "Bailo casi todos los días, claro. Los domingos salgo a montar en cicla con mi parche y de vez en cuando juego tenis. Correr no: dejé de correr por la rodilla.",
+    "pt": "Danço quase todo dia, claro. Aos domingos saio para pedalar com a minha turma e de vez em quando jogo tênis. Correr não: parei de correr por causa do joelho."
+   },
+   {
+    "who": "Tú",
+    "es": "¿Montar en cicla? ¿Y qué es un parche?",
+    "pt": "\"Montar en cicla\"? E o que é um \"parche\"?"
+   },
+   {
+    "who": "Ella",
+    "es": "Cicla es bicicleta, y el parche son los amigos de siempre. Así hablamos en Colombia. Por cierto, el sábado mi parche va a las Islas del Rosario. ¿Te animas?",
+    "pt": "Cicla é bicicleta, e o parche são os amigos de sempre. É assim que a gente fala na Colômbia. Aliás, no sábado a minha turma vai às Ilhas do Rosário. Topa?"
+   },
+   {
+    "who": "Tú",
+    "es": "¡De una! Yo sé nadar, pero no sé bucear.",
+    "pt": "Bora! Eu sei nadar, mas não sei mergulhar."
+   },
+   {
+    "who": "Ella",
+    "es": "Yo sé las dos cosas. Así que el sábado te toca ser el alumno otra vez.",
+    "pt": "Eu sei as duas coisas. Então no sábado é a sua vez de ser o aluno de novo."
+   },
+   {
+    "who": "Tú",
+    "es": "Entonces eres mi profesora de español, de champeta y de buceo. ¡Qué suerte la mía!",
+    "pt": "Então você é minha professora de espanhol, de champeta e de mergulho. Que sorte a minha!"
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja. Mira, ya se oye la música. Última tarea de la noche: dime con qué frecuencia vas a practicar español después de este viaje.",
+    "pt": "Haha. Olha, já dá para ouvir a música. Última tarefa da noite: me diga com que frequência você vai praticar espanhol depois desta viagem."
+   },
+   {
+    "who": "Tú",
+    "es": "Voy a practicar todos los días. Y nunca voy a dejar de estudiar… sobre todo si la profesora sigue siendo tan exigente.",
+    "pt": "Vou praticar todos os dias. E nunca vou parar de estudar… principalmente se a professora continuar tão exigente."
+   },
+   {
+    "who": "Ella",
+    "es": "Diez puntos. \"Nunca voy a dejar de\", eso me gustó. Ahora sí, ¿bailamos?",
+    "pt": "Nota dez. \"Nunca voy a dejar de\", disso eu gostei. Agora sim, vamos dançar?"
+   },
+   {
+    "who": "Tú",
+    "es": "¡Bailamos! Pero hoy tú me llevas en la champeta y yo te llevo en la salsa.",
+    "pt": "Vamos dançar! Mas hoje você me conduz na champeta e eu te conduzo na salsa."
+   }
+  ],
+  "words": [
+   {
+    "t": "¿Te animas?",
+    "pt": "topa?",
+    "note": "Convite leve, que deixa a pessoa à vontade para dizer não."
+   },
+   {
+    "t": "¡Me le mido!",
+    "pt": "tô dentro!",
+    "note": "Bem colombiano: aceitar um desafio ou um plano."
+   },
+   {
+    "t": "costeño",
+    "pt": "da costa caribenha",
+    "note": "Como se chamam as pessoas do litoral da Colômbia."
+   },
+   {
+    "t": "almuerzo",
+    "pt": "eu almoço",
+    "note": "Almorzar troca o por ue: almuerzo, almuerzas."
+   },
+   {
+    "t": "a veces",
+    "pt": "às vezes",
+    "note": "Sem artigo: nada de \"a las veces\"."
+   },
+   {
+    "t": "me gusta mucho bailar",
+    "pt": "gosto muito de dançar",
+    "note": "Sem \"de\" e sem \"yo gusto\": quem age é a coisa que agrada."
+   },
+   {
+    "t": "me aficioné",
+    "pt": "peguei gosto",
+    "note": "De aficionarse: começar a gostar muito de algo."
+   },
+   {
+    "t": "dejar de",
+    "pt": "parar de",
+    "note": "No puedo dejar de practicar: não consigo parar de praticar."
+   },
+   {
+    "t": "champeta",
+    "pt": "champeta",
+    "note": "Ritmo afro-caribenho nascido em Cartagena."
+   },
+   {
+    "t": "no sabes, pero puedes",
+    "pt": "você não sabe, mas pode",
+    "note": "Saber é habilidade aprendida; poder é possibilidade."
+   },
+   {
+    "t": "montar en cicla",
+    "pt": "andar de bicicleta",
+    "note": "Cicla é como se diz bicicleta na Colômbia."
+   },
+   {
+    "t": "parche",
+    "pt": "turma",
+    "note": "Os amigos de sempre."
+   },
+   {
+    "t": "Islas del Rosario",
+    "pt": "Ilhas do Rosário",
+    "note": "Arquipélago perto de Cartagena."
+   },
+   {
+    "t": "bucear",
+    "pt": "mergulhar",
+    "note": "Nadar é ficar na superfície; bucear é descer."
+   },
+   {
+    "t": "me llevas",
+    "pt": "me conduz",
+    "note": "Na dança, llevar é conduzir o par."
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "title": "El tiempo vuela",
+  "place": "Cartagena",
+  "date": "2026-12-24",
+  "me": "Tú",
+  "hook": "O calor de Cartagena, duas correções da professora e um encontro marcado às nove.",
+  "lines": [
+   {
+    "who": "Tú",
+    "es": "¡Perfecto! Por cierto, me llamo Henrique. ¿Y tú?",
+    "pt": "Perfeito! Aliás, eu me chamo Henrique. E você?"
+   },
+   {
+    "who": "Ella",
+    "es": "Valentina. Mucho gusto, Henrique.",
+    "pt": "Valentina. Muito prazer, Henrique."
+   },
+   {
+    "who": "Tú",
+    "es": "Mucho gusto, Valentina. Uf, ¡qué calor! Estoy calor desde que bajé del avión.",
+    "pt": "Muito prazer, Valentina. Ufa, que calor! Estou com calor desde que desci do avião."
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja, primera corrección de tu profesora: no es \"estoy calor\", es \"tengo calor\". El calor del día hace y el tuyo lo tienes: hace calor, tengo calor.",
+    "pt": "Haha, primeira correção da sua professora: não é \"estoy calor\", é \"tengo calor\". O calor do dia se diz com hacer, e o seu com tener: hace calor, tengo calor."
+   },
+   {
+    "who": "Tú",
+    "es": "Hace calor y tengo calor. Anotado, profe. ¿Siempre hace así en diciembre?",
+    "pt": "Está calor e estou com calor. Anotado, professora. É sempre assim em dezembro?"
+   },
+   {
+    "who": "Ella",
+    "es": "Sí, aquí le decimos verano. En la costa, el invierno es cuando llueve, aunque a veces cae un aguacero por la tarde.",
+    "pt": "Sim, aqui a gente chama de verão. Na costa, o inverno é quando chove, embora às vezes caia um toró à tarde."
+   },
+   {
+    "who": "Tú",
+    "es": "¿Verano? En Brasil también es verano ahora. ¡Por fin algo que entiendo!",
+    "pt": "Verão? No Brasil também é verão agora. Finalmente algo que eu entendo!"
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja. Oye, ¿qué hora es? Mi celular se murió.",
+    "pt": "Haha. Escuta, que horas são? Meu celular morreu."
+   },
+   {
+    "who": "Tú",
+    "es": "Son las cinco y cuarto.",
+    "pt": "São cinco e quinze."
+   },
+   {
+    "who": "Ella",
+    "es": "Perfecto. Entonces llego al hotel, me baño y descanso un rato. Hoy es Nochebuena y a las doce todo el mundo celebra.",
+    "pt": "Perfeito. Então chego ao hotel, tomo banho e descanso um pouco. Hoje é véspera de Natal e à meia-noite todo mundo comemora."
+   },
+   {
+    "who": "Tú",
+    "es": "Entonces, ¿a qué hora nos vemos esta noche? ¿Te parece en las nueve?",
+    "pt": "Então, a que horas a gente se vê hoje à noite? Que tal nas nove?"
+   },
+   {
+    "who": "Ella",
+    "es": "Segunda corrección: \"a las nueve\", no \"en las nueve\". Para la hora usamos \"a\". Y sí, a las nueve me queda perfecto.",
+    "pt": "Segunda correção: \"a las nueve\", não \"en las nueve\". Para a hora usamos \"a\". E sim, às nove fica perfeito para mim."
+   },
+   {
+    "who": "Tú",
+    "es": "A las nueve. ¿Y dónde?",
+    "pt": "Às nove. E onde?"
+   },
+   {
+    "who": "Ella",
+    "es": "En la Plaza de la Trinidad, en Getsemaní. Todo el mundo la conoce. De ahí caminamos al Café Havana: hay salsa en vivo y la orquesta sale casi a medianoche.",
+    "pt": "Na Plaza de la Trinidad, em Getsemaní. Todo mundo conhece. De lá a gente caminha até o Café Havana: tem salsa ao vivo e a orquestra entra quase à meia-noite."
+   },
+   {
+    "who": "Tú",
+    "es": "¿Casi a medianoche? ¿Y en Nochebuena abre?",
+    "pt": "Quase à meia-noite? E abre na véspera de Natal?"
+   },
+   {
+    "who": "Ella",
+    "es": "Buena pregunta. Normalmente abre de martes a domingo desde las ocho, pero en Navidad a veces cambian el horario. Antes de salir lo reviso y te aviso.",
+    "pt": "Boa pergunta. Normalmente abre de terça a domingo a partir das oito, mas no Natal às vezes mudam o horário. Antes de sair eu confiro e te aviso."
+   },
+   {
+    "who": "Tú",
+    "es": "Dale. ¿Y tú hasta cuándo te quedas en Cartagena?",
+    "pt": "Fechado. E você fica em Cartagena até quando?"
+   },
+   {
+    "who": "Ella",
+    "es": "Hasta el domingo. El lunes regreso a Cali. ¿Y tú?",
+    "pt": "Até domingo. Na segunda volto para Cali. E você?"
+   },
+   {
+    "who": "Tú",
+    "es": "Unos días más. Después sigo para Santa Marta.",
+    "pt": "Mais alguns dias. Depois sigo para Santa Marta."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Qué buen plan! Entonces no hay tiempo que perder. Aquí en la costa el tiempo vuela.",
+    "pt": "Que plano bom! Então não tem tempo a perder. Aqui na costa o tempo voa."
+   },
+   {
+    "who": "Tú",
+    "es": "Contigo, seguro que voy a perder la noción del tiempo.",
+    "pt": "Com você, com certeza vou perder a noção do tempo."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Ay, qué atrevido otra vez! Pero cuidado: en Cali el hombre lleva, así que esta noche vas a tener que guiarme bien.",
+    "pt": "Ai, que ousado de novo! Mas cuidado: em Cali o homem conduz, então hoje à noite você vai ter que me guiar bem."
+   },
+   {
+    "who": "Tú",
+    "es": "Uy, qué presión. Prometo no pisarte… mucho.",
+    "pt": "Nossa, que pressão. Prometo não pisar no seu pé… muito."
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja. Mira, ya llegamos a Getsemaní. Tarea para antes de las nueve: dime en español qué es lo primero que vas a hacer al llegar al hotel.",
+    "pt": "Haha. Olha, já chegamos a Getsemaní. Tarefa para antes das nove: me diga em espanhol qual é a primeira coisa que você vai fazer quando chegar ao hotel."
+   },
+   {
+    "who": "Tú",
+    "es": "Lo primero que voy a hacer es dejar las maletas, bañarme y practicar unos pasos de salsa en el cuarto.",
+    "pt": "A primeira coisa que vou fazer é deixar as malas, tomar banho e praticar uns passos de salsa no quarto."
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja, diez puntos. Nos vemos a las nueve en la Trinidad, Henrique. ¡No llegues tarde!",
+    "pt": "Haha, nota dez. A gente se vê às nove na Trinidad, Henrique. Não chegue atrasado!"
+   },
+   {
+    "who": "Tú",
+    "es": "¡De una! A las nueve en punto.",
+    "pt": "Bora! Às nove em ponto."
+   }
+  ],
+  "words": [
+   {
+    "t": "tengo calor",
+    "pt": "estou com calor",
+    "note": "O calor que você sente se diz com tener."
+   },
+   {
+    "t": "hace calor",
+    "pt": "está calor",
+    "note": "O tempo lá fora se diz com hacer."
+   },
+   {
+    "t": "aguacero",
+    "pt": "toró",
+    "note": "Chuva forte e rápida, comum no fim da tarde."
+   },
+   {
+    "t": "Nochebuena",
+    "pt": "véspera de Natal",
+    "note": "A noite de 24 de dezembro."
+   },
+   {
+    "t": "cinco y cuarto",
+    "pt": "cinco e quinze",
+    "note": "Y cuarto, y media, menos cuarto."
+   },
+   {
+    "t": "a las nueve",
+    "pt": "às nove",
+    "note": "Para dizer a hora de algo, use \"a\"."
+   },
+   {
+    "t": "me queda perfecto",
+    "pt": "fica perfeito para mim",
+    "note": "Quedar também serve para combinar horário."
+   },
+   {
+    "t": "el tiempo vuela",
+    "pt": "o tempo voa",
+    "note": "Igual ao português."
+   },
+   {
+    "t": "perder la noción del tiempo",
+    "pt": "perder a noção do tempo",
+    "note": "Uma cantada disfarçada de expressão."
+   },
+   {
+    "t": "el hombre lleva",
+    "pt": "o homem conduz",
+    "note": "Na salsa, llevar é conduzir o par."
+   },
+   {
+    "t": "¡No llegues tarde!",
+    "pt": "não chegue atrasado!",
+    "note": "Ordem negativa: o verbo muda de forma."
+   },
+   {
+    "t": "en punto",
+    "pt": "em ponto",
+    "note": "A las nueve en punto: às nove em ponto."
+   },
+   {
+    "t": "¡De una!",
+    "pt": "bora! fechado!",
+    "note": "Bem colombiano para aceitar na hora."
+   }
+  ]
+ },
+ {
+  "n": 1,
+  "title": "Una coincidencia en el aeropuerto",
+  "place": "Cartagena",
+  "date": "2026-12-24",
+  "me": "Tú",
+  "lines": [
+   {
+    "who": "Tú",
+    "es": "Hola, ¿también estás esperando un taxi?",
+    "pt": "Oi, você também está esperando um táxi?"
+   },
+   {
+    "who": "Ella",
+    "es": "¡Sí! Parece que hay mucha gente esperando.",
+    "pt": "Sim! Parece que tem muita gente esperando."
+   },
+   {
+    "who": "Tú",
+    "es": "Sí, bastante. ¿Vas para el centro histórico?",
+    "pt": "Sim, bastante. Você vai para o centro histórico?"
+   },
+   {
+    "who": "Ella",
+    "es": "Voy para Getsemaní. ¿Y tú?",
+    "pt": "Vou para Getsemaní. E você?"
+   },
+   {
+    "who": "Tú",
+    "es": "¡No puede ser! Yo también voy para Getsemaní.",
+    "pt": "Não acredito! Eu também vou para Getsemaní."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Qué coincidencia! ¿De dónde eres?",
+    "pt": "Que coincidência! De onde você é?"
+   },
+   {
+    "who": "Tú",
+    "es": "Soy brasileño, de São Paulo. ¿Y tú?",
+    "pt": "Sou brasileiro, de São Paulo. E você?"
+   },
+   {
+    "who": "Ella",
+    "es": "Soy colombiana. Vivo en Cali, pero estoy de viaje por Cartagena.",
+    "pt": "Sou colombiana. Moro em Cali, mas estou viajando por Cartagena."
+   },
+   {
+    "who": "Tú",
+    "es": "¡Qué bueno! Es mi primera vez aquí.",
+    "pt": "Que bom! É a minha primeira vez aqui."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Bienvenido a Cartagena!",
+    "pt": "Bem-vindo a Cartagena!"
+   },
+   {
+    "who": "Tú",
+    "es": "¡Gracias! Y con una bienvenida así, ya me siento en casa.",
+    "pt": "Obrigado! E com uma recepção dessas, já me sinto em casa."
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja, ¡qué lindo!",
+    "pt": "Haha, que fofo!"
+   },
+   {
+    "who": "Tú",
+    "es": "Oye, si eres de Cali, entonces seguro bailas salsa mejor que yo.",
+    "pt": "Escuta, se você é de Cali, então com certeza dança salsa melhor que eu."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Claro! En Cali la salsa es casi obligatoria.",
+    "pt": "Claro! Em Cali a salsa é quase obrigatória."
+   },
+   {
+    "who": "Tú",
+    "es": "Qué chévere. Yo estoy aprendiendo, pero todavía piso a mi pareja.",
+    "pt": "Que legal. Eu estou aprendendo, mas ainda piso no pé do meu par."
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja, eso se arregla practicando.",
+    "pt": "Haha, isso se resolve praticando."
+   },
+   {
+    "who": "Tú",
+    "es": "Entonces necesito una profesora. Y me encanta tu sonrisa, así que ya elegí.",
+    "pt": "Então preciso de uma professora. E eu adoro o seu sorriso, então já escolhi."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Ay, qué atrevido!",
+    "pt": "Ai, que ousado!"
+   },
+   {
+    "who": "Tú",
+    "es": "Un poquito. Ya que vamos al mismo lugar, ¿compartimos el taxi?",
+    "pt": "Um pouquinho. Já que vamos para o mesmo lugar, dividimos o táxi?"
+   },
+   {
+    "who": "Ella",
+    "es": "Dale, así ahorramos.",
+    "pt": "Bora, assim a gente economiza."
+   },
+   {
+    "who": "Tú",
+    "es": "Y esta noche, ¿me concedes una canción en algún bar de Getsemaní? Yo invito el primer cafecito… o la primera cerveza.",
+    "pt": "E hoje à noite, você me concede uma música em algum bar de Getsemaní? Eu pago o primeiro cafezinho… ou a primeira cerveja."
+   },
+   {
+    "who": "Ella",
+    "es": "Me parece bacano. ¡Listo!",
+    "pt": "Acho massa. Fechado!"
+   }
+  ],
+  "words": [
+   {
+    "t": "Getsemaní",
+    "pt": "bairro de Cartagena",
+    "note": "Fica ao lado da cidade murada e é conhecido pelas ruas coloridas e pela vida noturna."
+   },
+   {
+    "t": "centro histórico",
+    "pt": "centro histórico",
+    "note": "Em Cartagena, é a cidade murada."
+   },
+   {
+    "t": "¡No puede ser!",
+    "pt": "Não acredito!",
+    "note": "Expressa surpresa, não negação."
+   },
+   {
+    "t": "¡Qué coincidencia!",
+    "pt": "Que coincidência!",
+    "note": "Igual ao português, com a exclamação aberta no começo."
+   },
+   {
+    "t": "Oye",
+    "pt": "ei, escuta",
+    "note": "Para puxar assunto ou mudar de tema."
+   },
+   {
+    "t": "chévere",
+    "pt": "legal, bacana",
+    "note": "Muito usado na Colômbia."
+   },
+   {
+    "t": "piso a mi pareja",
+    "pt": "piso no pé do meu par",
+    "note": "Aqui, pareja é o par de dança. Na Unidade 1: la pareja é sempre feminina, mesmo falando de um homem."
+   },
+   {
+    "t": "atrevido",
+    "pt": "ousado",
+    "note": "Pode ser elogio ou bronca: o tom decide."
+   },
+   {
+    "t": "Dale",
+    "pt": "bora, fechou",
+    "note": "Concordância rápida e informal."
+   },
+   {
+    "t": "ahorramos",
+    "pt": "economizamos",
+    "note": "Do verbo ahorrar, economizar."
+   },
+   {
+    "t": "me concedes una canción",
+    "pt": "me concede uma música?",
+    "note": "Jeito gentil de chamar para dançar. Convites estão na aula C2-4, Quedamos."
+   },
+   {
+    "t": "cafecito",
+    "pt": "cafezinho",
+    "note": "O diminutivo -ito deixa o convite mais leve."
+   },
+   {
+    "t": "bacano",
+    "pt": "massa, muito bom",
+    "note": "Gíria colombiana bem comum."
+   },
+   {
+    "t": "¡Listo!",
+    "pt": "Fechado! Combinado!",
+    "note": "Bem colombiano, junto com ¡De una! (aula C2-4)."
+   }
+  ],
+  "hook": "Uma fila de táxi, um destino em comum e um convite para dançar."
+ }
+]
