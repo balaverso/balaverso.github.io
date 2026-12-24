@@ -1,8 +1,8 @@
 /* Rumo Financeiro · service worker.
    Sempre tenta a rede primeiro: dados e páginas vêm frescos quando há conexão.
    Sem conexão, mostra a última versão guardada; a data da coleta aparece no topo. */
-const CACHE = 'rumo-v1';
-const BASE = ['./', 'index.html', 'projecao.html', 'css/rumo.css', 'js/rumo-comum.js',
+const CACHE = 'rumo-v2';
+const BASE = ['rumo-financeiro.html', 'projecao.html', 'css/rumo.css', 'js/rumo-comum.js',
   'imagens/rumo-financeiro-logo.svg', 'imagens/rumo-financeiro-logo-claro.svg', 'imagens/favicon.svg',
   'imagens/icone-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => {

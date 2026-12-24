@@ -1,634 +1,1215 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Balajhones · Rumo Financeiro</title>
-<meta name="description" content="Rumo Financeiro, por Balajhones. Monitor de Mercado educacional: Ibovespa, dólar, Selic, CDI, IPCA, ações, ETFs e FIIs da B3, com fontes rastreáveis.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Balajourney: diálogos em espanhol colombiano para viver a Colômbia, por Balajhones.">
 <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="imagens/favicon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="imagens/icone-180.png">
-<meta name="theme-color" content="#0d1016">
+<title>Balajourney — diálogos</title>
+<meta name="claude:search" content="Blog pessoal de diálogos em espanhol colombiano escritos para praticar numa viagem pelo Caribe. Rolar a página é mergulhar da praia ao fundo do mar, e os diálogos mais antigos ficam mais fundo. Cada diálogo tem tradução, glossário, exercício e as aulas do curso que ele pratica. Duas peças em 3D giram com a rolagem: um relevo de uma sereia com um mergulhador e as ruínas de um templo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
-<script>try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="css/rumo.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;630;700&display=swap" rel="stylesheet">
 <style>
-body{padding-left:64px}
-/* menu lateral */
-.side{position:fixed;left:0;top:0;bottom:0;width:64px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0;z-index:20}
-.side .logo{width:36px;height:36px;margin-bottom:12px}
-.side a{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--muted);text-decoration:none;transition:background .2s,color .2s}
-.side a:hover,.side a.on{background:var(--blue-bg);color:var(--blue2)}
-.side a .lb{position:absolute;left:52px;white-space:nowrap;background:var(--text);color:var(--bg);font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;opacity:0;pointer-events:none;transform:translateX(-4px);transition:opacity .15s,transform .15s}
-.side a:hover .lb,.side a:focus-visible .lb{opacity:1;transform:none}
-.side .sep{flex:1}
-.side svg.i{width:20px;height:20px}
-
-/* plantão */
-.plantao{display:flex;align-items:stretch;background:#07090d;border:1px solid #1d232d;border-radius:12px;overflow:hidden;color:#e8ecf1}
-.selo{display:flex;align-items:center;gap:8px;background:var(--amber);color:#1a1300;font-weight:800;font-size:12px;letter-spacing:1.2px;padding:0 14px;flex:0 0 auto}
-[data-theme="light"] .selo{background:#f0b429}
-.selo i{width:8px;height:8px;border-radius:50%;background:#1a1300;display:block}
-.trilho{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);padding:10px 0}
-.trilho .run{display:inline-flex;align-items:center;gap:30px;white-space:nowrap;padding-left:18px;animation:roda 120s linear infinite}
-.plantao:hover .run{animation-play-state:paused}
-@keyframes roda{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.tq{font-size:13px}.tq b{font-weight:700;margin-right:6px}.tq .mono{color:#c5ccd5}
-.tq i{font-style:normal;margin-left:6px;font-weight:600}
-.tq .up{color:#3fd28f}.tq .down{color:#ff7a6b}.tq .neu{color:#97a1ae}
-.tn{color:#e8ecf1;text-decoration:none;font-size:13px}
-.tn:hover{text-decoration:underline}
-.tn small{color:#8d97a4;margin-left:8px;font-size:11.5px}
-.tn small .ico-ab{stroke:#8d97a4}
-.sepb{color:#3a4350}
-
-/* alertas */
-.alertas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
-.al{display:flex;gap:12px;align-items:flex-start;border-left:4px solid var(--c)}
-.al .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--cbg);color:var(--c);flex:0 0 auto}
-.al .tp{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--c)}
-.al p{margin:2px 0 4px;font-weight:600;font-size:14.5px;line-height:1.35}
-.al.critico{--c:var(--down);--cbg:var(--down-bg)}.al.atencao{--c:var(--amber);--cbg:var(--amber-bg)}.al.positivo{--c:var(--up);--cbg:var(--up-bg)}
-
-/* KPIs */
-.kpis{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:14px;margin-top:14px}
-.kpi{display:flex;flex-direction:column;gap:6px;min-width:0}
-.kpi .top{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:600}
-.kpi .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--blue-bg);color:var(--blue2)}
-.kpi .ic.up{background:var(--up-bg);color:var(--up)}.kpi .ic.down{background:var(--down-bg);color:var(--down)}
-.kpi .v{font-size:30px;font-weight:800;letter-spacing:-.6px;line-height:1.1;white-space:nowrap}
-.kpi.main{border:1.5px solid var(--blue);padding:18px}
-.kpi.main .v{font-size:38px}
-.kpi .var{font-size:13.5px;font-weight:700}
-.kpi .sub{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-.spot{transform:translateY(-4px);border-color:var(--spot)!important;animation:pulso 1.3s ease-out infinite}
-@keyframes pulso{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--spot) 55%,transparent),var(--shadow)}100%{box-shadow:0 0 0 9px color-mix(in srgb,var(--spot) 0%,transparent),var(--shadow)}}
-.voltas{display:flex;justify-content:center;gap:6px;margin-top:12px}
-.voltas i{width:18px;height:4px;border-radius:4px;background:var(--border);transition:background .3s,width .3s}
-.voltas i.on{background:var(--spot);width:30px}
-
-/* gráfico */
-.chartCard{margin-top:14px}
-.chHead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between}
-.chHead .nm{font-size:13px;color:var(--muted)}
-.chHead .pr{font-size:26px;font-weight:800}
-.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.ctrl button{background:var(--panel2);color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
-.ctrl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.ctrl button:disabled{opacity:.35;cursor:not-allowed}
-.ctrl .sep{width:1px;height:20px;background:var(--border);margin:0 4px}
-.chartBox{position:relative;margin-top:10px}
-.tip{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:5px 9px;font-size:12px;display:none;white-space:nowrap;box-shadow:var(--shadow)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
-.chip{background:var(--panel2);border:1px solid var(--border);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--muted)}
-.chip b{color:var(--text);font-weight:700}
-.chip.proj{border-color:var(--blue);background:var(--blue-bg)}
-
-/* alocação e watchlist */
-.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.dois>.card:first-child{display:flex;flex-direction:column}
-.donutBox{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;position:relative;flex:1}
-.donutBox svg{width:250px;height:250px;flex:0 0 auto}
-.donutBox circle.sl{cursor:pointer;transition:stroke-width .2s,opacity .2s}
-.donutBox circle.sl.dim{opacity:.35}
-.donutBox circle.sl.hov{stroke-width:34}
-.leg{flex:1;min-width:190px;max-width:320px}
-.leg div{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--border);cursor:default;border-radius:6px}
-.leg div:last-child{border-bottom:0}
-.leg div.hov{background:var(--panel2)}
-.leg i{width:12px;height:12px;border-radius:3px}
-.leg b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;text-align:right}
-.dTip{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-size:12.5px;box-shadow:var(--shadow);display:none;min-width:210px;z-index:3}
-.dTip b{font-size:15px}
-.wl{display:flex;flex-direction:column;max-height:420px;overflow:auto;margin:0 -6px}
-.wr{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--border);background:transparent;border-left:0;border-right:0;border-top:0;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;border-radius:8px}
-.wr:hover{background:var(--panel2)}
-.wr.sel{background:var(--blue-bg)}
-.cod{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;font-size:12.5px;background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:3px 8px;min-width:84px}
-.cod .alerta{width:7px;height:7px;border-radius:50%;background:var(--down)}
-.wr .nome{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wr .preco{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;text-align:right}
-.pl{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;text-align:center;min-width:70px}
-.pl.up{background:var(--up-bg)}.pl.down{background:var(--down-bg)}.pl.neu,.pl.nc{background:var(--panel2)}
-
-/* indicadores menores */
-.inds{display:grid;grid-template-columns:repeat(3,1fr) 1.35fr;gap:14px;margin-top:14px}
-.mini .top{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:600}
-.mini .ic{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--blue-bg);color:var(--blue2)}
-.mini .ic.am{background:var(--amber-bg);color:var(--amber)}
-.mini{display:flex;flex-direction:column}
-.mini .v{font-size:30px;font-weight:800;margin:auto 0 6px;padding-top:14px}
-.mini .sub{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
-.tagp{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--blue2);background:var(--blue-bg);border-radius:5px;padding:2px 6px}
-.gauge{display:flex;flex-direction:column;align-items:center}
-.gauge svg{width:100%;max-width:250px}
-.gauge .conta{font-size:11.5px;color:var(--muted);text-align:center;margin-top:2px}
-
-/* agenda */
-.dias{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.dia{border:1px solid var(--border);border-radius:12px;padding:10px;background:var(--panel2);min-height:96px;display:flex;flex-direction:column;gap:2px}
-.dia .ds{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700}
-.dia .dn{font-size:22px;font-weight:800}
-.dia .ob{font-size:11.5px;color:var(--muted);margin-top:auto}
-.dia.hoje{border:2px solid var(--blue);background:var(--blue-bg)}
-.dia.hoje .ds{color:var(--blue2)}
-.dia.fer{border-color:var(--down);background:var(--down-bg)}
-.dia.fer .ds,.dia.fer .ob{color:var(--down)}
-.dia .res{font-size:12px;font-weight:700}
-.evs{margin-top:12px}
-.ev{display:grid;grid-template-columns:auto 72px 1fr auto;gap:12px;align-items:center;padding:9px 10px;border-radius:10px;border:1px solid transparent}
-.ev+.ev{border-top-color:var(--border);border-radius:0}
-.ev .dt{font-weight:700;font-size:12.5px;min-width:42px}
-.ev .hr{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;color:var(--muted)}
-.ev .tt{font-size:13px}
-.ev.prox{border:1px solid var(--amber)!important;background:var(--amber-bg);border-radius:10px}
-.ev.prox .hr{color:var(--amber);font-weight:600}
-.ev .pd{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block;margin-right:6px}
-
-/* teses */
-.tese{border-bottom:1px solid var(--border)}
-.tese:last-child{border-bottom:0}
-.tese>button{display:grid;grid-template-columns:150px 1fr 56px 22px;gap:14px;align-items:center;width:100%;background:transparent;border:0;color:inherit;font:inherit;padding:12px 4px;cursor:pointer;text-align:left}
-.tese .bar{height:8px;border-radius:8px;background:var(--panel2);overflow:hidden}
-.tese .bar i{display:block;height:100%;border-radius:8px}
-.tese .pc{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;text-align:right}
-.tese .chev{transition:transform .2s;color:var(--muted)}
-.tese.open .chev{transform:rotate(180deg)}
-.tese .corpo{display:none;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 4px 14px}
-.tese.open .corpo{display:grid}
-.tese .corpo div{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:13px}
-.tese .corpo label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;margin-bottom:4px}
-
-section[id]{scroll-margin-top:12px}
-.spark{display:block;width:100%;height:34px;margin-top:2px}
-.selo-fer{display:inline-flex;align-items:center;gap:6px;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
-.selo-fer:empty{display:none}
-.editar{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
-.editar:hover,.editar[aria-pressed="true"]{border-color:var(--blue);color:var(--blue2)}
-.chipsEd{display:none;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.chipsEd.on{display:flex}
-.chipsEd button{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:600;border-radius:7px;padding:4px 8px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);cursor:pointer}
-.chipsEd button[aria-pressed="true"]{background:var(--blue-bg);border-color:var(--blue);color:var(--blue2)}
-.chipsEd .rst{font-family:inherit;margin-left:auto}
-.delta{font-size:12px;font-weight:700;margin-bottom:4px}.delta.am{color:var(--amber)}
-@media (max-width:1100px){.inds{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
-@media (max-width:900px){.alertas,.dois{grid-template-columns:1fr}.tese .corpo{grid-template-columns:1fr}}
-@media (max-width:620px){
-  body{padding-left:0}
-  .side{top:auto;right:0;width:auto;height:60px;flex-direction:row;justify-content:space-around;padding:0 6px;border-right:0;border-top:1px solid var(--border)}
-  .side .logo,.side .sep{display:none}
-  .side a .lb{display:none}
-  .kpis,.inds{grid-template-columns:1fr}
-  .kpi.main .v{font-size:32px}
-  .dias{grid-template-columns:repeat(5,minmax(64px,1fr));gap:6px}.dia{padding:8px 6px;min-height:84px}.dia .dn{font-size:16px}.dia .ds{font-size:10px;letter-spacing:.3px}
-  .ev{grid-template-columns:auto 1fr;gap:4px 10px}.ev .tt{grid-column:1/-1}
-  .tese>button{grid-template-columns:1fr 50px 20px}.tese .bar{display:none}
-  .wr{grid-template-columns:auto 1fr auto}.wr .nome{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  .trilho{overflow-x:auto;mask-image:none}
-  .trilho .run{animation:none}
-  .spot{transform:none}
-}
+/* A página é o mar. Rolar é mergulhar; diálogos mais antigos ficam mais fundo. Cores da aquarela: areia, turquesa, coral. */
+:root{color-scheme:light;--sea:#F3E2C4;--navy:#0D2233;--ink:#0D2233;--light:#F5EFE4;--coral:#D9472F;--rays:.5;--font:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:630;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.ts-button{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:.75em 1.35em;border-radius:999px;border:0;background:var(--navy);color:var(--light);text-decoration:none;font-weight:600;transition:transform .25s ease,background .25s ease}
+.ts-button:hover{transform:translateY(-2px);background:var(--coral)}
+.flip{display:block;width:100%;border:0;background:none;padding:0;perspective:1200px;cursor:pointer;color:inherit;text-align:left}
+.flip .tilt{display:block;position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease-out}
+.flip .faces{display:block;position:relative;aspect-ratio:var(--ar,1);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.flip:hover .faces,.flip:focus-visible .faces{transform:rotateY(180deg)}}
+@media (hover:none){.flip[aria-pressed=true] .faces{transform:rotateY(180deg)}}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.flip img.back{transform:rotateY(180deg)}
+.flip .tilt::after{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.22),transparent 55%);opacity:0;transition:opacity .3s;transform:translateZ(1px)}
+.flip:hover .tilt::after{opacity:1}
+.cap{margin-top:14px;font-size:15px;opacity:.85}
+.cap span{opacity:.65}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<nav class="side" aria-label="Seções da página">
-  <img class="logo" src="imagens/favicon.svg" alt="" width="36" height="36">
-  <a href="#visao" data-s="visao"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lb">Visão geral</span></a>
-  <a href="#alocacao" data-s="alocacao"><svg class="i" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span class="lb">Alocação e ativos</span></a>
-  <a href="#indicadores" data-s="indicadores"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span class="lb">Indicadores</span></a>
-  <a href="#agenda" data-s="agenda"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="lb">Agenda</span></a>
-  <a href="#teses" data-s="teses"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><span class="lb">Teses</span></a>
-  <span class="sep"></span>
-  <a href="projecao.html"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg><span class="lb">Projeção e simulador</span></a>
-</nav>
+<!-- Camadas fixas: cor do mar, raios de luz, bolhas e medidor -->
+<style>
+.ocean{position:fixed;inset:0;z-index:-2;background:var(--sea)}
+.ocean::after{content:"";position:absolute;inset:-20% -10% 0;opacity:var(--rays);background:repeating-linear-gradient(100deg,transparent 0 60px,rgba(255,255,255,.16) 60px 90px,transparent 90px 190px);-webkit-mask:linear-gradient(#000,transparent 75%);mask:linear-gradient(#000,transparent 75%);animation:rays 14s ease-in-out infinite alternate}
+@keyframes rays{to{transform:translateX(-6%) skewX(-4deg)}}
+#bubbles{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+.gauge{position:fixed;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:20;display:flex;align-items:baseline;gap:.4em;padding:.45em .9em;border-radius:999px;background:rgba(13,34,51,.78);color:var(--light);font-size:14px;border:1px solid rgba(245,239,228,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-variant-numeric:tabular-nums;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.gauge.on{opacity:1;transform:none}
+.gauge b{font-size:18px;font-weight:630}
+</style>
+<div class="ocean" aria-hidden="true"></div>
+<canvas id="bubbles" aria-hidden="true"></canvas>
+<p class="gauge" id="gauge" aria-hidden="true"><b id="meters">0</b> m <span id="zone">superfície</span></p>
 
-<div class="wrap">
-<header class="hd" id="visao">
-  <a class="brand" href="./" aria-label="Rumo Financeiro, página inicial">
-    <img class="lg-escuro" src="imagens/rumo-financeiro-logo.svg" alt="Rumo Financeiro, por Balajhones" width="237" height="46">
-    <img class="lg-claro" src="imagens/rumo-financeiro-logo-claro.svg" alt="Rumo Financeiro, por Balajhones" width="237" height="46">
-    <div class="t"><h1>Monitor de Mercado B3</h1><div class="sub"><b id="fech">Carregando dados…</b><span id="atualiz"></span><span class="selo-fer" id="seloFer"></span></div></div>
-  </a>
-  <div class="hd-dir">
-    <a class="btn" href="projecao.html"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg>Projeção e simulador</a>
-    <div class="tema" role="group" aria-label="Tema">
-      <button data-t="light" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button>
-      <button data-t="dark" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button>
+<!-- 1. Abertura: a praia, a linha d'água e a garrafa -->
+<style>
+.hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#F7E9D2 0%,#F3DDBC 38%,#E9D6B9 52%,#BFE4DC 60%,#CDEBE3 100%);display:grid;grid-template-rows:auto 1fr auto}
+.sun{position:absolute;z-index:-1;width:clamp(180px,26vw,380px);aspect-ratio:1;border-radius:50%;right:12%;top:20%;background:radial-gradient(circle at 50% 50%,#F6B98A 0 55%,rgba(246,185,138,0) 71%)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(16px,3vw,36px) clamp(16px,4vw,56px);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:630;font-size:20px;letter-spacing:-.02em}
+.brand svg{width:40px;height:40px;flex:none}
+.brand small{display:block;font-weight:400;font-size:13px;letter-spacing:0;opacity:.7}
+.menu{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:16px;font-weight:500}
+.menu a{text-decoration:none;padding:.5em 0;border-bottom:2px solid transparent}
+.menu a:hover{border-color:currentColor}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(16px,3vw,48px);padding:0 clamp(16px,4vw,56px)}
+.stage>div:first-child{position:relative;z-index:6}
+.hero h1{font-size:clamp(40px,6.4vw,96px);max-width:11ch}
+.hero .context{font-size:clamp(17px,1.5vw,21px);max-width:38ch;margin-top:1.1em}
+.hero .action{margin-top:1.8em;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.hero .action span{font-size:15px;opacity:.75}
+.bottle-box{position:relative;height:min(72svh,640px);perspective:1100px;z-index:3}
+.float{position:absolute;inset:0;will-change:transform}
+.bottle{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 30px rgba(13,34,51,.18));animation:bob 6s ease-in-out infinite;-webkit-mask:linear-gradient(180deg,#000 82%,transparent 99%);mask:linear-gradient(180deg,#000 82%,transparent 99%)}
+@keyframes bob{50%{translate:0 -14px}}
+.ship{position:absolute;left:0;right:0;top:50%;margin:auto;width:100%;height:auto;max-height:100%;object-fit:cover;border-radius:24px;opacity:0;transform:translateY(-50%) scale(.6) rotate(-4deg);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 40px 80px -30px rgba(13,34,51,.5)}
+@media (hover:hover){.bottle-box:hover .bottle{opacity:0;transform:scale(.85)}.bottle-box:hover .ship{opacity:1;transform:translateY(-50%) scale(1) rotate(-1.5deg)}}
+.bottle-box.show .bottle{opacity:0;transform:scale(.85)}
+.bottle-box.show .ship{opacity:1;transform:translateY(-50%) scale(1) rotate(-1.5deg)}
+.waves{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:4;pointer-events:none}
+.waves svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:drift linear infinite}
+.waves svg:nth-child(1){animation-duration:38s;opacity:.55}
+.waves svg:nth-child(2){animation-duration:26s;animation-direction:reverse;height:80%;opacity:.75}
+.waves svg:nth-child(3){animation-duration:18s;height:58%}
+@keyframes drift{to{transform:translateX(-50%)}}
+.dive{position:relative;z-index:6;text-align:center;padding-bottom:clamp(14px,3vh,28px);font-size:15px;font-weight:500}
+.dive i{display:block;width:2px;height:34px;margin:.5em auto 0;background:var(--navy);transform-origin:top;animation:line 2.2s ease-in-out infinite}
+@keyframes line{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-width:820px){
+ .stage{grid-template-columns:1fr;padding-top:8px}
+ .bottle-box{height:44svh;order:-1;margin-bottom:-4svh}
+ .waves{height:16%}
+ .menu{display:none}
+ .hero h1{max-width:13ch}
+}
+</style>
+<header class="hero" data-depth="0.16" id="inicio">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="top">
+    <a class="brand" href="#inicio" rel="home" aria-label="Balajourney, início">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><clipPath id="flask"><path d="M16.5 3.5h7v10.2a12.3 12.3 0 1 1-7 0Z"/></clipPath></defs>
+        <g clip-path="url(#flask)"><rect width="40" height="40" fill="#F7EBD6"/><path d="M0 25c3-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0 4-1 4-1v16H0Z" fill="#4FB2BE"/><path d="M19.5 14.5v9.6h-5.6Z" fill="#F5EFE4" stroke="#0D2233" stroke-width="1.1" stroke-linejoin="round"/><path d="M20.6 16.2v7.9h4.4Z" fill="#F5EFE4" stroke="#0D2233" stroke-width="1.1" stroke-linejoin="round"/></g>
+        <path d="M16.5 3.5h7v10.2a12.3 12.3 0 1 1-7 0Z" fill="none" stroke="#0D2233" stroke-width="2"/>
+        <rect x="15.6" y="1" width="8.8" height="3.6" rx="1.2" fill="#D9472F"/>
+      </svg>
+      <span>balajourney<small>por Balajhones</small></span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#autor">Sobre mim</a>
+      <a href="#encontro">O encontro</a>
+      <a href="#dialogos">Diálogos</a>
+      <a href="#historia">A história</a>
+      <a href="#fundo">O fundo</a>
+      <a href="rumo-financeiro.html" data-ts-keep>Rumo Financeiro</a>
+    </nav>
+  </div>
+  <div class="stage">
+    <div>
+      <h1>Diálogos para viver a Colômbia em espanhol</h1>
+      <p class="context">Um diário de conversas que eu escrevo e pratico para a viagem pelo Caribe colombiano. Role para mergulhar: quanto mais fundo, mais antigo o diálogo.</p>
+      <div class="action">
+        <a class="ts-button" href="#dialogos">Ler o diálogo mais recente <span aria-hidden="true">↓</span></a>
+        <span id="count"></span>
+      </div>
     </div>
+    <div class="bottle-box" id="bottleBox" aria-label="Garrafa com um navio dentro. Ao passar o mouse, o navio sai da garrafa e ganha o mar." role="img">
+      <div class="float" id="float">
+        <img class="bottle" src="balajourney/bottle.webp" width="720" height="738" alt="">
+        <img class="ship" src="balajourney/ship.webp" width="1400" height="975" alt="">
+      </div>
+    </div>
+  </div>
+  <p class="dive">Mergulhar<i aria-hidden="true"></i></p>
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 90C150 60 250 60 400 90S650 120 800 90 1050 60 1200 90 1450 120 1600 90 1850 60 2000 90 2250 120 2400 90V200H0Z" fill="#8FD3D2"/></svg>
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 100C100 80 200 80 300 100S500 120 600 100 800 80 900 100 1100 120 1200 100 1400 80 1500 100 1700 120 1800 100 2000 80 2100 100 2300 120 2400 100V200H0Z" fill="#A9DED9"/></svg>
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 110C200 85 400 85 600 110S1000 135 1200 110 1600 85 1800 110 2200 135 2400 110V200H0Z" fill="#CDEBE3"/></svg>
   </div>
 </header>
 
-<div class="plantao" aria-label="Plantão: cotações e manchetes">
-  <div class="selo"><i class="pisca"></i>PLANTÃO</div>
-  <div class="trilho"><div class="run" id="tape"></div></div>
-</div>
-
-<section class="alertas" id="alertas" aria-label="Alertas"></section>
-<section class="kpis" id="kpis" aria-label="Indicadores principais"></section>
-<div class="voltas" id="voltas" aria-hidden="true"></div>
-
-<section class="card chartCard" aria-label="Gráfico">
-  <div class="chHead">
-    <div><div class="nm" id="chNome"></div><div class="pr" id="chPreco"></div></div>
-    <div class="ctrl" id="ctrl"></div>
-  </div>
-  <div class="chartBox"><svg id="chart" viewBox="0 0 900 280" width="100%" role="img" aria-label="Gráfico do ativo"></svg><div class="tip" id="tip"></div></div>
-  <div class="chips" id="chips"></div>
-</section>
-
-<section class="dois" id="alocacao" aria-label="Alocação e ativos">
-  <div class="card">
-    <div class="h3"><svg class="i" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Carteira de referência<span class="r tagp">referência educacional</span></div>
-    <div class="donutBox" id="donutBox"><svg id="donut" viewBox="0 0 220 220" role="img" aria-label="Donut da carteira de referência"></svg><div class="leg" id="leg"></div><div class="dTip" id="dTip"></div></div>
-  </div>
-  <div class="card">
-    <div class="h3"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Ativos acompanhados<span class="r" id="wlInfo"></span><button class="editar" id="btnEd" aria-pressed="false">Editar lista</button></div>
-    <div class="chipsEd" id="chipsEd"></div>
-    <div class="wl" id="wl"></div>
+<!-- 2. Sobre mim -->
+<style>
+.author{padding:clamp(64px,9vw,120px) 0;color:var(--navy)}
+.author .grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:center}
+.author h2{font-size:clamp(36px,5vw,68px)}
+.author p{margin-top:1em;max-width:34ch;font-size:clamp(20px,2vw,28px);line-height:1.35}
+.author .ts-button{margin-top:1.6em}
+.author figure{max-width:380px}
+@media (max-width:820px){.author .grid{grid-template-columns:1fr}.author figure{max-width:300px}}
+</style>
+<section class="author" data-depth="0.17" id="autor" aria-labelledby="autor-t">
+  <div class="wrap grid">
+    <figure style="margin:0">
+      <button class="flip" data-flip aria-pressed="false" aria-label="Virar a imagem: a marca Balajhones ou o retrato do autor" style="--ar:1">
+        <span class="tilt"><span class="faces">
+          <img class="front" src="balajourney/logo.webp" width="900" height="900" alt="Marca Balajhones: um balão de laboratório com líquido azul dentro de um círculo">
+          <img class="back" src="balajourney/author.webp" width="900" height="900" alt="Retrato em aquarela do autor sorrindo na proa de um barco, com o mar ao fundo">
+        </span></span>
+      </button>
+    </figure>
+    <div>
+      <h2 id="autor-t">Sobre mim</h2>
+      <p>Quero construir uma vida que busca evoluir sem esquecer de viver.</p>
+      <a class="ts-button" href="https://www.instagram.com/balajhones/" rel="noopener">Instagram @balajhones</a>
+    </div>
   </div>
 </section>
 
-<section class="inds" id="indicadores" aria-label="Indicadores"></section>
-
-<section class="card" id="agenda" style="margin-top:14px" aria-label="Agenda da semana">
-  <div class="h3"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda da semana</div>
-  <div class="dias" id="dias"></div>
-  <div class="evs" id="evs"></div>
+<!-- 2b. O encontro: o relevo 3D da sereia e do mergulhador, que gira com a rolagem -->
+<style>
+.encounter{position:relative;height:240vh}
+.enc-stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(16px,4vw,64px)}
+.enc-text h2{font-size:clamp(40px,6vw,92px)}
+.enc-text p{margin-top:1em;max-width:30ch;font-size:clamp(17px,1.5vw,21px)}
+.enc-text small{display:block;margin-top:1.4em;font-size:14px;opacity:.65}
+.turn{position:relative;height:min(82svh,760px);perspective:1400px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.turn:active{cursor:grabbing}
+.turn .rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.turn img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;opacity:0;transition:opacity .5s ease;pointer-events:none;-webkit-user-drag:none}
+.turn img.on{opacity:1}
+.turn::after{content:"";position:absolute;left:18%;right:18%;bottom:1%;height:6%;border-radius:50%;background:radial-gradient(rgba(13,34,51,.28),transparent 70%);z-index:-1}
+@media (max-width:820px){.encounter{height:200vh}.enc-stage{grid-template-columns:1fr;align-content:center;gap:8px}.turn{height:58svh;order:-1}.enc-text p{max-width:none}}
+</style>
+<section class="encounter" id="encontro" data-depth="0.2" aria-labelledby="enc-t">
+  <div class="enc-stage wrap">
+    <div class="enc-text">
+      <h2 id="enc-t">O encontro</h2>
+      <p>Toda conversa é isto: alguém que desce da superfície, alguém que já mora lá embaixo e uma língua inventada entre os dois.</p>
+      <small>Passe o mouse sobre a peça para girá-la.</small>
+    </div>
+    <div class="turn" id="turnM" role="img" aria-label="Relevo em 3D, pintado em aquarela, de uma sereia de cabelo vermelho beijando um mergulhador de escafandro entre algas e corais. Gira ao passar o mouse.">
+      <div class="rig">
+        <img class="base" src="balajourney/mermaid0.webp" width="522" height="720" alt="">
+        <img src="balajourney/mermaid1.webp" width="585" height="720" alt="">
+        <img src="balajourney/mermaid2.webp" width="658" height="720" alt="">
+        <img src="balajourney/mermaid3.webp" width="675" height="720" alt="">
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="card" id="teses" style="margin-top:14px" aria-label="Teses por classe">
-  <div class="h3"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg>Teses por classe<span class="r">clique para abrir</span></div>
-  <div id="tesesLista"></div>
+<!-- 3. Diálogos -->
+<style>
+.post{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,80px);color:var(--navy)}
+.post-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.post-head h2{font-size:clamp(34px,5.2vw,72px);max-width:16ch}
+.post-head .meta{font-size:16px;margin-top:.9em;opacity:.8}
+.post-head .practice{font-size:16px;margin-top:.5em;max-width:60ch}
+.practice b{font-weight:630}
+.depth{font-size:clamp(44px,7vw,104px);font-weight:630;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums;color:var(--coral);text-align:right}
+.depth small{display:block;font-size:15px;letter-spacing:0;font-weight:500;color:var(--navy);opacity:.75;margin-top:.5em}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+.switch{display:inline-flex;align-items:center;gap:.7em;min-height:44px;padding:0 1em 0 .5em;border-radius:999px;border:1.5px solid currentColor;background:transparent;font-weight:500;font-size:15px}
+.switch i{width:34px;height:20px;border-radius:99px;background:rgba(13,34,51,.25);position:relative;transition:background .25s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .25s}
+.switch[aria-pressed=true] i{background:var(--coral)}
+.switch[aria-pressed=true] i::after{transform:translateX(14px)}
+.chat{display:flex;flex-direction:column;gap:12px;max-width:820px;margin:0 auto;list-style:none;padding:0}
+.line{max-width:min(560px,86%);opacity:0;transform:translateY(18px) scale(.98);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.line.in{opacity:1;transform:none}
+.line .who{font-size:13px;font-weight:600;margin:0 .9em .25em;opacity:.75}
+.bubble{padding:.75em 1.05em;border-radius:22px 22px 22px 6px;background:rgba(255,255,255,.88);color:var(--navy);font-size:clamp(17px,1.4vw,19px);box-shadow:0 8px 24px rgba(13,34,51,.08)}
+.me{align-self:flex-end}
+.me .who{text-align:right}
+.me .bubble{background:var(--navy);color:var(--light);border-radius:22px 22px 6px 22px}
+.pt{display:none;font-size:15px;margin-top:.35em;opacity:.78}
+.show-pt .pt{display:block}
+.term{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+.me .term{text-decoration-color:#F6B98A}
+.pop{margin-top:.5em;padding:.6em .8em;border-radius:12px;background:#FFF6E6;color:var(--navy);font-size:15px}
+.pop b{font-weight:630}
+.closed .chat,.closed .words,.closed .quiz{display:none}
+.words,.quiz{margin-top:clamp(64px,9vw,120px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,4vw,64px)}
+.words h3,.quiz h3{font-size:clamp(28px,3.6vw,48px)}
+.side{margin-top:.8em;max-width:30ch;opacity:.85}
+.wlist{list-style:none;margin:0;padding:0;columns:2 280px;column-gap:40px}
+.wlist li{break-inside:avoid;padding:14px 0;border-top:1.5px solid rgba(13,34,51,.18)}
+.wlist b{font-size:20px;font-weight:630;display:block}
+.wlist span,.wlist em{display:block}
+.wlist em{font-style:normal;font-size:15px;opacity:.78;margin-top:.2em}
+.qcard{background:rgba(255,255,255,.55);border-radius:28px;padding:clamp(20px,3vw,36px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.qline{font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:.2em 0 .9em}
+.qwho{font-size:15px;opacity:.75}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:52px;padding:.8em 1.1em;border-radius:16px;border:1.5px solid rgba(13,34,51,.25);background:rgba(255,255,255,.75);color:var(--navy);transition:background .2s,border-color .2s,transform .2s}
+.opt:hover{transform:translateX(4px);border-color:var(--navy)}
+.opt.right{background:var(--navy);color:var(--light);border-color:var(--navy)}
+.opt.wrong{border-color:var(--coral);background:#FBE3DD}
+.qfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;min-height:48px}
+.qfb{font-weight:500}
+@media (max-width:820px){.words,.quiz{grid-template-columns:1fr}.post-head{grid-template-columns:1fr}.depth{text-align:left}}
+</style>
+<main class="posts" id="dialogos" aria-label="Diálogos"></main>
+
+<!-- 4. A história até aqui -->
+<style>
+.story{padding:clamp(80px,11vw,150px) 0;color:var(--navy)}
+.story .head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,4vw,64px);margin-bottom:clamp(28px,4vw,48px)}
+.story h2{font-size:clamp(34px,4.6vw,64px)}
+.story .head p{font-size:clamp(17px,1.4vw,20px);max-width:46ch;align-self:end}
+.chapters{list-style:none;margin:0;padding:0}
+.chapter{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px clamp(20px,4vw,48px);align-items:center;padding:26px 0;border-top:1.5px solid rgba(13,34,51,.2)}
+.chapter .n{font-size:clamp(34px,4vw,56px);font-weight:630;letter-spacing:-.04em;color:var(--coral);font-variant-numeric:tabular-nums;line-height:1}
+.chapter h3{font-size:clamp(24px,2.6vw,36px)}
+.chapter p{margin-top:.35em;opacity:.8;max-width:52ch}
+.chapter.soon{opacity:.6}
+@media (max-width:820px){.story .head{grid-template-columns:1fr}.chapter{grid-template-columns:3.2em minmax(0,1fr)}.chapter .ts-button{grid-column:2;justify-self:start}}
+</style>
+<section class="story" id="historia" data-depth="0.44" aria-labelledby="historia-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="historia-t">A história até aqui</h2>
+      <p>Uma noite em Cartagena, contada em capítulos. Cada um começa onde o outro parou.</p>
+    </div>
+    <ol class="chapters" id="chapters"></ol>
+  </div>
 </section>
 
-<p class="aviso" id="aviso"></p>
-<section class="card" style="margin-top:14px">
-  <details class="fontes"><summary>Fontes e confiabilidade dos dados</summary>
-    <div class="leg-dots"><span><span class="dot ok"></span>Confirmado</span><span><span class="dot rs"></span>Confirmado com ressalva</span><span><span class="dot nn"></span>Não confirmado</span></div>
-    <div style="overflow-x:auto"><table id="tabFontes"></table></div>
-    <p id="geradoBox" style="font-size:12px;color:var(--muted)"></p>
-  </details>
-</section>
-<footer class="foot">
-  <div><b style="color:var(--text)">Outros conteúdos:</b> <a href="projecao.html">Projeção e simulador</a><a href="power.html">Power BI</a><a href="rest.html">API REST</a><a href="Pyspark.html">PySpark</a><a href="Explorando.html">Explorando dados</a><a href="Consumindo.html">Consumindo dados</a><a href="politica-de-privacidade.html">Privacidade</a></div>
-  <div><a href="https://www.linkedin.com/in/henrique-balaton-9a90b827/">LinkedIn</a><a href="https://twitter.com/balajhones">Twitter</a><a href="https://www.instagram.com/balajhones/">Instagram</a></div>
+
+
+<!-- O fundo: o templo pequeno ao longe e o rosto de pedra afundado no oceano -->
+<style>
+.deep{position:relative;color:var(--light);min-height:115svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(120px,14vw,200px) 0 clamp(40px,6vw,64px);overflow:hidden}
+.deep .layer{position:absolute;pointer-events:none;z-index:-1}
+.deep .face{right:-4%;top:6%;height:96%;width:auto;max-width:none;mix-blend-mode:luminosity;opacity:.72;filter:contrast(1.1) brightness(.9);-webkit-mask:radial-gradient(ellipse 48% 52% at 52% 46%,#000 35%,transparent 72%);mask:radial-gradient(ellipse 48% 52% at 52% 46%,#000 35%,transparent 72%);transition:opacity 1.2s ease,transform 2s cubic-bezier(.2,.8,.2,1)}
+.deep .temple{left:-4%;bottom:0;width:min(78vw,1080px);height:auto;opacity:.62;mix-blend-mode:screen;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 55%,#000 30%,transparent 70%);mask:radial-gradient(ellipse 50% 50% at 50% 55%,#000 30%,transparent 70%);filter:saturate(.8)}
+.deep:hover .face{opacity:.9;transform:scale(1.02)}
+.deep .wrap{width:100%}
+.deep h2{font-size:clamp(40px,6vw,92px)}
+.deep p{margin-top:1em;max-width:30ch;font-size:clamp(17px,1.5vw,21px);opacity:.9}
+.deep .foot{padding-top:24px;border-top:1.5px solid rgba(245,239,228,.25);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;opacity:.75}
+@media (max-width:820px){.deep .face{right:-30%;opacity:.55}.deep .temple{width:120vw;left:-20%;bottom:6%}}
+</style>
+<footer class="deep" data-depth="1" id="fundo" aria-labelledby="fundo-t">
+  <img class="layer temple" src="balajourney/temple-sea.webp" width="1024" height="1024" loading="lazy" alt="">
+  <img class="layer face" src="balajourney/face.webp" width="480" height="829" loading="lazy" alt="">
+  <div class="wrap">
+    <h2 id="fundo-t">O fundo</h2>
+    <p>Onde ficam os capítulos mais antigos e as frases que já sei dizer sem pensar.</p>
+  </div>
+  <div class="wrap"><div class="foot">
+    <span>Balajourney · Aprenda idiomas. Viva experiências. · <a href="rumo-financeiro.html">Rumo Financeiro</a></span>
+    <span>Diálogos escritos para praticar. Ilustrações e modelos 3D gerados por IA.</span>
+  </div></div>
 </footer>
-</div>
 
-<script src="js/rumo-comum.js"></script>
+<!-- Dados dos diálogos. Para publicar um novo, adicione um objeto no começo da lista. -->
+<script type="application/json" id="posts">
+[
+ {
+  "n": 3,
+  "title": "Me le mido",
+  "place": "Cartagena",
+  "date": "2026-12-24",
+  "me": "Tú",
+  "hook": "Nochebuena na praça, um plano B e uma aula de champeta.",
+  "lines": [
+   {
+    "who": "Ella",
+    "es": "¡Hola, Henrique! Llegaste a las nueve en punto. ¡Qué milagro, un brasileño puntual!",
+    "pt": "Oi, Henrique! Você chegou às nove em ponto. Que milagre, um brasileiro pontual!"
+   },
+   {
+    "who": "Tú",
+    "es": "Jaja, normalmente llego tarde, pero por ti hago el esfuerzo.",
+    "pt": "Haha, normalmente chego atrasado, mas por você eu faço o esforço."
+   },
+   {
+    "who": "Ella",
+    "es": "Bueno, te cuento: no pude confirmar el horario del Café Havana. Si está cerrado, plan B: aquí en la plaza siempre hay música en Nochebuena. ¿Te animas?",
+    "pt": "Bom, vou te contar: não consegui confirmar o horário do Café Havana. Se estiver fechado, plano B: aqui na praça sempre tem música na véspera de Natal. Topa?"
+   },
+   {
+    "who": "Tú",
+    "es": "¡Me le mido! Con música y contigo, cualquier plan sirve.",
+    "pt": "Tô dentro! Com música e com você, qualquer plano serve."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Uy, ya hablas como costeño! Oye, cuéntame, ¿qué haces en São Paulo? ¿Cómo es un día normal para ti?",
+    "pt": "Nossa, você já fala como costeño! Escuta, me conta: o que você faz em São Paulo? Como é um dia normal para você?"
+   },
+   {
+    "who": "Tú",
+    "es": "Entre semana trabajo con datos, casi siempre frente a la computadora. Almorzo cerca de la oficina y por la noche estudio español o salgo a bailar.",
+    "pt": "Durante a semana trabalho com dados, quase sempre na frente do computador. Almoço perto do escritório e à noite estudo espanhol ou saio para dançar."
+   },
+   {
+    "who": "Ella",
+    "es": "Tercera corrección: no es \"almorzo\", es \"almuerzo\". Almorzar cambia la o por ue: almuerzo, almuerzas, almorzamos. Pero me encantó el \"salgo a bailar\". ¿Con qué frecuencia sales?",
+    "pt": "Terceira correção: não é \"almorzo\", é \"almuerzo\". Almorzar troca o o por ue: almuerzo, almuerzas, almorzamos. Mas adorei o \"salgo a bailar\". Com que frequência você sai?"
+   },
+   {
+    "who": "Tú",
+    "es": "Almuerzo, anotado. Salgo a las veces, una o dos veces por semana. Yo gusto mucho de bailar forró.",
+    "pt": "Almuerzo, anotado. Saio às vezes, uma ou duas vezes por semana. Eu gosto muito de dançar forró."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Dos errores en una frase, Henrique! Es \"a veces\", sin \"las\". Y no es \"yo gusto de\", es \"me gusta\": me gusta mucho bailar forró. Aquí manda lo que te gusta, no tú.",
+    "pt": "Dois erros numa frase, Henrique! É \"a veces\", sem \"las\". E não é \"yo gusto de\", é \"me gusta\": me gusta mucho bailar forró. Aqui quem manda é o que você gosta, não você."
+   },
+   {
+    "who": "Tú",
+    "es": "Me gusta mucho bailar forró. A veces salgo… ¡pero hoy salgo seguro!",
+    "pt": "Gosto muito de dançar forró. Às vezes eu saio… mas hoje eu saio com certeza!"
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja, eso sí. ¿Y la salsa? ¿Cuándo empezaste a bailar?",
+    "pt": "Haha, isso sim. E a salsa? Quando você começou a dançar?"
+   },
+   {
+    "who": "Tú",
+    "es": "Empecé hace poco. Pero me aficioné rápido: ahora no puedo dejar de practicar.",
+    "pt": "Comecei há pouco tempo. Mas peguei gosto rápido: agora não consigo parar de praticar."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Eso! \"Empecé\", \"me aficioné\", \"dejar de\": hablas como alumno aplicado. ¿Y sabes bailar champeta?",
+    "pt": "Isso! \"Empecé\", \"me aficioné\", \"dejar de\": você fala como aluno caprichoso. E você sabe dançar champeta?"
+   },
+   {
+    "who": "Tú",
+    "es": "No, no sé bailar champeta. Pero puedo aprender esta noche, si tengo una buena profesora.",
+    "pt": "Não, não sei dançar champeta. Mas posso aprender hoje à noite, se eu tiver uma boa professora."
+   },
+   {
+    "who": "Ella",
+    "es": "Perfecto: no sabes, pero puedes. Esa es la diferencia entre saber y poder. Y sí, tienes profesora.",
+    "pt": "Perfeito: você não sabe, mas pode. Essa é a diferença entre saber e poder. E sim, você tem professora."
+   },
+   {
+    "who": "Tú",
+    "es": "¿Y tú? ¿Qué haces en tu tiempo libre en Cali, además de bailar?",
+    "pt": "E você? O que você faz no tempo livre em Cali, além de dançar?"
+   },
+   {
+    "who": "Ella",
+    "es": "Bailo casi todos los días, claro. Los domingos salgo a montar en cicla con mi parche y de vez en cuando juego tenis. Correr no: dejé de correr por la rodilla.",
+    "pt": "Danço quase todo dia, claro. Aos domingos saio para pedalar com a minha turma e de vez em quando jogo tênis. Correr não: parei de correr por causa do joelho."
+   },
+   {
+    "who": "Tú",
+    "es": "¿Montar en cicla? ¿Y qué es un parche?",
+    "pt": "\"Montar en cicla\"? E o que é um \"parche\"?"
+   },
+   {
+    "who": "Ella",
+    "es": "Cicla es bicicleta, y el parche son los amigos de siempre. Así hablamos en Colombia. Por cierto, el sábado mi parche va a las Islas del Rosario. ¿Te animas?",
+    "pt": "Cicla é bicicleta, e o parche são os amigos de sempre. É assim que a gente fala na Colômbia. Aliás, no sábado a minha turma vai às Ilhas do Rosário. Topa?"
+   },
+   {
+    "who": "Tú",
+    "es": "¡De una! Yo sé nadar, pero no sé bucear.",
+    "pt": "Bora! Eu sei nadar, mas não sei mergulhar."
+   },
+   {
+    "who": "Ella",
+    "es": "Yo sé las dos cosas. Así que el sábado te toca ser el alumno otra vez.",
+    "pt": "Eu sei as duas coisas. Então no sábado é a sua vez de ser o aluno de novo."
+   },
+   {
+    "who": "Tú",
+    "es": "Entonces eres mi profesora de español, de champeta y de buceo. ¡Qué suerte la mía!",
+    "pt": "Então você é minha professora de espanhol, de champeta e de mergulho. Que sorte a minha!"
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja. Mira, ya se oye la música. Última tarea de la noche: dime con qué frecuencia vas a practicar español después de este viaje.",
+    "pt": "Haha. Olha, já dá para ouvir a música. Última tarefa da noite: me diga com que frequência você vai praticar espanhol depois desta viagem."
+   },
+   {
+    "who": "Tú",
+    "es": "Voy a practicar todos los días. Y nunca voy a dejar de estudiar… sobre todo si la profesora sigue siendo tan exigente.",
+    "pt": "Vou praticar todos os dias. E nunca vou parar de estudar… principalmente se a professora continuar tão exigente."
+   },
+   {
+    "who": "Ella",
+    "es": "Diez puntos. \"Nunca voy a dejar de\", eso me gustó. Ahora sí, ¿bailamos?",
+    "pt": "Nota dez. \"Nunca voy a dejar de\", disso eu gostei. Agora sim, vamos dançar?"
+   },
+   {
+    "who": "Tú",
+    "es": "¡Bailamos! Pero hoy tú me llevas en la champeta y yo te llevo en la salsa.",
+    "pt": "Vamos dançar! Mas hoje você me conduz na champeta e eu te conduzo na salsa."
+   }
+  ],
+  "words": [
+   {
+    "t": "¿Te animas?",
+    "pt": "topa?",
+    "note": "Convite leve, que deixa a pessoa à vontade para dizer não."
+   },
+   {
+    "t": "¡Me le mido!",
+    "pt": "tô dentro!",
+    "note": "Bem colombiano: aceitar um desafio ou um plano."
+   },
+   {
+    "t": "costeño",
+    "pt": "da costa caribenha",
+    "note": "Como se chamam as pessoas do litoral da Colômbia."
+   },
+   {
+    "t": "almuerzo",
+    "pt": "eu almoço",
+    "note": "Almorzar troca o por ue: almuerzo, almuerzas."
+   },
+   {
+    "t": "a veces",
+    "pt": "às vezes",
+    "note": "Sem artigo: nada de \"a las veces\"."
+   },
+   {
+    "t": "me gusta mucho bailar",
+    "pt": "gosto muito de dançar",
+    "note": "Sem \"de\" e sem \"yo gusto\": quem age é a coisa que agrada."
+   },
+   {
+    "t": "me aficioné",
+    "pt": "peguei gosto",
+    "note": "De aficionarse: começar a gostar muito de algo."
+   },
+   {
+    "t": "dejar de",
+    "pt": "parar de",
+    "note": "No puedo dejar de practicar: não consigo parar de praticar."
+   },
+   {
+    "t": "champeta",
+    "pt": "champeta",
+    "note": "Ritmo afro-caribenho nascido em Cartagena."
+   },
+   {
+    "t": "no sabes, pero puedes",
+    "pt": "você não sabe, mas pode",
+    "note": "Saber é habilidade aprendida; poder é possibilidade."
+   },
+   {
+    "t": "montar en cicla",
+    "pt": "andar de bicicleta",
+    "note": "Cicla é como se diz bicicleta na Colômbia."
+   },
+   {
+    "t": "parche",
+    "pt": "turma",
+    "note": "Os amigos de sempre."
+   },
+   {
+    "t": "Islas del Rosario",
+    "pt": "Ilhas do Rosário",
+    "note": "Arquipélago perto de Cartagena."
+   },
+   {
+    "t": "bucear",
+    "pt": "mergulhar",
+    "note": "Nadar é ficar na superfície; bucear é descer."
+   },
+   {
+    "t": "me llevas",
+    "pt": "me conduz",
+    "note": "Na dança, llevar é conduzir o par."
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "title": "El tiempo vuela",
+  "place": "Cartagena",
+  "date": "2026-12-24",
+  "me": "Tú",
+  "hook": "O calor de Cartagena, duas correções da professora e um encontro marcado às nove.",
+  "lines": [
+   {
+    "who": "Tú",
+    "es": "¡Perfecto! Por cierto, me llamo Henrique. ¿Y tú?",
+    "pt": "Perfeito! Aliás, eu me chamo Henrique. E você?"
+   },
+   {
+    "who": "Ella",
+    "es": "Valentina. Mucho gusto, Henrique.",
+    "pt": "Valentina. Muito prazer, Henrique."
+   },
+   {
+    "who": "Tú",
+    "es": "Mucho gusto, Valentina. Uf, ¡qué calor! Estoy calor desde que bajé del avión.",
+    "pt": "Muito prazer, Valentina. Ufa, que calor! Estou com calor desde que desci do avião."
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja, primera corrección de tu profesora: no es \"estoy calor\", es \"tengo calor\". El calor del día hace y el tuyo lo tienes: hace calor, tengo calor.",
+    "pt": "Haha, primeira correção da sua professora: não é \"estoy calor\", é \"tengo calor\". O calor do dia se diz com hacer, e o seu com tener: hace calor, tengo calor."
+   },
+   {
+    "who": "Tú",
+    "es": "Hace calor y tengo calor. Anotado, profe. ¿Siempre hace así en diciembre?",
+    "pt": "Está calor e estou com calor. Anotado, professora. É sempre assim em dezembro?"
+   },
+   {
+    "who": "Ella",
+    "es": "Sí, aquí le decimos verano. En la costa, el invierno es cuando llueve, aunque a veces cae un aguacero por la tarde.",
+    "pt": "Sim, aqui a gente chama de verão. Na costa, o inverno é quando chove, embora às vezes caia um toró à tarde."
+   },
+   {
+    "who": "Tú",
+    "es": "¿Verano? En Brasil también es verano ahora. ¡Por fin algo que entiendo!",
+    "pt": "Verão? No Brasil também é verão agora. Finalmente algo que eu entendo!"
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja. Oye, ¿qué hora es? Mi celular se murió.",
+    "pt": "Haha. Escuta, que horas são? Meu celular morreu."
+   },
+   {
+    "who": "Tú",
+    "es": "Son las cinco y cuarto.",
+    "pt": "São cinco e quinze."
+   },
+   {
+    "who": "Ella",
+    "es": "Perfecto. Entonces llego al hotel, me baño y descanso un rato. Hoy es Nochebuena y a las doce todo el mundo celebra.",
+    "pt": "Perfeito. Então chego ao hotel, tomo banho e descanso um pouco. Hoje é véspera de Natal e à meia-noite todo mundo comemora."
+   },
+   {
+    "who": "Tú",
+    "es": "Entonces, ¿a qué hora nos vemos esta noche? ¿Te parece en las nueve?",
+    "pt": "Então, a que horas a gente se vê hoje à noite? Que tal nas nove?"
+   },
+   {
+    "who": "Ella",
+    "es": "Segunda corrección: \"a las nueve\", no \"en las nueve\". Para la hora usamos \"a\". Y sí, a las nueve me queda perfecto.",
+    "pt": "Segunda correção: \"a las nueve\", não \"en las nueve\". Para a hora usamos \"a\". E sim, às nove fica perfeito para mim."
+   },
+   {
+    "who": "Tú",
+    "es": "A las nueve. ¿Y dónde?",
+    "pt": "Às nove. E onde?"
+   },
+   {
+    "who": "Ella",
+    "es": "En la Plaza de la Trinidad, en Getsemaní. Todo el mundo la conoce. De ahí caminamos al Café Havana: hay salsa en vivo y la orquesta sale casi a medianoche.",
+    "pt": "Na Plaza de la Trinidad, em Getsemaní. Todo mundo conhece. De lá a gente caminha até o Café Havana: tem salsa ao vivo e a orquestra entra quase à meia-noite."
+   },
+   {
+    "who": "Tú",
+    "es": "¿Casi a medianoche? ¿Y en Nochebuena abre?",
+    "pt": "Quase à meia-noite? E abre na véspera de Natal?"
+   },
+   {
+    "who": "Ella",
+    "es": "Buena pregunta. Normalmente abre de martes a domingo desde las ocho, pero en Navidad a veces cambian el horario. Antes de salir lo reviso y te aviso.",
+    "pt": "Boa pergunta. Normalmente abre de terça a domingo a partir das oito, mas no Natal às vezes mudam o horário. Antes de sair eu confiro e te aviso."
+   },
+   {
+    "who": "Tú",
+    "es": "Dale. ¿Y tú hasta cuándo te quedas en Cartagena?",
+    "pt": "Fechado. E você fica em Cartagena até quando?"
+   },
+   {
+    "who": "Ella",
+    "es": "Hasta el domingo. El lunes regreso a Cali. ¿Y tú?",
+    "pt": "Até domingo. Na segunda volto para Cali. E você?"
+   },
+   {
+    "who": "Tú",
+    "es": "Unos días más. Después sigo para Santa Marta.",
+    "pt": "Mais alguns dias. Depois sigo para Santa Marta."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Qué buen plan! Entonces no hay tiempo que perder. Aquí en la costa el tiempo vuela.",
+    "pt": "Que plano bom! Então não tem tempo a perder. Aqui na costa o tempo voa."
+   },
+   {
+    "who": "Tú",
+    "es": "Contigo, seguro que voy a perder la noción del tiempo.",
+    "pt": "Com você, com certeza vou perder a noção do tempo."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Ay, qué atrevido otra vez! Pero cuidado: en Cali el hombre lleva, así que esta noche vas a tener que guiarme bien.",
+    "pt": "Ai, que ousado de novo! Mas cuidado: em Cali o homem conduz, então hoje à noite você vai ter que me guiar bem."
+   },
+   {
+    "who": "Tú",
+    "es": "Uy, qué presión. Prometo no pisarte… mucho.",
+    "pt": "Nossa, que pressão. Prometo não pisar no seu pé… muito."
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja. Mira, ya llegamos a Getsemaní. Tarea para antes de las nueve: dime en español qué es lo primero que vas a hacer al llegar al hotel.",
+    "pt": "Haha. Olha, já chegamos a Getsemaní. Tarefa para antes das nove: me diga em espanhol qual é a primeira coisa que você vai fazer quando chegar ao hotel."
+   },
+   {
+    "who": "Tú",
+    "es": "Lo primero que voy a hacer es dejar las maletas, bañarme y practicar unos pasos de salsa en el cuarto.",
+    "pt": "A primeira coisa que vou fazer é deixar as malas, tomar banho e praticar uns passos de salsa no quarto."
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja, diez puntos. Nos vemos a las nueve en la Trinidad, Henrique. ¡No llegues tarde!",
+    "pt": "Haha, nota dez. A gente se vê às nove na Trinidad, Henrique. Não chegue atrasado!"
+   },
+   {
+    "who": "Tú",
+    "es": "¡De una! A las nueve en punto.",
+    "pt": "Bora! Às nove em ponto."
+   }
+  ],
+  "words": [
+   {
+    "t": "tengo calor",
+    "pt": "estou com calor",
+    "note": "O calor que você sente se diz com tener."
+   },
+   {
+    "t": "hace calor",
+    "pt": "está calor",
+    "note": "O tempo lá fora se diz com hacer."
+   },
+   {
+    "t": "aguacero",
+    "pt": "toró",
+    "note": "Chuva forte e rápida, comum no fim da tarde."
+   },
+   {
+    "t": "Nochebuena",
+    "pt": "véspera de Natal",
+    "note": "A noite de 24 de dezembro."
+   },
+   {
+    "t": "cinco y cuarto",
+    "pt": "cinco e quinze",
+    "note": "Y cuarto, y media, menos cuarto."
+   },
+   {
+    "t": "a las nueve",
+    "pt": "às nove",
+    "note": "Para dizer a hora de algo, use \"a\"."
+   },
+   {
+    "t": "me queda perfecto",
+    "pt": "fica perfeito para mim",
+    "note": "Quedar também serve para combinar horário."
+   },
+   {
+    "t": "el tiempo vuela",
+    "pt": "o tempo voa",
+    "note": "Igual ao português."
+   },
+   {
+    "t": "perder la noción del tiempo",
+    "pt": "perder a noção do tempo",
+    "note": "Uma cantada disfarçada de expressão."
+   },
+   {
+    "t": "el hombre lleva",
+    "pt": "o homem conduz",
+    "note": "Na salsa, llevar é conduzir o par."
+   },
+   {
+    "t": "¡No llegues tarde!",
+    "pt": "não chegue atrasado!",
+    "note": "Ordem negativa: o verbo muda de forma."
+   },
+   {
+    "t": "en punto",
+    "pt": "em ponto",
+    "note": "A las nueve en punto: às nove em ponto."
+   },
+   {
+    "t": "¡De una!",
+    "pt": "bora! fechado!",
+    "note": "Bem colombiano para aceitar na hora."
+   }
+  ]
+ },
+ {
+  "n": 1,
+  "title": "Una coincidencia en el aeropuerto",
+  "place": "Cartagena",
+  "date": "2026-12-24",
+  "me": "Tú",
+  "lines": [
+   {
+    "who": "Tú",
+    "es": "Hola, ¿también estás esperando un taxi?",
+    "pt": "Oi, você também está esperando um táxi?"
+   },
+   {
+    "who": "Ella",
+    "es": "¡Sí! Parece que hay mucha gente esperando.",
+    "pt": "Sim! Parece que tem muita gente esperando."
+   },
+   {
+    "who": "Tú",
+    "es": "Sí, bastante. ¿Vas para el centro histórico?",
+    "pt": "Sim, bastante. Você vai para o centro histórico?"
+   },
+   {
+    "who": "Ella",
+    "es": "Voy para Getsemaní. ¿Y tú?",
+    "pt": "Vou para Getsemaní. E você?"
+   },
+   {
+    "who": "Tú",
+    "es": "¡No puede ser! Yo también voy para Getsemaní.",
+    "pt": "Não acredito! Eu também vou para Getsemaní."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Qué coincidencia! ¿De dónde eres?",
+    "pt": "Que coincidência! De onde você é?"
+   },
+   {
+    "who": "Tú",
+    "es": "Soy brasileño, de São Paulo. ¿Y tú?",
+    "pt": "Sou brasileiro, de São Paulo. E você?"
+   },
+   {
+    "who": "Ella",
+    "es": "Soy colombiana. Vivo en Cali, pero estoy de viaje por Cartagena.",
+    "pt": "Sou colombiana. Moro em Cali, mas estou viajando por Cartagena."
+   },
+   {
+    "who": "Tú",
+    "es": "¡Qué bueno! Es mi primera vez aquí.",
+    "pt": "Que bom! É a minha primeira vez aqui."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Bienvenido a Cartagena!",
+    "pt": "Bem-vindo a Cartagena!"
+   },
+   {
+    "who": "Tú",
+    "es": "¡Gracias! Y con una bienvenida así, ya me siento en casa.",
+    "pt": "Obrigado! E com uma recepção dessas, já me sinto em casa."
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja, ¡qué lindo!",
+    "pt": "Haha, que fofo!"
+   },
+   {
+    "who": "Tú",
+    "es": "Oye, si eres de Cali, entonces seguro bailas salsa mejor que yo.",
+    "pt": "Escuta, se você é de Cali, então com certeza dança salsa melhor que eu."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Claro! En Cali la salsa es casi obligatoria.",
+    "pt": "Claro! Em Cali a salsa é quase obrigatória."
+   },
+   {
+    "who": "Tú",
+    "es": "Qué chévere. Yo estoy aprendiendo, pero todavía piso a mi pareja.",
+    "pt": "Que legal. Eu estou aprendendo, mas ainda piso no pé do meu par."
+   },
+   {
+    "who": "Ella",
+    "es": "Jaja, eso se arregla practicando.",
+    "pt": "Haha, isso se resolve praticando."
+   },
+   {
+    "who": "Tú",
+    "es": "Entonces necesito una profesora. Y me encanta tu sonrisa, así que ya elegí.",
+    "pt": "Então preciso de uma professora. E eu adoro o seu sorriso, então já escolhi."
+   },
+   {
+    "who": "Ella",
+    "es": "¡Ay, qué atrevido!",
+    "pt": "Ai, que ousado!"
+   },
+   {
+    "who": "Tú",
+    "es": "Un poquito. Ya que vamos al mismo lugar, ¿compartimos el taxi?",
+    "pt": "Um pouquinho. Já que vamos para o mesmo lugar, dividimos o táxi?"
+   },
+   {
+    "who": "Ella",
+    "es": "Dale, así ahorramos.",
+    "pt": "Bora, assim a gente economiza."
+   },
+   {
+    "who": "Tú",
+    "es": "Y esta noche, ¿me concedes una canción en algún bar de Getsemaní? Yo invito el primer cafecito… o la primera cerveza.",
+    "pt": "E hoje à noite, você me concede uma música em algum bar de Getsemaní? Eu pago o primeiro cafezinho… ou a primeira cerveja."
+   },
+   {
+    "who": "Ella",
+    "es": "Me parece bacano. ¡Listo!",
+    "pt": "Acho massa. Fechado!"
+   }
+  ],
+  "words": [
+   {
+    "t": "Getsemaní",
+    "pt": "bairro de Cartagena",
+    "note": "Fica ao lado da cidade murada e é conhecido pelas ruas coloridas e pela vida noturna."
+   },
+   {
+    "t": "centro histórico",
+    "pt": "centro histórico",
+    "note": "Em Cartagena, é a cidade murada."
+   },
+   {
+    "t": "¡No puede ser!",
+    "pt": "Não acredito!",
+    "note": "Expressa surpresa, não negação."
+   },
+   {
+    "t": "¡Qué coincidencia!",
+    "pt": "Que coincidência!",
+    "note": "Igual ao português, com a exclamação aberta no começo."
+   },
+   {
+    "t": "Oye",
+    "pt": "ei, escuta",
+    "note": "Para puxar assunto ou mudar de tema."
+   },
+   {
+    "t": "chévere",
+    "pt": "legal, bacana",
+    "note": "Muito usado na Colômbia."
+   },
+   {
+    "t": "piso a mi pareja",
+    "pt": "piso no pé do meu par",
+    "note": "Aqui, pareja é o par de dança. Na Unidade 1: la pareja é sempre feminina, mesmo falando de um homem."
+   },
+   {
+    "t": "atrevido",
+    "pt": "ousado",
+    "note": "Pode ser elogio ou bronca: o tom decide."
+   },
+   {
+    "t": "Dale",
+    "pt": "bora, fechou",
+    "note": "Concordância rápida e informal."
+   },
+   {
+    "t": "ahorramos",
+    "pt": "economizamos",
+    "note": "Do verbo ahorrar, economizar."
+   },
+   {
+    "t": "me concedes una canción",
+    "pt": "me concede uma música?",
+    "note": "Jeito gentil de chamar para dançar. Convites estão na aula C2-4, Quedamos."
+   },
+   {
+    "t": "cafecito",
+    "pt": "cafezinho",
+    "note": "O diminutivo -ito deixa o convite mais leve."
+   },
+   {
+    "t": "bacano",
+    "pt": "massa, muito bom",
+    "note": "Gíria colombiana bem comum."
+   },
+   {
+    "t": "¡Listo!",
+    "pt": "Fechado! Combinado!",
+    "note": "Bem colombiano, junto com ¡De una! (aula C2-4)."
+   }
+  ],
+  "hook": "Uma fila de táxi, um destino em comum e um convite para dançar."
+ }
+]
+</script>
+
 <script>
-const I={
-  queda:'<svg class="i" viewBox="0 0 24 24"><path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86z"/><path d="M12 8v4M12 16h.01"/></svg>',
-  atencao:'<svg class="i" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
-  ok:'<svg class="i" viewBox="0 0 24 24"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4L12 14l-3-3"/></svg>',
-  chart:'<svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>',
-  dolar:'<svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
-  banco:'<svg class="i" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3z"/></svg>',
-  pct:'<svg class="i" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
-  moedas:'<svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18M7 6h1v4"/></svg>',
-  chama:'<svg class="i" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.6 1.3 2.8 2.5 2.8z"/></svg>',
-  alvo:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
-  gauge:'<svg class="i" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg>',
-  chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
-};
-const WATCH=['Ações','ETFs','FIIs'];
-let sel='ibov',periodo='1A',horiz=0;
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const posts = JSON.parse($('#posts').textContent);
+const MAXM = 80, SURF = 0.16;
+const toM = d => Math.round(Math.max(0, d - SURF) / (1 - SURF) * MAXM);
+const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const fmtDate = d => { const [y,m,dd] = d.split('-').map(Number); return `${dd} ${months[m-1]} ${y}`; };
+const postDepth = k => posts.length < 2 ? 0.26 : 0.24 + 0.14 * k / (posts.length - 1);
 
-/* ---------- cabeçalho e plantão ---------- */
-function cabecalho(){
-  const t=textoAtualizacao();
-  $('fech').textContent=t.fech;$('atualiz').textContent=t.atual;
-  const q=[M.byId.ibov,M.byId.usd,...M.ativos.filter(a=>WATCH.includes(a.classe))].filter(a=>a&&a.preco!=null)
-    .map(a=>`<span class="tq"><b>${a.cod}</b><span class="mono">${fmtPreco(a)}</span><i class="${cls(a.var_pct)}">${a.var_pct==null?'var. n/d':seta(a.var_pct)+' '+pct(a.var_pct)}</i></span>`);
-  const nw=(D.noticias||[]).filter(x=>/^https:\/\//.test(x.link||'')).slice(0,14)
-    .map(x=>`<a class="tn" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titulo)}<small>${ICO_ABRIR}${esc(x.veiculo)} · ${new Date(x.data).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></a>`);
-  // intercala: 2 cotações, 1 manchete
-  const mix=[];let i=0,j=0;
-  while(i<q.length||j<nw.length){for(let k=0;k<2&&i<q.length;k++)mix.push(q[i++]);if(j<nw.length)mix.push(nw[j++]);}
-  const h=mix.join('<span class="sepb">•</span>')+'<span class="sepb">•</span>';
-  $('tape').innerHTML=REDUZ.matches?h:h+h;
-  M.semLink=(D.noticias||[]).filter(x=>!/^https:\/\//.test(x.link||'')).length;
-}
+$('#count').textContent = posts.length === 1 ? '1 capítulo até agora' : `${posts.length} capítulos até agora`;
 
-/* ---------- mudança do Focus contra a semana anterior ---------- */
-function focusMuda(){
-  const f=D.focus||{},ant=f.medianas_anterior?.IPCA,at=f.medianas?.IPCA;
-  if(!ant||!at||!M.ipcaProx)return null;
-  const ano=String(M.ipcaProx[0]);if(at[ano]==null||ant[ano]==null)return null;
-  const v=+n(at[ano]).replace(',','.'),a=+n(ant[ano]).replace(',','.');
-  return {ano,v:at[ano],a:ant[ano],d:Math.round((v-a)*100)/100,dAnt:f.data_anterior};
-}
-/* ---------- selo de véspera de feriado ---------- */
-function seloFeriado(){
-  const fer=D.feriados_b3||{},h=new Date();h.setHours(12);
-  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const util=d=>d.getDay()>0&&d.getDay()<6;
-  let t='';
-  if(util(h)&&fer[iso(h)])t=`Hoje não há pregão: ${fer[iso(h)]}`;
-  else if(util(h)){const p=new Date(h);do{p.setDate(p.getDate()+1);}while(!util(p));if(fer[iso(p)])t=`Última sessão antes de: ${fer[iso(p)]} (${dCurto(iso(p))})`;}
-  $('seloFer').textContent=t;
-}
-
-/* ---------- alertas (frases geradas só a partir dos dados) ---------- */
-function alertas(){
-  const ib=M.byId.ibov,mc=D.macro||{};
-  const w=M.ativos.filter(a=>WATCH.includes(a.classe)&&a.var_pct!=null).sort((a,b)=>a.var_pct-b.var_pct);
-  const lo=w[0],hi=w[w.length-1];
-  const A=[];
-  if(ib?.var_pct<0)A.push(['critico','Crítico',I.queda,`Ibovespa recua ${n(-ib.var_pct)}% e está em ${n(ib.preco,0)} pontos${ib.intradiario?' (parcial)':''}`,ib.link,'Yahoo Finance','down']);
-  else if(lo?.var_pct<0)A.push(['critico','Crítico',I.queda,`${lo.cod} tem a maior queda entre os ativos acompanhados: ${pct(lo.var_pct)}`,lo.link,'Yahoo Finance','down']);
-  else A.push(['critico','Crítico',I.queda,'Nenhum ativo acompanhado em queda nesta coleta',ib?.link,'Yahoo Finance','down']);
-  const i12=mc.ipca_12m,fc=focusMuda();
-  if(fc&&fc.d>0)A.push(['atencao','Atenção',I.atencao,`IPCA esperado para ${fc.ano} subiu de ${n(fc.a)}% para ${n(fc.v)}% no Focus (projeção)`,D.focus?.link,'Banco Central · Focus','amber']);
-  else if(i12?.valor>4.5)A.push(['atencao','Atenção',I.atencao,`IPCA de 12 meses em ${n(i12.valor)}%, acima do teto da meta (4,5%)`,i12.link,'Banco Central · SGS 13522','amber']);
-  else if(ib?.min52!=null&&ib.max52>ib.min52&&(ib.preco-ib.min52)/(ib.max52-ib.min52)<.2)A.push(['atencao','Atenção',I.atencao,'Ibovespa perto da mínima de 52 semanas',ib.link,'Yahoo Finance','amber']);
-  else A.push(['atencao','Atenção',I.atencao,`IPCA de 12 meses em ${n(i12?.valor)}%, dentro do intervalo da meta`,i12?.link,'Banco Central · SGS 13522','amber']);
-  if(hi?.var_pct>0)A.push(['positivo','Positivo',I.ok,`${hi.cod} lidera as altas entre os ativos acompanhados: ${pct(hi.var_pct)}`,hi.link,'Yahoo Finance','up']);
-  else A.push(['positivo','Positivo',I.ok,'Nenhum ativo acompanhado em alta nesta coleta',ib?.link,'Yahoo Finance','up']);
-  $('alertas').innerHTML=A.map(([c,t,ic,txt,l,f,cor])=>`<article class="card al ${c}" data-cor="${cor}"><div class="ic">${ic}</div><div><div class="tp">${t}</div><p>${esc(txt)}</p>${linkFonte(l,f)}</div></article>`).join('');
-}
-
-/* ---------- KPIs com contagem ---------- */
-function kpis(){
-  const ib=M.byId.ibov,mc=D.macro||{},pt=mc.ptax,se=mc.selic;
-  const ptVar=pt?.valor!=null&&pt?.anterior?(pt.valor/pt.anterior-1)*100:null;
-  const seVar=se?.valor!=null&&se?.anterior!=null?se.valor-se.anterior:null;
-  const K=[
-    {cl:'main',ic:I.chart,lb:'Ibovespa',v:ib?.preco,f:x=>n(x,0),un:' pts',var:ib?.var_pct!=null?`${seta(ib.var_pct)} ${pct(ib.var_pct)}`:null,vc:cls(ib?.var_pct),sub:`${dCurto(ib?.data_ref)}${ib?.intradiario?' · parcial':''}`,o:ib,sp:(ib?.serie||[]).slice(-30),spl:'Ibovespa nos últimos 30 pregões',l:ib?.link,fn:'Yahoo Finance',cor:ib?.var_pct>0?'up':ib?.var_pct<0?'down':'blue'},
-    {ic:I.dolar,lb:'Dólar PTAX',v:pt?.valor,f:x=>'R$ '+n(x,4),var:ptVar!=null?`${seta(ptVar)} ${pct(ptVar)} vs ${dCurto(pt.data_anterior)}`:null,vc:cls(ptVar),sub:`venda · ${dCurto(pt?.data_ref)}`,o:pt,sp:(pt?.serie||[]).slice(-30),spl:'PTAX nos últimos 30 dias úteis',l:pt?.link,fn:'Banco Central',cor:ptVar>0?'up':ptVar<0?'down':'blue'},
-    {ic:I.banco,lb:'Selic',v:se?.valor,f:x=>n(x)+'%',var:seVar==null?null:seVar===0?`■ estável vs ${dCurto(se.data_anterior)}`:`${seta(seVar)} ${n(seVar)} p.p.`,vc:seVar?cls(seVar):'neu',sub:'ao ano · meta do Copom',o:se,sp:(se?.serie||[]).slice(-30),spl:'Selic nos últimos 30 dias úteis',l:se?.link,fn:'Banco Central',cor:'blue'},
-    {ic:I.pct,lb:'Juro real',v:M.juroReal,f:x=>n(x)+'%',var:null,sub:M.ipcaProx?`CDI ÷ IPCA esperado ${M.ipcaProx[0]} (Focus, projeção)`:'',o:{status:M.juroReal!=null?'R':'N'},l:D.focus?.link,fn:'Cálculo do painel · Focus',cor:'blue'}
-  ];
-  M.K=K;
-  $('kpis').innerHTML=K.map((k,i)=>`<article class="card kpi ${k.cl||''}" data-cor="${k.cor}" data-k="${i}">
-    <div class="top"><span class="ic ${k.cor==='up'?'up':k.cor==='down'?'down':''}">${k.ic}</span>${k.lb}${dot(k.o?.status)}</div>
-    <div class="v mono" data-v>${k.v==null?nd:k.f(REDUZ.matches?k.v:0)}${k.v!=null&&k.un?`<small style="font-size:14px;color:var(--muted);font-weight:600">${k.un}</small>`:''}</div>
-    ${k.var?`<div class="var ${k.vc}">${k.var}</div>`:''}
-    <div class="sub"><span>${esc(k.sub)}</span>${linkFonte(k.l,k.fn)}</div>${spark(k.sp,k.spl)}</article>`).join('');
-}
-/* mini gráfico de 30 pontos, só com a série real */
-function spark(sr,rot){
-  if(!sr||sr.length<5)return '';
-  const v=sr.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),W=200,H=34;
-  const X=i=>i*(W-4)/(v.length-1)+2,Y=x=>mx===mn?H/2:H-3-(x-mn)/(mx-mn)*(H-6);
-  const d=v[v.length-1]-v[0],cor=d>0?'var(--up)':d<0?'var(--down)':'var(--blue2)';
-  const pts=v.map((x,i)=>`${X(i).toFixed(1)},${Y(x).toFixed(1)}`).join(' ');
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(rot)}"><title>${esc(rot)}</title><polyline points="${pts}" fill="none" style="stroke:${cor}" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
-}
-function contar(i,dur=900){
-  const k=M.K[i];if(k.v==null)return;
-  const el=document.querySelector(`[data-k="${i}"] [data-v]`);if(!el)return;
-  const un=k.un?`<small style="font-size:14px;color:var(--muted);font-weight:600">${k.un}</small>`:'';
-  if(REDUZ.matches||dur<=0){el.innerHTML=k.f(k.v)+un;return;}
-  const t0=performance.now();
-  cancelAnimationFrame(el._raf);
-  const passo=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.innerHTML=k.f(k.v*e)+un;if(p<1)el._raf=requestAnimationFrame(passo);};
-  el._raf=requestAnimationFrame(passo);
-}
-
-/* ---------- destaque que percorre os cards ---------- */
-const COR={down:'--down',up:'--up',amber:'--amber',blue:'--blue'};
-let spotIdx=-1,spotPausa=false,spotTimer=null;
-function iniciarDestaque(){
-  const cards=[...document.querySelectorAll('#alertas .card'),...document.querySelectorAll('#kpis .card')];
-  $('voltas').innerHTML=cards.map(()=>'<i></i>').join('');
-  if(REDUZ.matches)return;
-  document.addEventListener('mouseover',e=>{spotPausa=!!e.target.closest('.card');});
-  const passo=()=>{
-    if(spotPausa)return;
-    cards.forEach(c=>c.classList.remove('spot'));
-    spotIdx=(spotIdx+1)%cards.length;
-    const c=cards[spotIdx],cor=`var(${COR[c.dataset.cor]||'--blue'})`;
-    c.style.setProperty('--spot',cor);c.classList.add('spot');
-    $('voltas').style.setProperty('--spot',cor);
-    [...$('voltas').children].forEach((d,i)=>d.classList.toggle('on',i===spotIdx));
-    if(c.dataset.k!=null)contar(+c.dataset.k);
-  };
-  clearInterval(spotTimer);spotTimer=setInterval(passo,1800);
-}
-
-/* ---------- gráfico (com projeção estatística) ---------- */
-const PER={'5D':5,'1M':21,'6M':126,'1A':Infinity};
-const HOR={0:'Sem projeção',21:'1 mês',63:'3 meses',126:'6 meses',252:'12 meses'};
-function grafico(){
-  const a=M.byId[sel];if(!a)return;
-  const s0=a.serie||[];
-  const podeProj=a.vol_diaria!=null&&s0.length>=60;
-  $('chNome').innerHTML=`${esc(a.nome)} · ${a.cod}${dot(a.status)}`;
-  $('chPreco').innerHTML=`<span class="mono">${fmtPreco(a)??nd}</span> <span class="${cls(a.var_pct)}" style="font-size:15px">${a.var_pct!=null?seta(a.var_pct)+' '+pct(a.var_pct):''}</span>`;
-  $('ctrl').innerHTML=Object.keys(PER).map(k=>`<button data-p="${k}" class="${k===periodo?'on':''}" ${s0.length<2?'disabled':''}>${k}</button>`).join('')+
-    `<span class="sep"></span>`+Object.entries(HOR).map(([k,l])=>`<button data-h="${k}" class="${+k===horiz?'on':''}" ${(+k&&!podeProj)?'disabled':''}>${+k?'Projeção '+l:l}</button>`).join('');
-  document.querySelectorAll('#ctrl [data-p]').forEach(b=>b.onclick=()=>{periodo=b.dataset.p;grafico();});
-  document.querySelectorAll('#ctrl [data-h]').forEach(b=>b.onclick=()=>{horiz=+b.dataset.h;grafico();});
-  const svg=$('chart'),W=900,H=280,pl=62,pr=14,pt=14,pb=28;
-  const chips=[];
-  if(s0.length<2){svg.innerHTML='';$('chips').innerHTML='<span class="chip">Histórico não confirmado nesta coleta</span>';return;}
-  const nPts=PER[periodo]===Infinity?s0.length:Math.min(s0.length,PER[periodo]+1);
-  const s=s0.slice(-nPts),ult=s[s.length-1][1],H_=podeProj?horiz:0,sig=a.vol_diaria;
-  const cone=[];
-  if(H_){for(let k=0;k<=H_;k++){const d=sig*Math.sqrt(k);cone.push([k,ult*Math.exp(-1.96*d),ult*Math.exp(-d),ult*Math.exp(d),ult*Math.exp(1.96*d)]);}}
-  const vals=s.map(x=>x[1]).concat(cone.flatMap(c=>[c[1],c[4]]));
-  let mn=Math.min(...vals),mx=Math.max(...vals);const pad=(mx-mn)*.06||mx*.01;mn-=pad;mx+=pad;
-  const total=(s.length-1)+H_;
-  const X=i=>pl+(W-pl-pr)*(total?i/total:0),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
-  const fmtY=v=>a.id==='ibov'?n(v/1000,1)+' mil':a.id==='usd'?n(v,3):n(v);
-  const cG=cssv('--grid'),cM=cssv('--muted'),cB=cssv('--blue2');
-  const subiu=ult>=s[0][1],cor=subiu?cssv('--up'):cssv('--down');
-  let g=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cor}" stop-opacity=".35"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></linearGradient></defs>`;
-  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${cG}"/><text x="${pl-8}" y="${Y(v)+4}" fill="${cM}" font-size="11" text-anchor="end">${fmtY(v)}</text>`;}
-  const nt=Math.min(7,s.length);for(let i=0;i<nt;i++){const j=Math.round(i*(s.length-1)/Math.max(1,nt-1));g+=`<text x="${X(j)}" y="${H-8}" fill="${cM}" font-size="11" text-anchor="middle">${dCurto(s[j][0])}</text>`;}
-  const pts=s.map((x,i)=>`${X(i)},${Y(x[1])}`).join(' ');
-  g+=`<polygon points="${X(0)},${H-pb} ${pts} ${X(s.length-1)},${H-pb}" fill="url(#gr)"/><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="2.2" stroke-linejoin="round"/>`;
-  if(H_){
-    const o=s.length-1;
-    const band=(lo,hi,op)=>`<polygon points="${cone.map(c=>`${X(o+c[0])},${Y(c[hi])}`).join(' ')} ${cone.slice().reverse().map(c=>`${X(o+c[0])},${Y(c[lo])}`).join(' ')}" fill="${cB}" opacity="${op}"/>`;
-    g+=band(1,4,.12)+band(2,3,.22)+`<line x1="${X(o)}" x2="${X(o+H_)}" y1="${Y(ult)}" y2="${Y(ult)}" stroke="${cB}" stroke-dasharray="4 4"/><text x="${X(o)+6}" y="${pt+11}" fill="${cM}" font-size="11">projeção →</text>`;
-    const c=cone[cone.length-1],f=x=>a.id==='ibov'?n(x,0)+' pts':a.id==='usd'?'R$ '+n(x,3):brl(x);
-    chips.push(`<span class="chip proj">Projeção ${HOR[H_]} · 68%: <b>${f(c[2])} a ${f(c[3])}</b></span>`,`<span class="chip proj">95%: <b>${f(c[1])} a ${f(c[4])}</b></span>`,`<span class="chip">Faixa estatística pela volatilidade de 1 ano, sem tendência. Não é previsão.</span>`);
-  }
-  g+=`<circle cx="${X(s.length-1)}" cy="${Y(ult)}" r="4" fill="${cor}"/><line id="hv" y1="${pt}" y2="${H-pb}" stroke="${cM}" opacity="0"/>`;
-  svg.innerHTML=g;
-  svg.onmousemove=e=>{
-    const r=svg.getBoundingClientRect(),xs=(e.clientX-r.left)*W/r.width;
-    const i=Math.round((xs-pl)/((W-pl-pr)/Math.max(1,total))),tip=$('tip'),hv=svg.querySelector('#hv');
-    if(i<0||i>s.length-1){tip.style.display='none';hv.setAttribute('opacity',0);return;}
-    hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i));hv.setAttribute('opacity',.5);
-    tip.innerHTML=`${dBR(s[i][0])} · <b>${fmtPreco(a,s[i][1])}</b>`;tip.style.display='block';
-    tip.style.left=Math.min(r.width-160,(X(i)*r.width/W)+8)+'px';tip.style.top='6px';
-  };
-  svg.onmouseleave=()=>{$('tip').style.display='none';svg.querySelector('#hv')?.setAttribute('opacity',0);};
-  const p0=s[0][1];
-  if(!H_){
-    chips.push(`<span class="chip">${periodo}: <b class="${cls(ult-p0)}">${pct((ult/p0-1)*100)}</b></span>`);
-    if(a.min52!=null)chips.push(`<span class="chip">Mín. 52 sem. <b>${fmtPreco(a,a.min52)}</b></span><span class="chip">Máx. 52 sem. <b>${fmtPreco(a,a.max52)}</b></span>`);
-    if(a.vol_anual_pct!=null)chips.push(`<span class="chip">Volatilidade anual <b>${n(a.vol_anual_pct)}%</b></span>`);
-  }
-  chips.push(linkFonte(a.link,a.fonte));
-  $('chips').innerHTML=chips.join('');
-}
-
-/* ---------- donut da carteira de referência ---------- */
-const CART=[['RV Brasil',42,['#1f3fae','#4a74ff']],['Renda fixa',30,['#4f7dff','#86a6ff']],['Exterior',18,['#93afff','#c3d3ff']],['Caixa',10,['#6c7686','#a3abb8']]];
-function donut(){
-  const soma=CART.reduce((s,c)=>s+c[1],0);M.somaDonut=soma;
-  const R=82,C=2*Math.PI*R;let off=0;
-  let g='<defs>'+CART.map((c,i)=>`<linearGradient id="dg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[2][0]}"/><stop offset="1" stop-color="${c[2][1]}"/></linearGradient>`).join('')+'</defs>';
-  g+=`<circle r="${R}" cx="110" cy="110" fill="none" stroke="${cssv('--panel2')}" stroke-width="28"/>`;
-  CART.forEach((c,i)=>{const len=C*c[1]/soma,gap=2;g+=`<circle class="sl" data-i="${i}" r="${R}" cx="110" cy="110" fill="none" stroke="url(#dg${i})" stroke-width="28" stroke-dasharray="${len-gap} ${C-len+gap}" stroke-dashoffset="${-off}" transform="rotate(-90 110 110)"/>`;off+=len;});
-  g+=`<text x="110" y="108" text-anchor="middle" fill="${cssv('--text')}" font-size="30" font-weight="800">${soma}%</text><text x="110" y="130" text-anchor="middle" fill="${cssv('--muted')}" font-size="12.5" font-weight="600">${CART.length} classes</text>`;
-  $('donut').innerHTML=g;
-  $('leg').innerHTML=CART.map((c,i)=>`<div data-i="${i}"><i style="background:linear-gradient(135deg,${c[2][0]},${c[2][1]})"></i><span>${c[0]}</span><b>${c[1]}%</b></div>`).join('');
-  const box=$('donutBox'),tip=$('dTip');
-  const mostra=(i,e)=>{
-    const c=CART[i],lo=c[1]-5,hi=c[1]+5,pos=c[1]===lo||c[1]===hi?'No limite da faixa':'No meio da faixa';
-    box.querySelectorAll('.sl').forEach(s=>{s.classList.toggle('hov',+s.dataset.i===i);s.classList.toggle('dim',+s.dataset.i!==i);});
-    box.querySelectorAll('.leg div').forEach(d=>d.classList.toggle('hov',+d.dataset.i===i));
-    tip.innerHTML=`<div style="color:var(--muted);font-size:12px">${c[0]}</div><b>${c[1]}% da carteira</b><div style="margin-top:4px">Faixa de referência: ${lo}% a ${hi}% (±5 p.p.)</div><div style="color:var(--blue2);font-weight:600">${pos}</div>`;
-    const r=box.getBoundingClientRect();tip.style.display='block';
-    tip.style.left=Math.min(r.width-230,Math.max(0,e.clientX-r.left+12))+'px';tip.style.top=Math.max(0,e.clientY-r.top-80)+'px';
-  };
-  const some=()=>{tip.style.display='none';box.querySelectorAll('.sl,.leg div').forEach(s=>s.classList.remove('hov','dim'));};
-  box.querySelectorAll('.sl,.leg div').forEach(el=>{el.onmousemove=e=>mostra(+el.dataset.i,e);el.onmouseleave=some;});
-}
-
-/* ---------- watchlist ---------- */
-const WKEY='listaAtivos';
-function minhaLista(){try{const v=JSON.parse(localStorage.getItem(WKEY)||'null');return Array.isArray(v)?v:null;}catch(e){return null;}}
-function editorLista(){
-  const todos=M.ativos.filter(a=>WATCH.includes(a.classe)),ml=minhaLista();
-  $('chipsEd').innerHTML=todos.map(a=>`<button data-id="${a.id}" aria-pressed="${!ml||ml.includes(a.id)}">${a.cod}</button>`).join('')+'<button class="rst" data-rst="1">Mostrar todos</button>';
-  $('chipsEd').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    let l=minhaLista()||todos.map(a=>a.id);
-    if(b.dataset.rst)l=null;else l=l.includes(b.dataset.id)?l.filter(x=>x!==b.dataset.id):l.concat(b.dataset.id);
-    try{l?localStorage.setItem(WKEY,JSON.stringify(l)):localStorage.removeItem(WKEY);}catch(e){}
-    editorLista();watchlist();
+function markTerms(text, words, used){
+  let html = esc(text);
+  words.forEach((w, i) => {
+    if (used.has(i)) return;
+    const t = esc(w.t), at = html.indexOf(t);
+    if (at < 0) return;
+    used.add(i);
+    html = html.slice(0, at) + `<button class="term" data-w="${i}" aria-expanded="false">${t}</button>` + html.slice(at + t.length);
   });
+  return html;
 }
-$('btnEd').onclick=()=>{const on=$('chipsEd').classList.toggle('on');$('btnEd').setAttribute('aria-pressed',on);if(on)editorLista();};
-function watchlist(){
-  const ml=minhaLista();
-  const W=M.ativos.filter(a=>WATCH.includes(a.classe)&&(!ml||ml.includes(a.id)));
-  const ok=W.filter(a=>a.preco!=null&&a.var_pct!=null).sort((a,b)=>a.var_pct-b.var_pct);
-  const resto=W.filter(a=>!ok.includes(a));
-  const pior=ok[0]?.var_pct<0?ok[0].id:null;
-  $('wlInfo').textContent=`${ok.length} com cotação${ml?' · sua lista':''} · da queda à alta`;
-  $('wl').innerHTML=ok.concat(resto).map(a=>`<button class="wr ${a.id===sel?'sel':''}" data-id="${a.id}" ${a.preco==null?'disabled style="cursor:default"':''}>
-    <span class="cod">${a.id===pior?'<span class="alerta pisca" title="Maior queda"></span>':''}${a.cod}${dot(a.status)}</span>
-    <span class="nome">${esc(a.nome)}</span>
-    <span class="preco">${fmtPreco(a)??'<span class="nc">Não confirmado</span>'}</span>
-    <span class="pl ${cls(a.var_pct)}">${a.var_pct==null?'n/d':seta(a.var_pct)+' '+pct(a.var_pct)}</span></button>`).join('');
-  document.querySelectorAll('#wl .wr:not([disabled])').forEach(b=>b.onclick=()=>{sel=b.dataset.id;horiz=0;grafico();watchlist();document.querySelector('.chartCard').scrollIntoView({behavior:REDUZ.matches?'auto':'smooth',block:'center'});});
+function renderPost(p, k){
+  const used = new Set(), d = postDepth(k);
+  const lines = p.lines.map(l => `
+    <li class="line ${l.who === p.me ? 'me' : ''}">
+      <p class="who">${esc(l.who)}</p>
+      <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt" lang="pt-BR">${esc(l.pt)}</p></div>
+    </li>`).join('');
+  const words = p.words.map(w => `<li><b lang="es">${esc(w.t)}</b><span>${esc(w.pt)}</span><em>${esc(w.note)}</em></li>`).join('');
+  return `
+  <article class="post ${k > 0 ? 'closed' : ''}" id="d${p.n}" data-depth="${d.toFixed(3)}" data-k="${k}" aria-labelledby="t${p.n}">
+    <div class="wrap">
+      <div class="post-head">
+        <div>
+          <h2 id="t${p.n}" lang="es">${esc(p.title)}</h2>
+          <p class="meta">Capítulo ${p.n} · ${esc(p.place)} · ${fmtDate(p.date)}</p>
+        </div>
+        <p class="depth">${toM(d)} m<small>de profundidade</small></p>
+      </div>
+      <div class="tools">
+        <button class="switch" aria-pressed="false" data-act="pt"><i aria-hidden="true"></i>Mostrar tradução</button>
+        ${k > 0 ? `<button class="ts-button" data-act="open">Abrir a garrafa</button>` : ''}
+      </div>
+      <ol class="chat" lang="es">${lines}</ol>
+      <section class="words" aria-label="Palavras do diálogo" data-depth="${(d + .03).toFixed(3)}">
+        <div><h3>Palavras que ficam</h3><p class="side">Toque nas palavras sublinhadas no diálogo para ver o significado ali mesmo.</p></div>
+        <ul class="wlist">${words}</ul>
+      </section>
+      <section class="quiz" aria-label="Exercício" data-depth="${(d + .08).toFixed(3)}">
+        <div><h3>Sua vez</h3><p class="side">Ela fala, você responde. Escolha a fala que continua a conversa.</p></div>
+        <div class="qcard" data-quiz></div>
+      </section>
+    </div>
+  </article>`;
 }
 
-/* ---------- indicadores menores + medidor ---------- */
-function indicadores(){
-  const mc=D.macro||{},cdi=mc.cdi,i12=mc.ipca_12m,f=D.focus||{},ib=M.byId.ibov;
-  const mini=(ic,am,lb,v,sub,st,l,fn,tag)=>`<article class="card mini"><div class="top"><span class="ic ${am?'am':''}">${ic}</span>${lb}${tag||''}${dot(st)}</div><div class="v mono">${v??nd}</div>${tag?'<!--fc-->':''}<div class="sub"><span>${sub}</span>${linkFonte(l,fn)}</div></article>`;
-  let h=mini(I.moedas,0,'CDI',cdi?.valor!=null?n(cdi.valor)+'%':null,`ao ano · ${dCurto(cdi?.data_ref)}`,cdi?.status,cdi?.link,'Banco Central');
-  h+=mini(I.chama,i12?.valor>4.5,'IPCA 12 meses',i12?.valor!=null?n(i12.valor)+'%':null,`até ${mesAnoCurto(i12?.data_ref)} · teto 4,5%`,i12?.status,i12?.link,'Banco Central');
-  h+=mini(I.alvo,0,`Focus · IPCA ${M.ipcaAno?.[0]??''}`,M.ipcaAno?n(M.ipcaAno[1])+'%':null,`${M.ipcaProx?`${M.ipcaProx[0]}: ${n(M.ipcaProx[1])}% · `:''}boletim de ${dCurto(f.data_ref)}`,f.status,f.link,'Banco Central',' <span class="tagp">projeção</span>');
-  const fc=focusMuda();
-  if(fc)h=h.replace('<!--fc-->',`<div class="delta ${fc.d>0?'am':'neu'}">IPCA ${fc.ano}: ${fc.d===0?'■ estável':(fc.d>0?'▲ +':'▼ ')+n(fc.d)+' p.p.'} vs ${dCurto(fc.dAnt)}</div>`);
-  // medidor 52 semanas
-  let gz='<div class="nc">Faixa de 52 semanas não confirmada</div>';
-  if(ib?.min52!=null&&ib.max52>ib.min52&&ib.preco!=null){
-    const p=Math.max(0,Math.min(1,(ib.preco-ib.min52)/(ib.max52-ib.min52)));M.gaugeP=p;
-    const cx=120,cy=112,r=88,ang=Math.PI*(1-p),nx=cx+(r-18)*Math.cos(ang),ny=cy-(r-18)*Math.sin(ang);
-    const arc=(a0,a1)=>`M${cx+r*Math.cos(a0)} ${cy-r*Math.sin(a0)} A${r} ${r} 0 0 1 ${cx+r*Math.cos(a1)} ${cy-r*Math.sin(a1)}`;
-    gz=`<svg viewBox="-14 0 268 140" role="img" aria-label="Ibovespa na faixa de 52 semanas"><path d="${arc(Math.PI,0)}" stroke="${cssv('--panel2')}" stroke-width="16" fill="none" stroke-linecap="round"/>${p>0?`<path d="${arc(Math.PI,ang)}" stroke="${cssv('--blue')}" stroke-width="16" fill="none" stroke-linecap="round"/>`:''}<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="${cssv('--text')}" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="${cssv('--text')}"/><text x="${cx}" y="${cy-30}" text-anchor="middle" fill="${cssv('--text')}" font-size="20" font-weight="800">${n(p*100,1)}%</text><text x="${cx-r}" y="134" text-anchor="middle" fill="${cssv('--muted')}" font-size="10.5">mín. ${n(ib.min52,0)}</text><text x="${cx+r}" y="134" text-anchor="middle" fill="${cssv('--muted')}" font-size="10.5">máx. ${n(ib.max52,0)}</text></svg>
-      <div class="conta mono">(${n(ib.preco,0)} − ${n(ib.min52,0)}) ÷ (${n(ib.max52,0)} − ${n(ib.min52,0)}) = ${n(p*100,1)}%</div>`;
+const main = $('#dialogos');
+main.innerHTML = posts.map(renderPost).join('');
+
+/* a história até aqui: capítulos em ordem de leitura */
+$('#chapters').innerHTML = [...posts].sort((a, b) => a.n - b.n).map(p => `
+  <li class="chapter"><span class="n">${p.n}</span><div><h3 lang="es">${esc(p.title)}</h3><p>${esc(p.hook || '')}</p></div><button class="ts-button" data-read="${p.n}">Ler o capítulo</button></li>`).join('')
+  + `<li class="chapter soon"><span class="n">${posts.length + 1}</span><div><h3>Em breve</h3><p>O sábado nas Ilhas do Rosário ainda vai ser escrito.</p></div></li>`;
+$('#chapters').addEventListener('click', e => {
+  const b = e.target.closest('[data-read]'); if (!b) return;
+  const post = $('#d' + b.dataset.read); if (!post) return;
+  if (post.classList.contains('closed')) post.querySelector('[data-act=open]')?.click();
+  post.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+});
+
+/* interações dos posts */
+main.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const post = b.closest('.post');
+  if (b.dataset.act === 'pt'){
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    post.classList.toggle('show-pt', on);
+  } else if (b.dataset.act === 'open'){
+    post.classList.remove('closed'); b.remove(); reveal(post); refreshDepth();
+  } else if (b.classList.contains('term')){
+    const bubble = b.closest('.bubble'), old = bubble.querySelector('.pop');
+    const was = b.getAttribute('aria-expanded') === 'true';
+    bubble.querySelectorAll('.term').forEach(t => t.setAttribute('aria-expanded','false'));
+    if (old) old.remove();
+    if (!was){
+      const w = posts[+post.dataset.k].words[+b.dataset.w];
+      const pop = document.createElement('p'); pop.className = 'pop'; pop.lang = 'pt-BR';
+      pop.innerHTML = `<b>${esc(w.pt)}</b> · ${esc(w.note)}`;
+      bubble.append(pop); b.setAttribute('aria-expanded','true');
+    }
   }
-  h+=`<article class="card mini"><div class="top"><span class="ic">${I.gauge}</span>Ibovespa na faixa de 52 semanas${dot(ib?.status)}</div><div class="gauge">${gz}</div></article>`;
-  $('indicadores').innerHTML=h;
-}
+});
+/* exercício: pares Ella → Tú gerados das falas */
+function seeded(n){ let s = n * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+document.querySelectorAll('[data-quiz]').forEach(card => {
+  const p = posts[+card.closest('.post').dataset.k], rand = seeded(p.n);
+  const mine = p.lines.filter(l => l.who === p.me), pairs = [];
+  p.lines.forEach((l, i) => { const nx = p.lines[i+1]; if (l.who !== p.me && nx && nx.who === p.me) pairs.push([l, nx]); });
+  const rounds = pairs.sort(() => rand() - .5).slice(0, 4);
+  let r = 0, score = 0;
+  function draw(){
+    if (r >= rounds.length){
+      card.innerHTML = `<p class="qwho">Resultado</p><p class="qline">${score} de ${rounds.length} respostas certas.</p><button class="ts-button" data-q="again">Tentar de novo</button>`;
+      return;
+    }
+    const [ask, ans] = rounds[r];
+    const opts = [ans, ...mine.filter(m => m !== ans).sort(() => rand() - .5).slice(0, 2)].sort(() => rand() - .5);
+    card.innerHTML = `
+      <p class="qwho">${esc(ask.who)} diz · ${r+1} de ${rounds.length}</p>
+      <p class="qline" lang="es">${esc(ask.es)}</p>
+      <div class="opts">${opts.map(o => `<button class="opt" lang="es" data-ok="${o === ans}">${esc(o.es)}</button>`).join('')}</div>
+      <div class="qfoot"><p class="qfb" aria-live="polite"></p></div>`;
+  }
+  card.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.q === 'again'){ r = 0; score = 0; draw(); return; }
+    if (b.dataset.q === 'next'){ r++; draw(); return; }
+    if (!b.classList.contains('opt') || card.querySelector('.opt.right')) return;
+    const ok = b.dataset.ok === 'true';
+    if (ok) score++;
+    card.querySelectorAll('.opt').forEach(o => { if (o.dataset.ok === 'true') o.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    card.querySelector('.qfb').textContent = ok ? '¡Muy bien! Era essa.' : 'Quase. A fala certa está destacada.';
+    const nx = document.createElement('button'); nx.className = 'ts-button'; nx.dataset.q = 'next';
+    nx.textContent = r + 1 < rounds.length ? 'Próxima fala' : 'Ver resultado';
+    card.querySelector('.qfoot').append(nx); nx.focus();
+  });
+  draw();
+});
 
-/* ---------- agenda da semana ---------- */
-function agendaSemana(){
-  const hoje=new Date();hoje.setHours(12,0,0,0);
-  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const hojeIso=iso(hoje),fer=D.feriados_b3||{};
-  // janela: dia útil anterior + 4 dias úteis a partir de hoje
-  const d=new Date(hoje);do{d.setDate(d.getDate()-1);}while(d.getDay()===0||d.getDay()===6);
-  const dias=[];while(dias.length<5){dias.push(new Date(d));do{d.setDate(d.getDate()+1);}while(d.getDay()===0||d.getDay()===6);}
-  // resultado do pregão anterior (série real do Ibovespa)
-  const ib=M.byId.ibov,s=ib?.serie||[];let ontem=null;
-  const iR=s.findIndex(x=>x[0]===ib?.data_ref);
-  if(iR>=2)ontem={data:s[iR-1][0],v:(s[iR-1][1]/s[iR-2][1]-1)*100};
-  $('dias').innerHTML=dias.map(x=>{
-    const k=iso(x),f=fer[k],ehHoje=k===hojeIso;
-    const ob=f?'Sem pregão':ehHoje?(D.mercado?.situacao==='aberto'?'Pregão hoje':'Hoje'):k<hojeIso?'':'Pregão';
-    const res=ontem&&ontem.data===k?`<div class="res ${cls(ontem.v)}">Ibov ${seta(ontem.v)} ${pct(ontem.v)}</div>`:'';
-    return `<div class="dia ${ehHoje?'hoje':''} ${f?'fer':''}" title="${esc(f||'')}"><span class="ds">${x.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}${ehHoje?' · hoje':''}</span><span class="dn">${String(x.getDate()).padStart(2,'0')}/${String(x.getMonth()+1).padStart(2,'0')}</span>${res}<span class="ob">${ob}</span></div>`;
-  }).join('');
-  // eventos: vindos da coleta (com fonte); sem fonte = "fonte não confirmada"
-  let ev=D.agenda;
-  if(!ev){ev=Object.entries(fer).map(([k,v])=>({data:k,hora:null,titulo:v+' · sem pregão na B3',fonte:null,link:null}));}
-  const agora=new Date(),hm=`${String(agora.getHours()).padStart(2,'0')}:${String(agora.getMinutes()).padStart(2,'0')}`;
-  const lim=iso(new Date(hoje.getTime()+45*864e5));
-  ev=ev.filter(e=>e.data>=iso(dias[0])&&e.data<=lim).slice(0,9);
-  const prox=ev.find(e=>e.data>hojeIso||(e.data===hojeIso&&(!e.hora||e.hora>=hm)));
-  $('evs').innerHTML=ev.length?ev.map(e=>{
-    const p=e===prox,passou=e.data<hojeIso||(e.data===hojeIso&&e.hora&&e.hora<hm);
-    return `<div class="ev ${p?'prox':''}" style="${passou?'opacity:.55':''}"><span class="dt">${p?'<span class="pd pisca"></span>':''}${dCurto(e.data)}</span><span class="hr">${e.hora?e.hora.replace(':','h'):'dia todo'}</span><span class="tt">${esc(e.titulo)}${p?` <span style="color:var(--amber);font-weight:700;font-size:12px">· próximo${e.data===hojeIso?' (hoje)':''}</span>`:''}</span>${linkFonte(e.link,e.fonte)}</div>`;
-  }).join(''):'<p class="nc">Sem eventos confirmados nos próximos dias.</p>';
-}
+/* falas aparecem conforme a rolagem */
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+}), {rootMargin: '0px 0px -12% 0px'});
+function reveal(root){ root.querySelectorAll('.line:not(.in)').forEach(l => reduce ? l.classList.add('in') : io.observe(l)); }
+reveal(document);
 
-/* ---------- teses por classe (texto a partir dos dados) ---------- */
-function teses(){
-  const ib=M.byId.ibov,iv=M.byId.ivvb11,mc=D.macro||{},pt=mc.ptax;
-  const T={
-    'RV Brasil':[`Ações brasileiras como motor de crescimento de longo prazo, aceitando oscilações maiores.`,
-      ib?.preco!=null?`Ibovespa em ${n(ib.preco,0)} pontos (${pct(ib.var_pct)}), a ${M.gaugeP!=null?n(M.gaugeP*100,1)+'%':'—'} da faixa de 52 semanas.`:null,ib?.link,'Yahoo Finance',
-      'Juros mais altos por mais tempo, queda no lucro das empresas ou saída de capital estrangeiro.'],
-    'Renda fixa':[`Base da carteira enquanto o juro real segue elevado.`,
-      M.selic!=null?`Selic em ${n(M.selic)}% e CDI em ${n(M.cdi)}% ao ano; juro real de ${n(M.juroReal)}% sobre o IPCA esperado (Focus, projeção).`:null,mc.selic?.link,'Banco Central',
-      'Cortes da Selic pelo Copom ou alta das expectativas de inflação no Focus.'],
-    'Exterior':[`Diversificação em outra moeda e em outras economias.`,
-      iv?.preco!=null?`IVVB11 a ${brl(iv.preco)} (${pct(iv.var_pct)}); dólar PTAX a R$ ${n(pt?.valor,4)}.`:null,iv?.link,'Yahoo Finance',
-      'Valorização forte do real ou queda prolongada das bolsas americanas.'],
-    'Caixa':[`Liquidez para emergências e para aproveitar oportunidades.`,
-      M.tSelic?`${M.tSelic.titulo}: Selic + ${n(M.tSelic.taxa_compra,4)}% (${dCurto(D.tesouro?.data_ref)}).`:null,D.tesouro?.link,'Tesouro Direto',
-      'Necessidade de usar a reserva ou queda relevante da Selic.']
-  };
-  $('tesesLista').innerHTML=CART.map(([nm,p,g],i)=>{const t=T[nm];return `<div class="tese"><button aria-expanded="false" aria-controls="tc${i}"><b>${nm}</b><span class="bar"><i style="width:${p/42*100}%;background:linear-gradient(90deg,${g[0]},${g[1]})"></i></span><span class="pc">${p}%</span>${I.chev}</button>
-    <div class="corpo" id="tc${i}"><div><label>Tese</label>${esc(t[0])}</div><div><label>Dado</label>${t[1]?esc(t[1]):nd}<div style="margin-top:4px">${linkFonte(t[2],t[3])}</div></div><div><label>O que mudaria essa tese</label>${esc(t[4])}</div></div></div>`;}).join('');
-  document.querySelectorAll('.tese>button').forEach(b=>b.onclick=()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+/* peças 3D: as vistas do modelo se fundem conforme a rolagem; arrastar gira mais */
+function turntable(el, scrollBox, swing, hoverTurn){
+  const rig = el.querySelector('.rig'), imgs = [...rig.querySelectorAll('img')], n = imgs.length;
+  let drag = 0, startX = null, startDrag = 0;
+  function frame(f){
+    const k = Math.round(f); imgs.forEach((im, i) => im.classList.toggle('on', i === k));
+    rig.style.transform = `rotateY(${(f / (n - 1) - .5) * swing}deg)`;
+  }
+  function update(){
+    const r = scrollBox.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (r.height + innerHeight)));
+    const f = Math.max(0, Math.min(n - 1, p * (n - 1) * 1.25 - .1 + drag));
+    frame(f);
+  }
+  el.addEventListener('pointerdown', e => { startX = e.clientX; startDrag = drag; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => {
+    if (startX === null){
+      if (!hoverTurn || !matchMedia('(hover: hover)').matches) return;
+      const r = el.getBoundingClientRect(); drag = ((e.clientX - r.left) / r.width - .5) * (n - 1) * 1.4; update(); return;
+    }
+    drag = startDrag - (e.clientX - startX) / 180; update();
+  });
+  const end = () => { startX = null; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.tabIndex = 0;
+  el.addEventListener('keydown', e => { if (e.key === 'ArrowLeft'){ drag += .25; update(); } if (e.key === 'ArrowRight'){ drag -= .25; update(); } });
+  return update;
 }
+document.querySelectorAll('.cap .hint').forEach(h => h.textContent = matchMedia('(hover: hover)').matches ? '· passe o mouse' : '· toque para virar');
+const canHover = matchMedia('(hover: hover)').matches;
+document.querySelectorAll('[data-flip]').forEach(card => {
+  const tilt = card.querySelector('.tilt'), cap = card.parentElement.querySelector('.cap');
+  if (!reduce){
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      tilt.style.setProperty('--ry', ((x - .5) * 18).toFixed(2) + 'deg');
+      tilt.style.setProperty('--rx', (-(y - .5) * 14).toFixed(2) + 'deg');
+      tilt.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      tilt.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', () => { tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg'); });
+  }
+  const setCap = on => { if (cap) cap.firstChild.textContent = (on ? cap.dataset.back : cap.dataset.front) + ' '; };
+  if (canHover){
+    card.addEventListener('pointerenter', () => setCap(true));
+    card.addEventListener('pointerleave', () => setCap(false));
+    card.addEventListener('focus', () => setCap(true));
+    card.addEventListener('blur', () => setCap(false));
+  } else card.addEventListener('click', () => {
+    const on = card.getAttribute('aria-pressed') !== 'true';
+    card.setAttribute('aria-pressed', on); setCap(on);
+  });
+});
+if (!canHover) $('#bottleBox').addEventListener('click', () => $('#bottleBox').classList.toggle('show'));
+document.querySelectorAll('.tilt-on-hover').forEach(fig => {
+  const f = fig.querySelector('img') || fig;
+  if (!canHover || reduce) return;
+  fig.addEventListener('pointermove', e => { const r = fig.getBoundingClientRect(); f.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 14).toFixed(2) + 'deg'); f.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - .5) * 10).toFixed(2) + 'deg'); });
+  fig.addEventListener('pointerleave', () => { f.style.setProperty('--rx','0deg'); f.style.setProperty('--ry','0deg'); });
+});
+const turns = [turntable($('#turnM'), $('#encontro'), 18, true)];
 
-/* ---------- fontes ---------- */
-function fontes(){
-  const mc=D.macro||{},F=[];
-  M.ativos.forEach(a=>F.push([`${a.cod} · ${a.nome}`,a.preco!=null?fmtPreco(a)+(a.var_pct!=null?` (${pct(a.var_pct)})`:''):'—',a.fonte,a.link,dBR(a.data_ref)||'—',a.status]));
-  [['selic',v=>n(v)+'% a.a.'],['cdi',v=>n(v)+'% a.a.'],['ipca_mes',v=>n(v)+'%'],['ipca_12m',v=>n(v)+'%'],['ptax',v=>'R$ '+n(v,4)]].forEach(([k,f])=>{const o=mc[k];if(o)F.push([o.nome,o.valor!=null?f(o.valor):'—',o.fonte,o.link,dBR(o.data_ref)||'—',o.status]);});
-  const fo=D.focus;if(fo)F.push(['Boletim Focus (projeções)',M.ipcaFocus.map(([a,v])=>`IPCA ${a}: ${n(v)}%`).slice(0,3).join(' · ')||'—',fo.fonte,fo.link,dBR(fo.data_ref)||'—',fo.status]);
-  const td=D.tesouro;if(td)F.push(['Tesouro Direto (taxas)',`${(td.titulos||[]).length} títulos`,td.fonte,td.link,dBR(td.data_ref)||'—',td.status]);
-  $('tabFontes').innerHTML='<thead><tr><th>Indicador</th><th>Valor</th><th>Fonte</th><th>Data</th><th>Status</th></tr></thead><tbody>'+F.map(([a,b,c,l,d,s])=>`<tr><td>${esc(a)}</td><td class="mono">${esc(b)}</td><td>${l?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(c)}</a>`:esc(c||'—')}</td><td>${d}</td><td>${dot(s,'style="margin:0 6px 0 0"')}${ST[s||'N'][0]}</td></tr>`).join('')+'</tbody>';
-  $('geradoBox').textContent=`Dados atualizados em ${new Date(D.gerado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})}. Cálculos do painel: juro real, variação da PTAX, posição na faixa de 52 semanas, volatilidade e projeções. Carteira de referência e faixas de ±5 p.p. definidas pelo painel, para fins educacionais.`;
+/* profundidade: cor do mar, medidor e raios de luz */
+const ramp = [[0,'#F3E2C4'],[.16,'#CDEBE3'],[.3,'#9AD8D4'],[.44,'#5DBAC3'],[.58,'#25839B'],[.72,'#14506F'],[.86,'#0B2F4A'],[1,'#061B2D']];
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+function colorAt(d){
+  for (let i = 1; i < ramp.length; i++){
+    if (d <= ramp[i][0]){
+      const [d0,c0] = ramp[i-1], [d1,c1] = ramp[i], t = (d - d0) / (d1 - d0), a = hex(c0), b = hex(c1);
+      return `rgb(${a.map((v,j) => Math.round(v + (b[j]-v)*t)).join(',')})`;
+    }
+  }
+  return ramp[ramp.length-1][1];
 }
+let marks = [];
+function refreshDepth(){
+  marks = [...document.querySelectorAll('[data-depth]')].flatMap(el => {
+    const r = el.getBoundingClientRect(), d = parseFloat(el.dataset.depth);
+    if (!r.height) return [];
+    const top = r.top + scrollY, pad = Math.min(r.height * .25, 260);
+    return [{y: top + pad, d}, {y: top + r.height - pad, d}];
+  }).sort((a,b) => a.y - b.y);
+  onScroll();
+}
+let depth = 0;
+const gauge = $('#gauge'), meters = $('#meters'), zone = $('#zone'), root = document.documentElement, bottle = $('#float');
+function onScroll(){
+  const mid = scrollY + innerHeight / 2;
+  let d = marks[0]?.d ?? SURF;
+  for (let i = 1; i < marks.length; i++){
+    if (mid <= marks[i].y){
+      const a = marks[i-1], b = marks[i], t = Math.max(0, Math.min(1, (mid - a.y) / (b.y - a.y)));
+      d = mid < a.y ? a.d : a.d + (b.d - a.d) * t; break;
+    }
+    d = marks[i].d;
+  }
+  depth = d;
+  root.style.setProperty('--sea', colorAt(d));
+  root.style.setProperty('--rays', Math.max(0, .55 - d * .7).toFixed(3));
+  meters.textContent = toM(d);
+  zone.textContent = d < .2 ? 'superfície' : d < .35 ? 'águas rasas' : d < .7 ? 'meia-água' : 'fundo';
+  gauge.classList.toggle('on', scrollY > innerHeight * .35);
+  const s = Math.min(scrollY / innerHeight, 1.2);
+  bottle.style.transform = `translateY(${s * 38}vh) rotate(${s * 24}deg) scale(${1 - s * .25})`;
+  bottle.style.opacity = Math.max(0, 1 - Math.max(0, s - .55) * 2.4);
+  turns.forEach(u => u());
+}
+addEventListener('scroll', onScroll, {passive: true});
+addEventListener('resize', refreshDepth);
+addEventListener('load', refreshDepth);
+refreshDepth();
 
-/* ---------- menu lateral: seção ativa ---------- */
-function menuAtivo(){
-  const links=[...document.querySelectorAll('.side a[data-s]')];
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.dataset.s===e.target.id));}),{rootMargin:'-40% 0px -55% 0px'});
-  links.forEach(l=>{const s=$(l.dataset.s);if(s)io.observe(s);});
+/* bolhas: mais densas quanto mais fundo; o ponteiro solta bolhas */
+const cv = $('#bubbles'), cx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1, bubbles = [];
+function size(){ dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
+size(); addEventListener('resize', size);
+const spawn = (x, y, big) => bubbles.push({x, y, r: (big ? 3 + Math.random() * 7 : 1.5 + Math.random() * 4) * dpr, v: (0.4 + Math.random() * 1.1) * dpr, w: Math.random() * 6.28});
+addEventListener('pointermove', e => { if (depth > .3 && !reduce && Math.random() < .35) spawn(e.clientX * dpr, e.clientY * dpr, true); }, {passive: true});
+function tick(){
+  cx.clearRect(0, 0, W, H);
+  const want = depth < .3 ? 0 : 10 + depth * 50;
+  if (bubbles.length < want && Math.random() < .3) spawn(Math.random() * W, H + 20, false);
+  cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = 1.2 * dpr;
+  bubbles = bubbles.filter(b => {
+    b.y -= b.v; b.w += .03; const x = b.x + Math.sin(b.w) * 6 * dpr;
+    cx.beginPath(); cx.arc(x, b.y, b.r, 0, 6.283); cx.stroke();
+    cx.beginPath(); cx.arc(x - b.r * .35, b.y - b.r * .35, b.r * .25, 0, 6.283); cx.fillStyle = 'rgba(255,255,255,.6)'; cx.fill();
+    return b.y > -20;
+  });
+  requestAnimationFrame(tick);
 }
-
-function render(){
-  cabecalho();seloFeriado();alertas();kpis();grafico();donut();watchlist();indicadores();agendaSemana();teses();fontes();
-  // contagem em cascata e, depois, o destaque percorrendo os cards
-  M.K.forEach((_,i)=>setTimeout(()=>contar(i),REDUZ.matches?0:250*i));
-  setTimeout(iniciarDestaque,REDUZ.matches?0:250*M.K.length+600);
+if (!reduce) requestAnimationFrame(tick);
 }
-$('aviso').innerHTML='<b>Aviso.</b> '+AVISO;
-iniciarTema();menuAtivo();
-document.addEventListener('tema',()=>{if(D){grafico();donut();indicadores();}});
-carregar(render);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
