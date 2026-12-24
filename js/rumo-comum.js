@@ -1,5 +1,5 @@
 /* =====================================================================
-   Rumo Financeiro · código comum (index.html e projecao.html)
+   Rumo Financeiro · código comum (rumo-financeiro.html e projecao.html)
    Os dados vêm de dados/mercado.json, gerado por scripts/coleta.py
    (GitHub Actions). Nada aqui inventa valores: campo ausente = "Não confirmado".
    ===================================================================== */

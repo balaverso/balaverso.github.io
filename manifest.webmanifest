@@ -3,7 +3,7 @@
   "short_name": "Rumo Financeiro",
   "description": "Monitor de Mercado B3 educacional, por Balajhones.",
   "lang": "pt-BR",
-  "start_url": "./",
+  "start_url": "rumo-financeiro.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0d1016",
