@@ -5,41 +5,35 @@
   "place": "Cartagena",
   "date": "2026-12-26",
   "me": "Yo",
-  "hook": "Uma rua de guarda-chuvas, um drinque que chega com fumaça, um polvo, uma banda e um sofá de couro.",
+  "hook": "Um bar cheio de quadros, um sofá de couro e uma rua de guarda-chuvas no fim da noite.",
   "lines": [
    {
     "who": "Yo",
-    "es": "Una calle de Cartagena, de noche. Arriba, paraguas de colores y bombillos. Abajo, la gente conversa sin afán.",
-    "pt": "Uma rua de Cartagena, à noite. Em cima, guarda-chuvas coloridos e lâmpadas. Embaixo, as pessoas conversam sem pressa.",
+    "es": "En el bar hay ambiente: cuadros por todas partes, tragos con humo y un sofá de cuero. Al rato ya estoy amañado. ¡Qué nota!",
+    "pt": "No bar tem clima: quadros por todo lado, drinques com fumaça e um sofá de couro. Pouco depois já me sinto em casa. Que demais!",
+    "video": "balajourney/cap2/sofa.mp4",
+    "img": "balajourney/cap2/sofa.webp",
+    "alt": "O autor sentado num sofá de couro sob um quadro grande; depois, de pé, sorrindo para a câmera"
+   },
+   {
+    "who": "Yo",
+    "es": "El fin de la noche, en una calle de Cartagena. Arriba, paraguas de colores y bombillos. Abajo, la gente conversa sin afán.",
+    "pt": "O fim da noite, numa rua de Cartagena. Em cima, guarda-chuvas coloridos e lâmpadas. Embaixo, as pessoas conversam sem pressa.",
     "img": "balajourney/cap2/rua.webp",
     "alt": "O autor de costas numa rua de Cartagena à noite, sob guarda-chuvas coloridos e um varal de luzes",
     "w": 1325,
     "h": 1950,
-    "cover": true
+    "swap": true
    },
    {
     "who": "Yo",
-    "es": "Este soy yo, con la pinta lista: camisa y pantaloneta del mismo color.",
-    "pt": "Este sou eu, com o visual pronto: camisa e bermuda da mesma cor.",
+    "es": "Y este soy yo, todavía con la pinta puesta: camisa y pantaloneta del mismo color.",
+    "pt": "E este sou eu, ainda no estilo: camisa e bermuda da mesma cor.",
     "img": "balajourney/cap2/eu.webp",
-    "alt": "O autor de frente, no meio da mesma rua, de camisa e bermuda marrons listradas"
-   },
-   {
-    "who": "Yo",
-    "es": "El trago que llega en una caja con humo. El pulpo de ojos rojos. La banda en vivo. Tres lugares en dos días, y en todos hay ambiente. ¡Qué nota!",
-    "pt": "O drinque que chega numa caixa com fumaça. O polvo de olhos vermelhos. A banda ao vivo. Três lugares em dois dias, e em todos tem clima. Que demais!",
-    "when": "25 e 26 de dezembro",
-    "video": "balajourney/cap2/momentos.mp4",
-    "img": "balajourney/cap2/momentos.webp",
-    "alt": "Três momentos: o garçom abre uma caixa com fumaça e serve um drinque, um polvo gigante de olhos vermelhos e uma banda ao vivo"
-   },
-   {
-    "who": "Yo",
-    "es": "Me siento en el sofá de cuero, debajo de un cuadro enorme. Al rato ya estoy amañado. Se me nota en la risa.",
-    "pt": "Sento no sofá de couro, embaixo de um quadro enorme. Pouco depois já me sinto em casa. Dá para ver no sorriso.",
-    "video": "balajourney/cap2/sofa.mp4",
-    "img": "balajourney/cap2/sofa.webp",
-    "alt": "O autor sentado num sofá de couro sob um quadro grande; depois, de pé, sorrindo para a câmera"
+    "alt": "O autor de frente, no meio da mesma rua, de camisa e bermuda marrons listradas",
+    "swap": true,
+    "w": 1325,
+    "h": 1950
    }
   ],
   "words": [
@@ -69,8 +63,8 @@
     "note": "Na Colômbia, el bombillo. Na Espanha, la bombilla."
    },
    {
-    "t": "El trago",
-    "pt": "o drinque, a bebida alcoólica",
+    "t": "tragos",
+    "pt": "drinques, bebidas alcoólicas",
     "note": "¿Nos tomamos un trago? é um convite para beber algo."
    },
    {
@@ -150,115 +144,101 @@
  },
  {
   "n": 1,
-  "title": "Casi no llego",
+  "title": "Solo efectivo",
   "place": "Cartagena",
   "date": "2026-12-24",
   "me": "Tú",
-  "tag": "conversa recriada",
-  "hook": "Um embarque negado, um voo remarcado e uma fila de táxi que não estava nos planos.",
+  "tag": "aconteceu; falas recriadas",
+  "hook": "Um voo remarcado, um taxista que só aceitava dinheiro e a recepcionista que salvou a chegada.",
+  "quizIntro": "Alguém fala, você responde. Escolha a fala que continua a conversa.",
   "lines": [
    {
     "who": "Tú",
-    "es": "Hola, ¿también estás esperando un taxi?",
-    "pt": "Oi, você também está esperando um táxi?"
+    "es": "Buenas. ¿Me lleva al hotel, por favor?",
+    "pt": "Oi. Me leva ao hotel, por favor?"
    },
    {
-    "who": "Ella",
-    "es": "¡Sí! Parece que hay mucha gente esperando.",
-    "pt": "Sim! Parece que tem muita gente esperando."
-   },
-   {
-    "who": "Tú",
-    "es": "Sí, bastante. ¿Vas para el centro histórico?",
-    "pt": "Sim, bastante. Você vai para o centro histórico?"
-   },
-   {
-    "who": "Ella",
-    "es": "Voy para Getsemaní. ¿Y tú?",
-    "pt": "Vou para Getsemaní. E você?"
+    "who": "Taxista",
+    "es": "Claro, súbase. ¿Primera vez en Cartagena?",
+    "pt": "Claro, pode entrar. Primeira vez em Cartagena?"
    },
    {
     "who": "Tú",
-    "es": "¡No puede ser! Yo también voy para Getsemaní.",
-    "pt": "Não acredito! Eu também vou para Getsemaní."
+    "es": "Sí, primera vez. Y casi no llego: hace dos días no me dejaron subir al avión.",
+    "pt": "Sim, primeira vez. E quase não chego: há dois dias não me deixaram embarcar."
    },
    {
-    "who": "Ella",
-    "es": "¡Qué coincidencia! ¿De dónde eres?",
-    "pt": "Que coincidência! De onde você é?"
-   },
-   {
-    "who": "Tú",
-    "es": "Soy brasileño, de São Paulo. ¿Y tú?",
-    "pt": "Sou brasileiro, de São Paulo. E você?"
-   },
-   {
-    "who": "Ella",
-    "es": "Soy colombiana. Vivo en Cali, pero estoy de viaje por Cartagena.",
-    "pt": "Sou colombiana. Moro em Cali, mas estou viajando por Cartagena."
-   },
-   {
-    "who": "Tú",
-    "es": "Es mi primera vez aquí. Y casi no llego.",
-    "pt": "É a minha primeira vez aqui. E quase não chego."
-   },
-   {
-    "who": "Ella",
+    "who": "Taxista",
     "es": "¿Cómo así?",
     "pt": "Como assim?"
    },
    {
     "who": "Tú",
-    "es": "Hace dos días no me dejaron subir al avión. Llevé la licencia de conducir como documento, y no servía.",
-    "pt": "Há dois dias não me deixaram embarcar. Levei a carteira de motorista como documento, e não servia."
+    "es": "Llevé la licencia de conducir como documento, y no servía. Me tocó cambiar el vuelo.",
+    "pt": "Levei a carteira de motorista como documento, e não servia. Tive que remarcar o voo."
    },
    {
-    "who": "Ella",
-    "es": "¡No te creo! ¿Y qué hiciste?",
-    "pt": "Não acredito! E o que você fez?"
-   },
-   {
-    "who": "Tú",
-    "es": "Cambié el vuelo. Antes iba para Cali, pero me vine directo a Cartagena.",
-    "pt": "Remarquei o voo. Antes eu ia para Cali, mas vim direto para Cartagena."
-   },
-   {
-    "who": "Ella",
-    "es": "Entonces Cali te quedó debiendo una visita.",
-    "pt": "Então Cali ficou te devendo uma visita."
+    "who": "Taxista",
+    "es": "Uy, qué vaina. Pero ya llegó, eso es lo importante. Mire, este es su hotel.",
+    "pt": "Poxa, que coisa. Mas já chegou, isso é o que importa. Olha, este é o seu hotel."
    },
    {
     "who": "Tú",
-    "es": "Sí. Pero si no pierdo ese vuelo, hoy no estoy en esta fila.",
-    "pt": "Sim. Mas, se eu não perco aquele voo, hoje não estou nesta fila."
+    "es": "¡Gracias! ¿Puedo pagar con tarjeta?",
+    "pt": "Obrigado! Posso pagar com cartão?"
    },
    {
-    "who": "Ella",
-    "es": "Jaja, así son los viajes.",
-    "pt": "Haha, viagem é assim."
-   },
-   {
-    "who": "Tú",
-    "es": "Ya que vamos al mismo lugar, ¿compartimos el taxi?",
-    "pt": "Já que vamos para o mesmo lugar, dividimos o táxi?"
-   },
-   {
-    "who": "Ella",
-    "es": "Dale, así ahorramos.",
-    "pt": "Bora, assim a gente economiza."
+    "who": "Taxista",
+    "es": "No, señor. Solo efectivo.",
+    "pt": "Não, senhor. Só dinheiro."
    },
    {
     "who": "Tú",
-    "es": "¡Listo! Yo te ayudo con la maleta.",
-    "pt": "Fechado! Eu te ajudo com a mala."
+    "es": "¿Solo efectivo? Uy, no tengo. Deme un momento, por favor.",
+    "pt": "Só dinheiro? Xi, não tenho. Me dê um momento, por favor."
    },
    {
-    "who": "Ella",
-    "es": "Gracias. Y ahora sí: ¡bienvenido a Cartagena!",
-    "pt": "Obrigada. E agora sim: bem-vindo a Cartagena!"
+    "who": "Recepcionista",
+    "es": "Buenas, bienvenido. ¿En qué le puedo ayudar?",
+    "pt": "Olá, bem-vindo. Em que posso ajudar?"
+   },
+   {
+    "who": "Tú",
+    "es": "Qué pena con usted. Acabo de llegar y ya tengo un problema.",
+    "pt": "Me desculpe. Acabei de chegar e já tenho um problema."
+   },
+   {
+    "who": "Recepcionista",
+    "es": "Tranquilo. ¿Qué pasó?",
+    "pt": "Calma. O que aconteceu?"
+   },
+   {
+    "who": "Tú",
+    "es": "El taxista solo recibe efectivo. ¿Me puede prestar para pagarle?",
+    "pt": "O taxista só aceita dinheiro. A senhora pode me emprestar para eu pagar?"
+   },
+   {
+    "who": "Recepcionista",
+    "es": "Claro que sí. Vaya y pague tranquilo.",
+    "pt": "Claro que sim. Vá lá e pague tranquilo."
+   },
+   {
+    "who": "Tú",
+    "es": "¡Muchas gracias! Se lo devuelvo apenas saque plata.",
+    "pt": "Muito obrigado! Devolvo assim que eu sacar dinheiro."
+   },
+   {
+    "who": "Recepcionista",
+    "es": "Con mucho gusto. Y ahora sí: ¡bienvenido a Cartagena!",
+    "pt": "Imagina, foi um prazer. E agora sim: bem-vindo a Cartagena!"
    }
   ],
   "words": [
+   {
+    "t": "súbase",
+    "pt": "pode entrar, suba",
+    "note": "Tratamento de usted, comum entre taxista e passageiro."
+   },
    {
     "t": "casi no llego",
     "pt": "quase não cheguei",
@@ -270,39 +250,39 @@
     "note": "Muito colombiano. Pede que a pessoa conte mais."
    },
    {
-    "t": "¡No te creo!",
-    "pt": "mentira! não acredito!",
-    "note": "Surpresa, não desconfiança."
+    "t": "Me tocó",
+    "pt": "tive que, não teve jeito",
+    "note": "Me tocó + verbo: algo que você não escolheu."
    },
    {
-    "t": "la licencia de conducir",
-    "pt": "a carteira de motorista",
-    "note": "Na Colômbia, na conversa, também se diz el pase."
+    "t": "qué vaina",
+    "pt": "que coisa, que chato",
+    "note": "Informal. Vaina serve para quase tudo na Colômbia."
    },
    {
-    "t": "me vine directo",
-    "pt": "vim direto",
-    "note": "Venirse dá a ideia de sair de um lugar e vir de vez."
+    "t": "Solo efectivo",
+    "pt": "só dinheiro vivo",
+    "note": "Pergunte antes de entrar no táxi: ¿Recibe tarjeta?"
    },
    {
-    "t": "te quedó debiendo",
-    "pt": "ficou te devendo",
-    "note": "Serve para dinheiro, visitas e favores."
+    "t": "Qué pena con usted",
+    "pt": "me desculpe, que vergonha",
+    "note": "Na Colômbia, pena é vergonha. É um pedido de desculpas."
    },
    {
-    "t": "Dale",
-    "pt": "tá bom, vamos",
-    "note": "Aceita um plano com leveza."
+    "t": "¿Me puede prestar",
+    "pt": "pode me emprestar",
+    "note": "Quem empresta, presta. Quem recebe, pide prestado."
    },
    {
-    "t": "así ahorramos",
-    "pt": "assim economizamos",
-    "note": "Ahorrar é economizar, guardar dinheiro."
+    "t": "apenas saque plata",
+    "pt": "assim que eu sacar dinheiro",
+    "note": "Apenas aqui é logo que. E plata é dinheiro."
    },
    {
-    "t": "¡Listo!",
-    "pt": "fechado!",
-    "note": "Na Colômbia se usa o tempo todo para concordar."
+    "t": "Con mucho gusto",
+    "pt": "de nada, foi um prazer",
+    "note": "É a resposta colombiana para gracias."
    }
   ]
  }
