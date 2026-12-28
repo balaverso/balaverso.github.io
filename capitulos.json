@@ -1,5 +1,178 @@
 [
  {
+  "n": 4,
+  "title": "Hay ambiente",
+  "place": "Cartagena",
+  "date": "2026-12-26",
+  "me": "Yo",
+  "real": true,
+  "hook": "Uma noite de verdade: guarda-chuvas na rua, um drinque que chega numa caixa de fumaça e um sofá de couro.",
+  "film": {
+   "src": "balajourney/cap4/filme.mp4",
+   "poster": "balajourney/cap4/filme.webp",
+   "alt": "Filme de 27 segundos: a rua dos guarda-chuvas, o bar, o drinque com fumaça e o autor no sofá"
+  },
+  "lines": [
+   {
+    "who": "Yo",
+    "es": "Una calle de Cartagena, de noche. Arriba, paraguas de colores y bombillos. Abajo, la gente conversa sin afán.",
+    "pt": "Uma rua de Cartagena, à noite. Em cima, guarda-chuvas coloridos e lâmpadas. Embaixo, as pessoas conversam sem pressa.",
+    "img": "balajourney/cap4/rua.webp",
+    "alt": "O autor de costas numa rua de Cartagena à noite, sob guarda-chuvas coloridos e um varal de luzes"
+   },
+   {
+    "who": "Yo",
+    "es": "Este soy yo, con la pinta lista: camisa y pantaloneta del mismo color.",
+    "pt": "Este sou eu, com o visual pronto: camisa e bermuda da mesma cor.",
+    "img": "balajourney/cap4/eu.webp",
+    "alt": "O autor de frente, no meio da mesma rua, de camisa e bermuda marrons listradas"
+   },
+   {
+    "who": "Yo",
+    "es": "En el bar, el trago llega en una caja negra. La abren, sale humo y adentro está el vaso. ¡Qué nota!",
+    "pt": "No bar, o drinque chega numa caixa preta. Abrem, sai fumaça e lá dentro está o copo. Que demais!",
+    "video": "balajourney/cap4/caixa.mp4",
+    "img": "balajourney/cap4/caixa.webp",
+    "alt": "Mãos abrem uma caixa preta de onde sai fumaça e tiram um drinque com espuma rosa"
+   },
+   {
+    "who": "Yo",
+    "es": "Me siento en el sofá de cuero, debajo de un cuadro enorme. Al rato ya estoy amañado. Se me nota en la risa.",
+    "pt": "Sento no sofá de couro, embaixo de um quadro enorme. Pouco depois já me sinto em casa. Dá para ver no sorriso.",
+    "video": "balajourney/cap4/sofa.mp4",
+    "img": "balajourney/cap4/sofa.webp",
+    "alt": "O autor sentado num sofá de couro sob um quadro grande; depois, de pé, sorrindo para a câmera"
+   },
+   {
+    "who": "Yo",
+    "es": "La noche anterior, en otro lugar: congas, guitarra, teclado y una voz. Con música en vivo, siempre hay ambiente.",
+    "pt": "Na noite anterior, em outro lugar: congas, violão, teclado e uma voz. Com música ao vivo, sempre tem clima.",
+    "when": "25 de dezembro, à noite",
+    "video": "balajourney/cap4/banda.mp4",
+    "img": "balajourney/cap4/banda.webp",
+    "alt": "Quatro músicos tocam num bar com decoração de Natal; os rostos foram desfocados"
+   },
+   {
+    "who": "Yo",
+    "es": "Y ese mismo día, al mediodía, un pulpo de ojos rojos. En la esquina, un buzo. Parece que el fondo del mar me está siguiendo.",
+    "pt": "E naquele mesmo dia, ao meio-dia, um polvo de olhos vermelhos. No canto, um mergulhador. Parece que o fundo do mar está me seguindo.",
+    "when": "25 de dezembro, ao meio-dia",
+    "video": "balajourney/cap4/polvo.mp4",
+    "img": "balajourney/cap4/polvo.webp",
+    "alt": "Escultura de um polvo gigante com olhos vermelhos num restaurante de decoração marinha"
+   }
+  ],
+  "words": [
+   {
+    "t": "hay ambiente",
+    "pt": "está animado, tem clima",
+    "note": "Diz-se de um lugar com gente, música e energia boa."
+   },
+   {
+    "t": "sin afán",
+    "pt": "sem pressa",
+    "note": "Na Colômbia, afán é pressa. Tengo afán: estou com pressa."
+   },
+   {
+    "t": "la pinta",
+    "pt": "o visual, a roupa",
+    "note": "Informal. ¡Qué pinta! é um elogio à roupa de alguém."
+   },
+   {
+    "t": "pantaloneta",
+    "pt": "bermuda, short",
+    "note": "Palavra comum na Colômbia. Em outros países, pantalón corto."
+   },
+   {
+    "t": "bombillos",
+    "pt": "lâmpadas",
+    "note": "Na Colômbia, el bombillo. Na Espanha, la bombilla."
+   },
+   {
+    "t": "el trago",
+    "pt": "o drinque, a bebida alcoólica",
+    "note": "¿Nos tomamos un trago? é um convite para beber algo."
+   },
+   {
+    "t": "¡Qué nota!",
+    "pt": "que demais!",
+    "note": "Informal e colombiano, para algo que surpreende."
+   },
+   {
+    "t": "amañado",
+    "pt": "à vontade, sentindo-se em casa",
+    "note": "De amañarse. Mulher diz amañada."
+   },
+   {
+    "t": "al rato",
+    "pt": "pouco depois",
+    "note": "Um tempo curto, sem hora marcada."
+   },
+   {
+    "t": "un buzo",
+    "pt": "um mergulhador",
+    "note": "Cuidado: na Colômbia, buzo também é moletom ou suéter."
+   }
+  ],
+  "quizIntro": "Seis situações de uma noite fora. Escolha o que dizer em espanhol.",
+  "quiz": [
+   {
+    "ask": "Você quer sentar, mas não sabe se a cadeira está livre.",
+    "ok": "Disculpa, ¿está ocupada esta silla?",
+    "no": [
+     "¿Me regala la cuenta, por favor?",
+     "¡Qué pena, ya me voy!"
+    ],
+    "why": "¿Está ocupada? é a forma simples e educada de perguntar."
+   },
+   {
+    "ask": "Você quer o cardápio, do jeito colombiano.",
+    "ok": "¿Me regala la carta, por favor?",
+    "no": [
+     "¿Cuánto cuesta la carta?",
+     "Quiero comprar la carta."
+    ],
+    "why": "Me regala é pedir com gentileza. Ninguém vai achar que é de graça."
+   },
+   {
+    "ask": "Você não sabe o que beber e quer uma sugestão.",
+    "ok": "¿Qué me recomienda?",
+    "no": [
+     "¿Qué me regala?",
+     "¿A qué hora cierran?"
+    ],
+    "why": "Serve para bebida, comida e passeio."
+   },
+   {
+    "ask": "Alguém senta por perto e você quer puxar conversa pelo lugar.",
+    "ok": "Está bueno el ambiente, ¿no? ¿Ya conocías este lugar?",
+    "no": [
+     "¿Me trae la cuenta, por favor?",
+     "Tengo afán, chao."
+    ],
+    "why": "Comentar o lugar e fazer uma pergunta fácil deixa a outra pessoa livre para seguir ou não."
+   },
+   {
+    "ask": "A música começou e você quer convidar para dançar.",
+    "ok": "¿Bailamos? Si no quieres, todo bien.",
+    "no": [
+     "Tienes que bailar conmigo.",
+     "¿Está ocupada la mesa?"
+    ],
+    "why": "O convite é claro, e todo bien deixa o não ser fácil."
+   },
+   {
+    "ask": "Hora de ir embora. Você quer dizer que a noite foi boa.",
+    "ok": "La pasé muy rico. ¡Gracias por todo!",
+    "no": [
+     "Pasé muy rápido. ¡Con permiso!",
+     "Estoy muy rico. ¡Gracias!"
+    ],
+    "why": "Pasarla rico é se divertir. Estoy rico quer dizer outra coisa."
+   }
+  ]
+ },
+ {
   "n": 3,
   "title": "Me le mido",
   "place": "Cartagena",

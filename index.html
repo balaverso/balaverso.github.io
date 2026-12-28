@@ -130,9 +130,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="stage">
     <div>
       <h1>Diálogos para viver a Colômbia em espanhol</h1>
-      <p class="context">Um diário de conversas que eu escrevo e pratico para a viagem pelo Caribe colombiano. Role para mergulhar: quanto mais fundo, mais antigo o diálogo.</p>
+      <p class="context">Um diário de conversas que eu escrevo e pratico para a viagem pelo Caribe colombiano. Role para mergulhar: quanto mais fundo, mais antigo o capítulo.</p>
       <div class="action">
-        <a class="ts-button" href="#dialogos">Ler o diálogo mais recente <span aria-hidden="true">↓</span></a>
+        <a class="ts-button" href="#dialogos">Ler o capítulo mais recente <span aria-hidden="true">↓</span></a>
         <span id="count"></span>
       </div>
     </div>
@@ -268,6 +268,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opt.wrong{border-color:var(--coral);background:#FBE3DD}
 .qfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;min-height:48px}
 .qfb{font-weight:500}
+/* capítulo com registros reais: filme vertical e cenas */
+.film{margin:0 auto clamp(56px,8vw,104px);max-width:min(420px,100%)}
+.film video,.scene video,.scene img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:var(--navy)}
+.film figcaption{margin-top:12px;font-size:15px;opacity:.8}
+.scenes{max-width:980px;gap:clamp(56px,8vw,112px)}
+.scene{max-width:none;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center}
+.scene:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+.scene:nth-child(even) .shot{order:2}
+.scene .bubble{padding:0;background:none;box-shadow:none;border-radius:0;font-size:clamp(20px,2.1vw,28px);line-height:1.35}
+.scene.speaking .bubble{outline-offset:12px;border-radius:6px}
+.scene .pt,.scene .pop{font-size:16px}
+.scene .who{margin-left:0;font-weight:500}
+.closed .film{display:none}
+.why{flex-basis:100%;font-size:15px;opacity:.85}
+@media (max-width:820px){.scene,.scene:nth-child(even){grid-template-columns:1fr}.scene:nth-child(even) .shot{order:0}.scene .shot{max-width:340px}}
 @media (max-width:820px){.words,.quiz{grid-template-columns:1fr}.post-head{grid-template-columns:1fr}.depth{text-align:left}}
 </style>
 <main class="posts" id="dialogos" aria-label="Diálogos"></main>
@@ -290,7 +305,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="wrap">
     <div class="head">
       <h2 id="historia-t">A história até aqui</h2>
-      <p>Uma noite em Cartagena, contada em capítulos. Cada um começa onde o outro parou.</p>
+      <p>Cartagena, contada em capítulos. Os três primeiros são diálogos escritos para praticar. O quarto é real: fotos e vídeos da viagem.</p>
     </div>
     <ol class="chapters" id="chapters"></ol>
   </div>
@@ -320,7 +335,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <div class="wrap"><div class="foot">
     <span>Balajourney · Aprenda idiomas. Viva experiências. · <a href="rumo-financeiro.html">Rumo Financeiro</a></span>
-    <span>Diálogos escritos para praticar. Ilustrações e modelos 3D gerados por IA.</span>
+    <span>Diálogos escritos para praticar. Ilustrações e modelos 3D gerados por IA. As fotos e os vídeos do capítulo 4 são reais.</span>
   </div></div>
 </footer>
 
@@ -355,7 +370,16 @@ function markTerms(text, words, used){
 }
 function renderPost(p, k){
   const used = new Set(), d = postDepth(k);
-  const lines = p.lines.map(l => `
+  const scene = l => `
+    <li class="line scene">
+      <div class="shot">${l.video
+        ? `<video data-loop muted loop playsinline preload="none" poster="${esc(l.img)}" src="${esc(l.video)}" width="540" height="960" aria-label="${esc(l.alt)}"></video>`
+        : `<img src="${esc(l.img)}" width="900" height="1600" loading="lazy" alt="${esc(l.alt)}">`}</div>
+      <div><p class="who"><span lang="pt-BR">${esc(l.when || '')}</span> <button class="say tts" data-act="say" aria-label="Ouvir este trecho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none"/></svg></button></p>
+      <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt" lang="pt-BR">${esc(l.pt)}</p></div></div>
+    </li>`;
+  const film = p.film ? `<figure class="film"><video controls playsinline preload="none" poster="${esc(p.film.poster)}" src="${esc(p.film.src)}" width="720" height="1280" aria-label="${esc(p.film.alt)}"></video><figcaption>Imagens e som gravados na viagem.</figcaption></figure>` : '';
+  const lines = p.lines.map(l => l.img ? scene(l) : `
     <li class="line ${l.who === p.me ? 'me' : ''}">
       <p class="who">${esc(l.who)} <button class="say tts" data-act="say" aria-label="Ouvir esta fala"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none"/></svg></button></p>
       <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt" lang="pt-BR">${esc(l.pt)}</p></div>
@@ -367,7 +391,7 @@ function renderPost(p, k){
       <div class="post-head">
         <div>
           <h2 id="t${p.n}" lang="es">${esc(p.title)}</h2>
-          <p class="meta">Capítulo ${p.n} · ${esc(p.place)} · ${fmtDate(p.date)}</p>
+          <p class="meta">Capítulo ${p.n} · ${esc(p.place)} · ${fmtDate(p.date)}${p.real ? ' · registro real da viagem' : ''}</p>
         </div>
         <p class="depth">${toM(d)} m<small>de profundidade</small></p>
       </div>
@@ -377,13 +401,14 @@ function renderPost(p, k){
         <button class="pill" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg><span>Compartilhar</span></button>
         ${k > 0 ? `<button class="ts-button" data-act="open">Abrir a garrafa</button>` : ''}
       </div>
-      <ol class="chat" lang="es">${lines}</ol>
+      ${film}
+      <ol class="chat ${p.real ? 'scenes' : ''}" lang="es">${lines}</ol>
       <section class="words" aria-label="Palavras do diálogo" data-depth="${(d + .03).toFixed(3)}">
-        <div><h3>Palavras que ficam</h3><p class="side">Toque nas palavras sublinhadas no diálogo para ver o significado ali mesmo.</p></div>
+        <div><h3>Palavras que ficam</h3><p class="side">Toque nas palavras sublinhadas no texto para ver o significado ali mesmo.</p></div>
         <ul class="wlist">${words}</ul>
       </section>
       <section class="quiz" aria-label="Exercício" data-depth="${(d + .08).toFixed(3)}">
-        <div><h3>Sua vez</h3><p class="side">Ela fala, você responde. Escolha a fala que continua a conversa.</p></div>
+        <div><h3>Sua vez</h3><p class="side">${esc(p.quizIntro || 'Ela fala, você responde. Escolha a fala que continua a conversa.')}</p></div>
         <div class="qcard" data-quiz></div>
       </section>
     </div>
@@ -491,18 +516,18 @@ document.querySelectorAll('[data-quiz]').forEach(card => {
   const p = posts[+card.closest('.post').dataset.k], rand = seeded(p.n);
   const mine = p.lines.filter(l => l.who === p.me), pairs = [];
   p.lines.forEach((l, i) => { const nx = p.lines[i+1]; if (l.who !== p.me && nx && nx.who === p.me) pairs.push([l, nx]); });
-  const rounds = pairs.sort(() => rand() - .5).slice(0, 4);
+  const rounds = p.quiz || pairs.sort(() => rand() - .5).slice(0, 4);
   let r = 0, score = 0;
   function draw(){
     if (r >= rounds.length){
       card.innerHTML = `<p class="qwho">Resultado</p><p class="qline">${score} de ${rounds.length} respostas certas.</p><button class="ts-button" data-q="again">Tentar de novo</button>`;
       return;
     }
-    const [ask, ans] = rounds[r];
-    const opts = [ans, ...mine.filter(m => m !== ans).sort(() => rand() - .5).slice(0, 2)].sort(() => rand() - .5);
+    const q = p.quiz && rounds[r], [ask, ans] = q ? [{es: q.ask}, {es: q.ok}] : rounds[r];
+    const opts = q ? [ans, ...q.no.map(es => ({es}))].sort(() => rand() - .5) : [ans, ...mine.filter(m => m !== ans).sort(() => rand() - .5).slice(0, 2)].sort(() => rand() - .5);
     card.innerHTML = `
-      <p class="qwho">${esc(ask.who)} diz · ${r+1} de ${rounds.length}</p>
-      <p class="qline" lang="es">${esc(ask.es)}</p>
+      <p class="qwho">${q ? 'Situação' : esc(ask.who) + ' diz'} · ${r+1} de ${rounds.length}</p>
+      <p class="qline" lang="${q ? 'pt-BR' : 'es'}">${esc(ask.es)}</p>
       <div class="opts">${opts.map(o => `<button class="opt" lang="es" data-ok="${o === ans}">${esc(o.es)}</button>`).join('')}</div>
       <div class="qfoot"><p class="qfb" aria-live="polite"></p></div>`;
   }
@@ -516,8 +541,9 @@ document.querySelectorAll('[data-quiz]').forEach(card => {
     card.querySelectorAll('.opt').forEach(o => { if (o.dataset.ok === 'true') o.classList.add('right'); });
     if (!ok) b.classList.add('wrong');
     card.querySelector('.qfb').textContent = ok ? '¡Muy bien! Era essa.' : 'Quase. A fala certa está destacada.';
+    if (p.quiz){ const w = document.createElement('p'); w.className = 'why'; w.textContent = rounds[r].why; card.querySelector('.qfoot').prepend(w); }
     const nx = document.createElement('button'); nx.className = 'ts-button'; nx.dataset.q = 'next';
-    nx.textContent = r + 1 < rounds.length ? 'Próxima fala' : 'Ver resultado';
+    nx.textContent = r + 1 < rounds.length ? (p.quiz ? 'Próxima situação' : 'Próxima fala') : 'Ver resultado';
     card.querySelector('.qfoot').append(nx); nx.focus();
   });
   draw();
@@ -529,6 +555,12 @@ const io = new IntersectionObserver(es => es.forEach(en => {
 }), {rootMargin: '0px 0px -12% 0px'});
 function reveal(root){ root.querySelectorAll('.line:not(.in)').forEach(l => reduce ? l.classList.add('in') : io.observe(l)); }
 reveal(document);
+
+/* vídeos curtos: tocam sem som só enquanto aparecem na tela */
+const vio = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting}) => {
+  if (isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause();
+}), {threshold: .35});
+document.querySelectorAll('[data-loop]').forEach(v => { if (reduce) v.controls = true; else vio.observe(v); });
 
 /* peças 3D: as vistas do modelo se fundem conforme a rolagem; arrastar gira mais */
 function turntable(el, scrollBox, swing, hoverTurn){
