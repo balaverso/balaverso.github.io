@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Balajourney — diálogos</title>
-<meta name="description" content="Balajourney: diálogos em espanhol colombiano para viver a Colômbia, contados em capítulos, por Balajhones.">
+<title>Balajourney · Viver a Colômbia por dentro</title>
+<meta name="description" content="Balajourney: uma viagem pelo Caribe colombiano contada em capítulos, com fotos, vídeos e o espanhol que vem da rua, por Balajhones.">
 <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Balajourney">
-<meta property="og:title" content="Balajourney · Diálogos para viver a Colômbia em espanhol">
-<meta property="og:description" content="Uma noite em Cartagena contada em capítulos, com tradução, glossário e áudio de cada fala.">
+<meta property="og:title" content="Balajourney · Viver a Colômbia por dentro">
+<meta property="og:description" content="Uma viagem pelo Caribe colombiano contada em capítulos, com fotos, vídeos e o espanhol que vem da rua.">
 <meta property="og:image" content="https://balaverso.github.io/balajourney/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://balaverso.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://balaverso.github.io/">
-<meta name="claude:search" content="Blog pessoal de diálogos em espanhol colombiano escritos para praticar numa viagem pelo Caribe. Rolar a página é mergulhar da praia ao fundo do mar, e os diálogos mais antigos ficam mais fundo. Cada diálogo tem tradução, glossário, exercício e as aulas do curso que ele pratica. Duas peças em 3D giram com a rolagem: um relevo de uma sereia com um mergulhador e as ruínas de um templo.">
+<meta name="claude:search" content="Blog pessoal de uma viagem pelo Caribe colombiano. Rolar a página é mergulhar da praia ao fundo do mar, e os capítulos mais antigos ficam mais fundo. Os capítulos misturam fotos, vídeos curtos e conversas em espanhol, com tradução, glossário e exercício. Um relevo em 3D de uma sereia com um mergulhador gira com a rolagem.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;630;700&display=swap" rel="stylesheet">
@@ -33,7 +33,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
 .ts-button{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:.75em 1.35em;border-radius:999px;border:0;background:var(--navy);color:var(--light);text-decoration:none;font-weight:600;transition:transform .25s ease,background .25s ease}
-.ts-button:hover{transform:translateY(-2px);background:var(--coral)}
+@media (hover:hover){.ts-button:hover{transform:translateY(-2px);background:var(--coral)}}
+.ts-button:active{background:var(--coral)}
 .flip{display:block;width:100%;border:0;background:none;padding:0;perspective:1200px;cursor:pointer;color:inherit;text-align:left}
 .flip .tilt{display:block;position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease-out}
 .flip .faces{display:block;position:relative;aspect-ratio:var(--ar,1);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -102,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .stage{grid-template-columns:1fr;padding-top:8px}
  .bottle-box{height:44svh;order:-1;margin-bottom:-4svh}
  .waves{height:16%}
- .menu{display:none}
+ .menu a:not(.m){display:none}
  .hero h1{max-width:13ch}
 }
 </style>
@@ -119,20 +120,18 @@ button{font:inherit;color:inherit;cursor:pointer}
       <span>balajourney<small>por Balajhones</small></span>
     </a>
     <nav class="menu" aria-label="Seções">
-      <a href="#autor">Sobre mim</a>
-      <a href="#encontro">O encontro</a>
-      <a href="#dialogos">Diálogos</a>
-      <a href="#historia">A história</a>
-      <a href="#fundo">O fundo</a>
+      <a href="#capitulos">Capítulos</a>
+      <a href="#viagem">A viagem</a>
+      <a class="m" href="sobre.html">Sobre mim</a>
       <a href="rumo-financeiro.html" data-ts-keep>Rumo Financeiro</a>
     </nav>
   </div>
   <div class="stage">
     <div>
-      <h1>Diálogos para viver a Colômbia em espanhol</h1>
-      <p class="context">Um diário de conversas que eu escrevo e pratico para a viagem pelo Caribe colombiano. Role para mergulhar: quanto mais fundo, mais antigo o capítulo.</p>
+      <h1>Viver a Colômbia por dentro</h1>
+      <p class="context">Ruas, música, gente nova e tropeços de uma viagem pelo Caribe. O espanhol vem junto, com as palavras que aprendo no caminho. Role para mergulhar: quanto mais fundo, mais antiga a história.</p>
       <div class="action">
-        <a class="ts-button" href="#dialogos">Ler o capítulo mais recente <span aria-hidden="true">↓</span></a>
+        <a class="ts-button" href="#capitulos">Ler o capítulo mais recente <span aria-hidden="true">↓</span></a>
         <span id="count"></span>
       </div>
     </div>
@@ -151,41 +150,12 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </header>
 
-<!-- 2. Sobre mim -->
-<style>
-.author{padding:clamp(64px,9vw,120px) 0;color:var(--navy)}
-.author .grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:center}
-.author h2{font-size:clamp(36px,5vw,68px)}
-.author p{margin-top:1em;max-width:34ch;font-size:clamp(20px,2vw,28px);line-height:1.35}
-.author .ts-button{margin-top:1.6em}
-.author figure{max-width:380px}
-@media (max-width:820px){.author .grid{grid-template-columns:1fr}.author figure{max-width:300px}}
-</style>
-<section class="author" data-depth="0.17" id="autor" aria-labelledby="autor-t">
-  <div class="wrap grid">
-    <figure style="margin:0">
-      <button class="flip" data-flip aria-pressed="false" aria-label="Virar a imagem: a marca Balajhones ou o retrato do autor" style="--ar:1">
-        <span class="tilt"><span class="faces">
-          <img class="front" src="balajourney/logo.webp" width="900" height="900" alt="Marca Balajhones: um balão de laboratório com líquido azul dentro de um círculo">
-          <img class="back" src="balajourney/author.webp" width="900" height="900" alt="Retrato em aquarela do autor sorrindo na proa de um barco, com o mar ao fundo">
-        </span></span>
-      </button>
-    </figure>
-    <div>
-      <h2 id="autor-t">Sobre mim</h2>
-      <p>Quero construir uma vida que busca evoluir sem esquecer de viver.</p>
-      <a class="ts-button" href="https://www.instagram.com/balajhones/" rel="noopener">Instagram @balajhones</a>
-    </div>
-  </div>
-</section>
-
-<!-- 2b. O encontro: o relevo 3D da sereia e do mergulhador, que gira com a rolagem -->
+<!-- 2. Entre dois mundos: o relevo 3D da sereia e do mergulhador, que gira com a rolagem -->
 <style>
 .encounter{position:relative;height:240vh}
 .enc-stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(16px,4vw,64px)}
 .enc-text h2{font-size:clamp(40px,6vw,92px)}
 .enc-text p{margin-top:1em;max-width:30ch;font-size:clamp(17px,1.5vw,21px)}
-.enc-text small{display:block;margin-top:1.4em;font-size:14px;opacity:.65}
 .turn{position:relative;height:min(82svh,760px);perspective:1400px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .turn:active{cursor:grabbing}
 .turn .rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
@@ -197,11 +167,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="encounter" id="encontro" data-depth="0.2" aria-labelledby="enc-t">
   <div class="enc-stage wrap">
     <div class="enc-text">
-      <h2 id="enc-t">O encontro</h2>
-      <p>Toda conversa é isto: alguém que desce da superfície, alguém que já mora lá embaixo e uma língua inventada entre os dois.</p>
-      <small>Passe o mouse sobre a peça para girá-la.</small>
+      <h2 id="enc-t">Entre dois mundos</h2>
+      <p>Toda viagem é isto: alguém que desce da superfície, alguém que já mora lá embaixo e uma língua inventada entre os dois.</p>
     </div>
-    <div class="turn" id="turnM" role="img" aria-label="Relevo em 3D, pintado em aquarela, de uma sereia de cabelo vermelho beijando um mergulhador de escafandro entre algas e corais. Gira ao passar o mouse.">
+    <div class="turn" id="turnM" role="img" aria-label="Relevo em 3D, pintado em aquarela, de uma sereia de cabelo vermelho beijando um mergulhador de escafandro entre algas e corais.">
       <div class="rig">
         <img class="base" src="balajourney/mermaid0.webp" width="522" height="720" alt="">
         <img src="balajourney/mermaid1.webp" width="585" height="720" alt="">
@@ -247,7 +216,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill svg,.say svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .pill[aria-pressed=true]{background:var(--navy);color:var(--light);border-color:var(--navy)}
 .say{border:0;background:transparent;padding:4px;margin-left:2px;vertical-align:middle;opacity:.7;border-radius:50%;min-width:28px;min-height:28px}
-.say:hover{opacity:1;background:rgba(13,34,51,.1)}
+@media (hover:hover){.say:hover{opacity:1;background:rgba(13,34,51,.1)}}
 .line.speaking .bubble{outline:3px solid var(--coral);outline-offset:3px}
 .no-tts .tts{display:none}
 .words,.quiz{margin-top:clamp(64px,9vw,120px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,4vw,64px)}
@@ -263,15 +232,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .qwho{font-size:15px;opacity:.75}
 .opts{display:grid;gap:10px}
 .opt{text-align:left;min-height:52px;padding:.8em 1.1em;border-radius:16px;border:1.5px solid rgba(13,34,51,.25);background:rgba(255,255,255,.75);color:var(--navy);transition:background .2s,border-color .2s,transform .2s}
-.opt:hover{transform:translateX(4px);border-color:var(--navy)}
+@media (hover:hover){.opt:hover{transform:translateX(4px);border-color:var(--navy)}}
 .opt.right{background:var(--navy);color:var(--light);border-color:var(--navy)}
 .opt.wrong{border-color:var(--coral);background:#FBE3DD}
 .qfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;min-height:48px}
 .qfb{font-weight:500}
 /* capítulo com registros reais: filme vertical e cenas */
-.film{margin:0 auto clamp(56px,8vw,104px);max-width:min(420px,100%)}
-.film video,.scene video,.scene img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:var(--navy)}
-.film figcaption{margin-top:12px;font-size:15px;opacity:.8}
+.scene video,.scene img{display:block;width:100%;height:auto;object-fit:cover;border-radius:20px;background:var(--navy)}
+.scene.cover{grid-template-columns:minmax(0,600px)!important;justify-content:center;gap:24px}
+.scene.cover .shot{order:0!important;max-width:none!important}
 .scenes{max-width:980px;gap:clamp(56px,8vw,112px)}
 .scene{max-width:none;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center}
 .scene:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,340px)}
@@ -280,12 +249,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scene.speaking .bubble{outline-offset:12px;border-radius:6px}
 .scene .pt,.scene .pop{font-size:16px}
 .scene .who{margin-left:0;font-weight:500}
-.closed .film{display:none}
 .why{flex-basis:100%;font-size:15px;opacity:.85}
 @media (max-width:820px){.scene,.scene:nth-child(even){grid-template-columns:1fr}.scene:nth-child(even) .shot{order:0}.scene .shot{max-width:340px}}
 @media (max-width:820px){.words,.quiz{grid-template-columns:1fr}.post-head{grid-template-columns:1fr}.depth{text-align:left}}
 </style>
-<main class="posts" id="dialogos" aria-label="Diálogos"></main>
+<main class="posts" id="capitulos" aria-label="Capítulos"></main>
 
 <!-- 4. A história até aqui -->
 <style>
@@ -301,11 +269,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chapter.soon{opacity:.6}
 @media (max-width:820px){.story .head{grid-template-columns:1fr}.chapter{grid-template-columns:3.2em minmax(0,1fr)}.chapter .ts-button{grid-column:2;justify-self:start}}
 </style>
-<section class="story" id="historia" data-depth="0.44" aria-labelledby="historia-t">
+<section class="story" id="viagem" data-depth="0.44" aria-labelledby="historia-t">
   <div class="wrap">
     <div class="head">
-      <h2 id="historia-t">A história até aqui</h2>
-      <p>Cartagena, contada em capítulos. Os três primeiros são diálogos escritos para praticar. O quarto é real: fotos e vídeos da viagem.</p>
+      <h2 id="historia-t">A viagem até aqui</h2>
+      <p>Cada capítulo é um pedaço do caminho. Uns são registros, com fotos e vídeos. Outros são conversas recriadas para praticar o espanhol.</p>
     </div>
     <ol class="chapters" id="chapters"></ol>
   </div>
@@ -334,8 +302,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p>Onde ficam os capítulos mais antigos e as frases que já sei dizer sem pensar.</p>
   </div>
   <div class="wrap"><div class="foot">
-    <span>Balajourney · Aprenda idiomas. Viva experiências. · <a href="rumo-financeiro.html">Rumo Financeiro</a></span>
-    <span>Diálogos escritos para praticar. Ilustrações e modelos 3D gerados por IA. As fotos e os vídeos do capítulo 4 são reais.</span>
+    <span>Balajourney · Aprenda idiomas. Viva experiências. · <a href="sobre.html">Sobre mim</a> · <a href="rumo-financeiro.html">Rumo Financeiro</a></span>
+    <span>As fotos e os vídeos são da viagem. As ilustrações e o modelo 3D foram gerados por IA.</span>
   </div></div>
 </footer>
 
@@ -348,7 +316,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let posts = [];
 try { posts = await (await fetch('capitulos.json', {cache: 'no-cache'})).json(); }
-catch (e) { document.getElementById('dialogos').innerHTML = '<p class="wrap" style="padding:80px 0">Não consegui carregar os capítulos agora. Recarregue a página em instantes.</p>'; }
+catch (e) { document.getElementById('capitulos').innerHTML = '<p class="wrap" style="padding:80px 0">Não consegui carregar os capítulos agora. Recarregue a página em instantes.</p>'; }
 const MAXM = 80, SURF = 0.16;
 const toM = d => Math.round(Math.max(0, d - SURF) / (1 - SURF) * MAXM);
 const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -371,14 +339,13 @@ function markTerms(text, words, used){
 function renderPost(p, k){
   const used = new Set(), d = postDepth(k);
   const scene = l => `
-    <li class="line scene">
+    <li class="line scene ${l.cover ? 'cover' : ''}">
       <div class="shot">${l.video
         ? `<video data-loop muted loop playsinline preload="none" poster="${esc(l.img)}" src="${esc(l.video)}" width="540" height="960" aria-label="${esc(l.alt)}"></video>`
-        : `<img src="${esc(l.img)}" width="900" height="1600" loading="lazy" alt="${esc(l.alt)}">`}</div>
+        : `<img src="${esc(l.img)}" width="${l.w || 900}" height="${l.h || 1600}" loading="lazy" alt="${esc(l.alt)}">`}</div>
       <div><p class="who"><span lang="pt-BR">${esc(l.when || '')}</span> <button class="say tts" data-act="say" aria-label="Ouvir este trecho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none"/></svg></button></p>
       <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt" lang="pt-BR">${esc(l.pt)}</p></div></div>
     </li>`;
-  const film = p.film ? `<figure class="film"><video controls playsinline preload="none" poster="${esc(p.film.poster)}" src="${esc(p.film.src)}" width="720" height="1280" aria-label="${esc(p.film.alt)}"></video><figcaption>Imagens e som gravados na viagem.</figcaption></figure>` : '';
   const lines = p.lines.map(l => l.img ? scene(l) : `
     <li class="line ${l.who === p.me ? 'me' : ''}">
       <p class="who">${esc(l.who)} <button class="say tts" data-act="say" aria-label="Ouvir esta fala"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none"/></svg></button></p>
@@ -391,7 +358,7 @@ function renderPost(p, k){
       <div class="post-head">
         <div>
           <h2 id="t${p.n}" lang="es">${esc(p.title)}</h2>
-          <p class="meta">Capítulo ${p.n} · ${esc(p.place)} · ${fmtDate(p.date)}${p.real ? ' · registro real da viagem' : ''}</p>
+          <p class="meta">Capítulo ${p.n} · ${esc(p.place)} · ${fmtDate(p.date)}${p.tag ? ' · ' + esc(p.tag) : ''}</p>
         </div>
         <p class="depth">${toM(d)} m<small>de profundidade</small></p>
       </div>
@@ -399,10 +366,9 @@ function renderPost(p, k){
         <button class="switch" aria-pressed="false" data-act="pt"><i aria-hidden="true"></i>Mostrar tradução</button>
         <button class="pill tts" data-act="listen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg><span>Ouvir o capítulo</span></button>
         <button class="pill" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg><span>Compartilhar</span></button>
-        ${k > 0 ? `<button class="ts-button" data-act="open">Abrir a garrafa</button>` : ''}
+        ${k > 0 ? `<button class="ts-button" data-act="open">Ler o capítulo</button>` : ''}
       </div>
-      ${film}
-      <ol class="chat ${p.real ? 'scenes' : ''}" lang="es">${lines}</ol>
+      <ol class="chat ${p.lines[0].img ? 'scenes' : ''}" lang="es">${lines}</ol>
       <section class="words" aria-label="Palavras do diálogo" data-depth="${(d + .03).toFixed(3)}">
         <div><h3>Palavras que ficam</h3><p class="side">Toque nas palavras sublinhadas no texto para ver o significado ali mesmo.</p></div>
         <ul class="wlist">${words}</ul>
@@ -415,26 +381,25 @@ function renderPost(p, k){
   </article>`;
 }
 
-const main = $('#dialogos');
+const main = $('#capitulos');
 main.innerHTML = posts.map(renderPost).join('');
 
 /* a história até aqui: capítulos em ordem de leitura */
 $('#chapters').innerHTML = [...posts].sort((a, b) => a.n - b.n).map(p => `
   <li class="chapter"><span class="n">${p.n}</span><div><h3 lang="es">${esc(p.title)}</h3><p>${esc(p.hook || '')}</p></div><button class="ts-button" data-read="${p.n}">Ler o capítulo</button></li>`).join('')
-  + `<li class="chapter soon"><span class="n">${posts.length + 1}</span><div><h3>Em breve</h3><p>O sábado nas Ilhas do Rosário ainda vai ser escrito.</p></div></li>`;
+  + `<li class="chapter soon"><span class="n">${posts.length + 1}</span><div><h3>Santa Marta</h3><p>A próxima parada, com aulas de salsa.</p></div></li>`;
 $('#chapters').addEventListener('click', e => {
   const b = e.target.closest('[data-read]'); if (!b) return;
   const post = $('#d' + b.dataset.read); if (!post) return;
-  if (post.classList.contains('closed')) post.querySelector('[data-act=open]')?.click();
-  post.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  goTo(post);
 });
 
 /* áudio: a voz do navegador lê as falas em espanhol */
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
-if (!synth) document.documentElement.classList.add('no-tts');
+document.documentElement.classList.add('no-tts'); /* o áudio só aparece se o aparelho tiver voz em espanhol */
 let esVoices = [];
 const pref = ['es-CO', 'es-US', 'es-MX', 'es-419', 'es-ES'];
-function loadVoices(){ if (!synth) return; esVoices = synth.getVoices().filter(v => /^es/i.test(v.lang)).sort((a, b) => ((pref.indexOf(a.lang) + 1) || 9) - ((pref.indexOf(b.lang) + 1) || 9)); }
+function loadVoices(){ if (!synth) return; esVoices = synth.getVoices().filter(v => /^es/i.test(v.lang)).sort((a, b) => ((pref.indexOf(a.lang) + 1) || 9) - ((pref.indexOf(b.lang) + 1) || 9)); document.documentElement.classList.toggle('no-tts', !esVoices.length); }
 loadVoices(); synth?.addEventListener?.('voiceschanged', loadVoices);
 let playing = null;
 function speakLine(post, li, onend){
@@ -476,11 +441,17 @@ async function share(p, btn){
   catch { label.textContent = url; }
   setTimeout(() => { label.textContent = 'Compartilhar'; }, 2600);
 }
+/* abre o capítulo e vai direto até ele; confere de novo depois que as imagens carregam */
+function goTo(post){
+  if (post.classList.contains('closed')) post.querySelector('[data-act=open]')?.click();
+  const jump = () => scrollTo({top: post.getBoundingClientRect().top + scrollY, behavior: 'instant'});
+  jump(); requestAnimationFrame(jump);
+  const y = scrollY; setTimeout(() => { if (Math.abs(scrollY - y) < 40) jump(); }, 350);
+}
 function openFromHash(){
   const m = location.hash.match(/^#d(\d+)$/); if (!m) return;
   const post = document.getElementById('d' + m[1]); if (!post) return;
-  if (post.classList.contains('closed')) post.querySelector('[data-act=open]')?.click();
-  setTimeout(() => post.scrollIntoView(), 60);
+  goTo(post);
 }
 addEventListener('hashchange', openFromHash);
 
