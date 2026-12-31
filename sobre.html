@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre mim · Balajourney</title>
+<meta name="description" content="Quem escreve o Balajourney: curiosidade, encontros e uma vida que busca evoluir sem esquecer de viver.">
+<link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://balaverso.github.io/sobre.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;630;700&display=swap" rel="stylesheet">
+<style>
+/* Mesma água da página inicial: areia no alto, fundo do mar no fim. */
+:root{color-scheme:light;--navy:#0D2233;--light:#F5EFE4;--coral:#D9472F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--navy);font:17px/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;background:#F7E9D2}
+h1,h2,h3{font-weight:630;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:clamp(16px,3vw,32px) clamp(16px,4vw,56px);font-weight:500}
+.top a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top a:first-child{font-weight:630;font-size:20px;letter-spacing:-.02em}
+.open{background:linear-gradient(#F7E9D2,#F3DDBC 60%,#CDEBE3)}
+.open .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(72px,10vw,140px)}
+.open h1{font-size:clamp(38px,5.4vw,76px)}
+.open p{margin-top:1.1em;max-width:46ch;font-size:clamp(18px,1.6vw,21px)}
+.open img{display:block;width:100%;height:auto;border-radius:24px}
+.why{background:linear-gradient(#CDEBE3,#9AD8D4)}
+.why .wrap{padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(56px,8vw,110px)}
+.why h2,.four h2{font-size:clamp(30px,4vw,54px);max-width:18ch}
+.why p{max-width:62ch;margin-top:1.2em;font-size:clamp(17px,1.5vw,20px)}
+.four{background:linear-gradient(#9AD8D4,#5DBAC3)}
+.four .wrap{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(64px,9vw,130px)}
+.four dl{margin:clamp(28px,4vw,52px) 0 0}
+.four dl div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px clamp(20px,4vw,56px);padding:26px 0;border-top:1.5px solid rgba(13,34,51,.28)}
+.four dt{font-size:clamp(22px,2.4vw,32px);font-weight:630;letter-spacing:-.02em;line-height:1.15}
+.four dd{margin:0}
+.four dd p+p{margin-top:.6em;font-weight:600}
+.end{background:linear-gradient(#5DBAC3,#14506F 45%,#061B2D);color:var(--light)}
+.end .wrap{padding-top:clamp(140px,18vw,240px);padding-bottom:clamp(48px,7vw,88px)}
+.end blockquote{margin:0;font-size:clamp(30px,4.6vw,64px);font-weight:630;letter-spacing:-.025em;line-height:1.12;max-width:20ch;text-wrap:balance}
+.end p{margin-top:1.2em;max-width:52ch;font-size:clamp(17px,1.5vw,20px)}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:2em}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:.7em 1.35em;border-radius:999px;font-weight:600;text-decoration:none;background:var(--light);color:var(--navy)}
+.go a:active{background:var(--coral);color:#fff}
+@media (hover:hover){.go a:hover{background:var(--coral);color:#fff}}
+@media (max-width:760px){.open .wrap,.four dl div{grid-template-columns:1fr}.open img{max-width:280px;order:-1}}
+html:not([data-lang=en]) x-en,html[data-lang=en] x-pt{display:none}
+.lang{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;padding:3px;gap:2px}
+.lang button{border:0;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;min-width:42px;min-height:36px;border-radius:999px;cursor:pointer}
+html:not([data-lang=en]) .lang [data-set=pt],html[data-lang=en] .lang [data-set=en]{background:currentColor}
+html:not([data-lang=en]) .lang [data-set=pt] b,html[data-lang=en] .lang [data-set=en] b{filter:invert(1) grayscale(1) contrast(9)}
+.lang b{font-weight:600}
+.top nav{display:flex;align-items:center;gap:12px}@media (max-width:760px){.top nav{font-size:15px}.top{align-items:center;flex-wrap:nowrap;gap:8px}}
+</style>
+<script>
+/* idioma da página: português ou inglês. O espanhol dos capítulos não muda. */
+(() => {
+  const root = document.documentElement, titles = {"pt": "Sobre mim · Balajourney", "en": "About me · Balajourney"};
+  let l = new URLSearchParams(location.search).get('lang');
+  try { l = l || localStorage.getItem('lang'); } catch {}
+  const set = (v, save) => { root.dataset.lang = v; root.lang = v === 'en' ? 'en' : 'pt-BR'; document.title = titles[v]; if (save) try { localStorage.setItem('lang', v); } catch {}
+    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === v)); };
+  set(l === 'en' ? 'en' : 'pt');
+  document.addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (b) set(b.dataset.set, true); });
+  document.addEventListener('DOMContentLoaded', () => set(root.dataset.lang));
+})();
+</script>
+</head>
+<body>
+<header class="top"><a href="index.html">balajourney</a><nav><a href="index.html"><x-pt>A viagem</x-pt><x-en lang="en">The trip</x-en></a><div class="lang" role="group" aria-label="Idioma / Language"><button data-set="pt" lang="pt-BR" aria-label="Português"><b>PT</b></button><button data-set="en" lang="en" aria-label="English"><b>EN</b></button></div></nav></header>
+<main>
+<section class="open"><div class="wrap">
+  <div>
+    <h1><x-pt>Quero construir uma vida que busca evoluir sem esquecer de viver.</x-pt><x-en lang="en">I want to build a life that keeps growing without forgetting to live.</x-en></h1>
+    <p><x-pt>Sou o Henrique, também Balajhones. Trabalho com dados em São Paulo e sempre quis saber como as coisas funcionam: entender padrões, ligar ideias, achar sentido no que observo.</x-pt><x-en lang="en">I'm Henrique, also known as Balajhones. I work with data in São Paulo and I've always wanted to know how things work: to understand patterns, connect ideas, find meaning in what I see.</x-en></p>
+  </div>
+  <img src="balajourney/henrique.webp" width="1080" height="1140" alt="Henrique de camiseta branca diante de um arco dourado com o letreiro Navidad en Cartagena">
+</div></section>
+
+<section class="why"><div class="wrap">
+  <h2><x-pt>As melhores perguntas estavam na vida</x-pt><x-en lang="en">The best questions were out in life</x-en></h2>
+  <p><x-pt>Com o tempo, percebi que algumas das perguntas mais interessantes não estavam nos sistemas que eu estudava. Por que algumas experiências nos transformam e outras passam despercebidas? Por que sabemos o que deveríamos fazer e nem sempre conseguimos?</x-pt><x-en lang="en">Over time I noticed that some of the most interesting questions were not in the systems I studied. Why do some experiences change us while others go unnoticed? Why do we know what we should do and still not always manage it?</x-en></p>
+  <p><x-pt>Percebi que não quero apenas entender a vida. Quero experimentá-la: viajar, conhecer pessoas, dançar, aprender, criar, errar e mudar de ideia. Não quero ensinar ninguém a viver. Quero viver, aprender e investigar a vida junto com quem lê.</x-pt><x-en lang="en">I realized I don't only want to understand life. I want to try it: travel, meet people, dance, learn, create, get it wrong and change my mind. I don't want to teach anyone how to live. I want to live, learn and explore life together with whoever is reading.</x-en></p>
+</div></section>
+
+<section class="four"><div class="wrap">
+  <h2><x-pt>Quatro encontros</x-pt><x-en lang="en">Four encounters</x-en></h2>
+  <dl>
+    <div><dt><x-pt>Comigo mesmo</x-pt><x-en lang="en">With myself</x-en></dt><dd><p><x-pt>Valores, medos, desejos e presença. A distância entre quem sou e quem quero ser.</x-pt><x-en lang="en">Values, fears, desires and presence. The distance between who I am and who I want to be.</x-en></p><p><x-pt>Como posso me conhecer melhor?</x-pt><x-en lang="en">How can I know myself better?</x-en></p></dd></div>
+    <div><dt><x-pt>Com o outro</x-pt><x-en lang="en">With others</x-en></dt><dd><p><x-pt>Conversa, humor, amizade e vulnerabilidade. Sem transformar relações em fórmulas.</x-pt><x-en lang="en">Conversation, humor, friendship and vulnerability. Without turning relationships into formulas.</x-en></p><p><x-pt>Como criar conexões mais verdadeiras?</x-pt><x-en lang="en">How do we build truer connections?</x-en></p></dd></div>
+    <div><dt><x-pt>Com o mundo</x-pt><x-en lang="en">With the world</x-en></dt><dd><p><x-pt>Viagens, música, dança e lugares novos. Algumas coisas só se compreendem quando são vividas. O Balajourney nasce aqui.</x-pt><x-en lang="en">Travel, music, dance and new places. Some things only make sense once you live them. Balajourney begins here.</x-en></p><p><x-pt>O que descobrimos quando nos permitimos viver de verdade?</x-pt><x-en lang="en">What do we find when we let ourselves truly live?</x-en></p></dd></div>
+    <div><dt><x-pt>Com o meu potencial</x-pt><x-en lang="en">With my potential</x-en></dt><dd><p><x-pt>Idiomas, comunicação, tecnologia e projetos. Ambição, sem deixar de descansar.</x-pt><x-en lang="en">Languages, communication, technology and projects. Ambition, without giving up rest.</x-en></p><p><x-pt>Como evoluir sem perder o prazer de viver?</x-pt><x-en lang="en">How do we grow without losing the joy of living?</x-en></p></dd></div>
+  </dl>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <blockquote><x-pt>Não quero uma vida perfeita. Quero uma vida vivida.</x-pt><x-en lang="en">I don't want a perfect life. I want a life that was lived.</x-en></blockquote>
+  <p><x-pt>Quero viver coisas que sejam interessantes mesmo quando ninguém está olhando. E aproveitar o caminho.</x-pt><x-en lang="en">I want to live things that are interesting even when nobody is watching. And enjoy the road.</x-en></p>
+  <div class="go"><a href="index.html"><x-pt>Ler os capítulos</x-pt><x-en lang="en">Read the chapters</x-en></a><a href="https://www.instagram.com/balajhones/" rel="noopener">Instagram @balajhones</a></div>
+</div></section>
+</main>
+</body>
+</html>
