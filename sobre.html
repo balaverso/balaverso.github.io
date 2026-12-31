@@ -48,39 +48,59 @@ a{color:inherit}
 .go a:active{background:var(--coral);color:#fff}
 @media (hover:hover){.go a:hover{background:var(--coral);color:#fff}}
 @media (max-width:760px){.open .wrap,.four dl div{grid-template-columns:1fr}.open img{max-width:280px;order:-1}}
+html:not([data-lang=en]) x-en,html[data-lang=en] x-pt{display:none}
+.lang{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;padding:3px;gap:2px}
+.lang button{border:0;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;min-width:42px;min-height:36px;border-radius:999px;cursor:pointer}
+html:not([data-lang=en]) .lang [data-set=pt],html[data-lang=en] .lang [data-set=en]{background:currentColor}
+html:not([data-lang=en]) .lang [data-set=pt] b,html[data-lang=en] .lang [data-set=en] b{filter:invert(1) grayscale(1) contrast(9)}
+.lang b{font-weight:600}
+.top nav{display:flex;align-items:center;gap:12px}@media (max-width:760px){.top nav{font-size:15px}.top{align-items:center;flex-wrap:nowrap;gap:8px}}
 </style>
+<script>
+/* idioma da página: português ou inglês. O espanhol dos capítulos não muda. */
+(() => {
+  const root = document.documentElement, titles = {"pt": "Sobre mim · Balajourney", "en": "About me · Balajourney"};
+  let l = new URLSearchParams(location.search).get('lang');
+  try { l = l || localStorage.getItem('lang'); } catch {}
+  const set = (v, save) => { root.dataset.lang = v; root.lang = v === 'en' ? 'en' : 'pt-BR'; document.title = titles[v]; if (save) try { localStorage.setItem('lang', v); } catch {}
+    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === v)); };
+  set(l === 'en' ? 'en' : 'pt');
+  document.addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (b) set(b.dataset.set, true); });
+  document.addEventListener('DOMContentLoaded', () => set(root.dataset.lang));
+})();
+</script>
 </head>
 <body>
-<header class="top"><a href="index.html">balajourney</a><a href="index.html">Voltar para a viagem</a></header>
+<header class="top"><a href="index.html">balajourney</a><nav><a href="index.html"><x-pt>A viagem</x-pt><x-en lang="en">The trip</x-en></a><div class="lang" role="group" aria-label="Idioma / Language"><button data-set="pt" lang="pt-BR" aria-label="Português"><b>PT</b></button><button data-set="en" lang="en" aria-label="English"><b>EN</b></button></div></nav></header>
 <main>
 <section class="open"><div class="wrap">
   <div>
-    <h1>Quero construir uma vida que busca evoluir sem esquecer de viver.</h1>
-    <p>Sou o Henrique, também Balajhones. Trabalho com dados em São Paulo e sempre quis saber como as coisas funcionam: entender padrões, ligar ideias, achar sentido no que observo.</p>
+    <h1><x-pt>Quero construir uma vida que busca evoluir sem esquecer de viver.</x-pt><x-en lang="en">I want to build a life that keeps growing without forgetting to live.</x-en></h1>
+    <p><x-pt>Sou o Henrique, também Balajhones. Trabalho com dados em São Paulo e sempre quis saber como as coisas funcionam: entender padrões, ligar ideias, achar sentido no que observo.</x-pt><x-en lang="en">I'm Henrique, also known as Balajhones. I work with data in São Paulo and I've always wanted to know how things work: to understand patterns, connect ideas, find meaning in what I see.</x-en></p>
   </div>
-  <img src="balajourney/author.webp" width="900" height="900" alt="Retrato em aquarela do autor sorrindo na proa de um barco, com o mar ao fundo">
+  <img src="balajourney/henrique.webp" width="1080" height="1140" alt="Henrique de camiseta branca diante de um arco dourado com o letreiro Navidad en Cartagena">
 </div></section>
 
 <section class="why"><div class="wrap">
-  <h2>As melhores perguntas estavam na vida</h2>
-  <p>Com o tempo, percebi que algumas das perguntas mais interessantes não estavam nos sistemas que eu estudava. Por que algumas experiências nos transformam e outras passam despercebidas? Por que sabemos o que deveríamos fazer e nem sempre conseguimos?</p>
-  <p>Percebi que não quero apenas entender a vida. Quero experimentá-la: viajar, conhecer pessoas, dançar, aprender, criar, errar e mudar de ideia. Não quero ensinar ninguém a viver. Quero viver, aprender e investigar a vida junto com quem lê.</p>
+  <h2><x-pt>As melhores perguntas estavam na vida</x-pt><x-en lang="en">The best questions were out in life</x-en></h2>
+  <p><x-pt>Com o tempo, percebi que algumas das perguntas mais interessantes não estavam nos sistemas que eu estudava. Por que algumas experiências nos transformam e outras passam despercebidas? Por que sabemos o que deveríamos fazer e nem sempre conseguimos?</x-pt><x-en lang="en">Over time I noticed that some of the most interesting questions were not in the systems I studied. Why do some experiences change us while others go unnoticed? Why do we know what we should do and still not always manage it?</x-en></p>
+  <p><x-pt>Percebi que não quero apenas entender a vida. Quero experimentá-la: viajar, conhecer pessoas, dançar, aprender, criar, errar e mudar de ideia. Não quero ensinar ninguém a viver. Quero viver, aprender e investigar a vida junto com quem lê.</x-pt><x-en lang="en">I realized I don't only want to understand life. I want to try it: travel, meet people, dance, learn, create, get it wrong and change my mind. I don't want to teach anyone how to live. I want to live, learn and explore life together with whoever is reading.</x-en></p>
 </div></section>
 
 <section class="four"><div class="wrap">
-  <h2>Quatro encontros</h2>
+  <h2><x-pt>Quatro encontros</x-pt><x-en lang="en">Four encounters</x-en></h2>
   <dl>
-    <div><dt>Comigo mesmo</dt><dd><p>Valores, medos, desejos e presença. A distância entre quem sou e quem quero ser.</p><p>Como posso me conhecer melhor?</p></dd></div>
-    <div><dt>Com o outro</dt><dd><p>Conversa, humor, amizade e vulnerabilidade. Sem transformar relações em fórmulas.</p><p>Como criar conexões mais verdadeiras?</p></dd></div>
-    <div><dt>Com o mundo</dt><dd><p>Viagens, música, dança e lugares novos. Algumas coisas só se compreendem quando são vividas. O Balajourney nasce aqui.</p><p>O que descobrimos quando nos permitimos viver de verdade?</p></dd></div>
-    <div><dt>Com o meu potencial</dt><dd><p>Idiomas, comunicação, tecnologia e projetos. Ambição, sem deixar de descansar.</p><p>Como evoluir sem perder o prazer de viver?</p></dd></div>
+    <div><dt><x-pt>Comigo mesmo</x-pt><x-en lang="en">With myself</x-en></dt><dd><p><x-pt>Valores, medos, desejos e presença. A distância entre quem sou e quem quero ser.</x-pt><x-en lang="en">Values, fears, desires and presence. The distance between who I am and who I want to be.</x-en></p><p><x-pt>Como posso me conhecer melhor?</x-pt><x-en lang="en">How can I know myself better?</x-en></p></dd></div>
+    <div><dt><x-pt>Com o outro</x-pt><x-en lang="en">With others</x-en></dt><dd><p><x-pt>Conversa, humor, amizade e vulnerabilidade. Sem transformar relações em fórmulas.</x-pt><x-en lang="en">Conversation, humor, friendship and vulnerability. Without turning relationships into formulas.</x-en></p><p><x-pt>Como criar conexões mais verdadeiras?</x-pt><x-en lang="en">How do we build truer connections?</x-en></p></dd></div>
+    <div><dt><x-pt>Com o mundo</x-pt><x-en lang="en">With the world</x-en></dt><dd><p><x-pt>Viagens, música, dança e lugares novos. Algumas coisas só se compreendem quando são vividas. O Balajourney nasce aqui.</x-pt><x-en lang="en">Travel, music, dance and new places. Some things only make sense once you live them. Balajourney begins here.</x-en></p><p><x-pt>O que descobrimos quando nos permitimos viver de verdade?</x-pt><x-en lang="en">What do we find when we let ourselves truly live?</x-en></p></dd></div>
+    <div><dt><x-pt>Com o meu potencial</x-pt><x-en lang="en">With my potential</x-en></dt><dd><p><x-pt>Idiomas, comunicação, tecnologia e projetos. Ambição, sem deixar de descansar.</x-pt><x-en lang="en">Languages, communication, technology and projects. Ambition, without giving up rest.</x-en></p><p><x-pt>Como evoluir sem perder o prazer de viver?</x-pt><x-en lang="en">How do we grow without losing the joy of living?</x-en></p></dd></div>
   </dl>
 </div></section>
 
 <section class="end"><div class="wrap">
-  <blockquote>Não quero uma vida perfeita. Quero uma vida vivida.</blockquote>
-  <p>Quero viver coisas que sejam interessantes mesmo quando ninguém está olhando. E aproveitar o caminho.</p>
-  <div class="go"><a href="index.html">Ler os capítulos</a><a href="https://www.instagram.com/balajhones/" rel="noopener">Instagram @balajhones</a></div>
+  <blockquote><x-pt>Não quero uma vida perfeita. Quero uma vida vivida.</x-pt><x-en lang="en">I don't want a perfect life. I want a life that was lived.</x-en></blockquote>
+  <p><x-pt>Quero viver coisas que sejam interessantes mesmo quando ninguém está olhando. E aproveitar o caminho.</x-pt><x-en lang="en">I want to live things that are interesting even when nobody is watching. And enjoy the road.</x-en></p>
+  <div class="go"><a href="index.html"><x-pt>Ler os capítulos</x-pt><x-en lang="en">Read the chapters</x-en></a><a href="https://www.instagram.com/balajhones/" rel="noopener">Instagram @balajhones</a></div>
 </div></section>
 </main>
 </body>

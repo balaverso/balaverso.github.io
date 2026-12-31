@@ -47,7 +47,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cap{margin-top:14px;font-size:15px;opacity:.85}
 .cap span{opacity:.65}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html:not([data-lang=en]) x-en,html[data-lang=en] x-pt{display:none}
+.lang{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;padding:3px;gap:2px}
+.lang button{border:0;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;min-width:42px;min-height:36px;border-radius:999px;cursor:pointer}
+html:not([data-lang=en]) .lang [data-set=pt],html[data-lang=en] .lang [data-set=en]{background:currentColor}
+html:not([data-lang=en]) .lang [data-set=pt] b,html[data-lang=en] .lang [data-set=en] b{filter:invert(1) grayscale(1) contrast(9)}
+.lang b{font-weight:600}
+/* das primeiras imagens ao vídeo: água mais funda, para o texto branco ter contraste */
+.dusk{background:linear-gradient(180deg,#14546E 0,#114A63 calc(100% - 90vh),#14546E calc(100% - 46vh),rgba(20,84,110,0) 100%);color:#fff;padding-bottom:26vh}
+.dusk .enc-text p,.dusk .moment p,.dusk .bottle-sec p{font-size:clamp(21px,2.3vw,32px);line-height:1.4;margin-top:0;color:#fff}
+.dusk .moment,.dusk .bottle-sec{color:#fff}
+.dusk .bottle{height:auto;width:min(100%,72svh,620px);aspect-ratio:720/738;background:#fff;border-radius:28px;-webkit-mask:none;mask:none;filter:none}
+@media (max-width:820px){.dusk .bottle-box{height:min(92vw,56svh)}.dusk .bottle{width:min(100%,54svh)}}
+.hero .ts-button,.dusk .ts-button{background:#fff;color:var(--navy)}
+@media (hover:hover){.hero .ts-button:hover,.dusk .ts-button:hover{background:var(--coral);color:#fff}}
 </style>
+<script>
+/* idioma da página: português ou inglês. O espanhol dos capítulos não muda. */
+(() => {
+  const root = document.documentElement, titles = {"pt": "Balajourney · Viver a Colômbia por dentro", "en": "Balajourney · Living Colombia from the inside"};
+  let l = new URLSearchParams(location.search).get('lang');
+  try { l = l || localStorage.getItem('lang'); } catch {}
+  const set = (v, save) => { root.dataset.lang = v; root.lang = v === 'en' ? 'en' : 'pt-BR'; document.title = titles[v]; if (save) try { localStorage.setItem('lang', v); } catch {}
+    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === v)); };
+  set(l === 'en' ? 'en' : 'pt');
+  document.addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (b) set(b.dataset.set, true); });
+  document.addEventListener('DOMContentLoaded', () => set(root.dataset.lang));
+})();
+</script>
 </head>
 <body>
 
@@ -63,25 +91,34 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <div class="ocean" aria-hidden="true"></div>
 <canvas id="bubbles" aria-hidden="true"></canvas>
+<canvas id="glow" aria-hidden="true"></canvas>
 <p class="gauge" id="gauge" aria-hidden="true"><b id="meters">0</b> m <span id="zone">superfície</span></p>
 
-<!-- 1. Abertura: a praia, a linha d'água e a garrafa -->
+<!-- 1. Abertura e Sobre mim: a praia, a linha d'água e o retrato -->
 <style>
-.hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#F7E9D2 0%,#F3DDBC 38%,#E9D6B9 52%,#BFE4DC 60%,#CDEBE3 100%);display:grid;grid-template-rows:auto 1fr auto}
+.hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(180deg,#0E3A55 0%,#17607C 55%,#14546E 100%);display:grid;grid-template-rows:auto 1fr auto}
 .sun{position:absolute;z-index:-1;width:clamp(180px,26vw,380px);aspect-ratio:1;border-radius:50%;right:12%;top:20%;background:radial-gradient(circle at 50% 50%,#F6B98A 0 55%,rgba(246,185,138,0) 71%)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(16px,3vw,36px) clamp(16px,4vw,56px);position:relative;z-index:5}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:630;font-size:20px;letter-spacing:-.02em}
 .brand svg{width:40px;height:40px;flex:none}
 .brand small{display:block;font-weight:400;font-size:13px;letter-spacing:0;opacity:.7}
+.top .lang{margin-left:4px}
+.top .menu{margin-left:auto}
+.menu a{white-space:nowrap}
+@media (max-width:820px){.top{gap:10px}.menu{font-size:15px}.top .lang button{min-width:36px}.brand{font-size:18px;gap:.4rem}.brand svg{width:34px;height:34px}}
 .menu{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:16px;font-weight:500}
 .menu a{text-decoration:none;padding:.5em 0;border-bottom:2px solid transparent}
 .menu a:hover{border-color:currentColor}
 .stage{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(16px,3vw,48px);padding:0 clamp(16px,4vw,56px)}
 .stage>div:first-child{position:relative;z-index:6}
 .hero h1{font-size:clamp(40px,6.4vw,96px);max-width:11ch}
-.hero .context{font-size:clamp(17px,1.5vw,21px);max-width:38ch;margin-top:1.1em}
+.hero .context{font-size:clamp(21px,2.1vw,30px);line-height:1.4;max-width:34ch}
 .hero .action{margin-top:1.8em;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
 .hero .action span{font-size:15px;opacity:.75}
+.portrait{display:block;width:min(100%,64svh);height:auto;margin:0 auto;border-radius:28px;position:relative;z-index:3;will-change:transform}
+.me-intro{margin-top:1.6em;max-width:42ch}
+.me-intro h2{font-size:clamp(22px,2vw,28px)}
+.me-intro p{margin-top:.4em;font-size:clamp(17px,1.5vw,20px)}
 .bottle-box{position:relative;height:min(72svh,640px);perspective:1100px;z-index:3}
 .float{position:absolute;inset:0;will-change:transform}
 .bottle{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 30px rgba(13,34,51,.18));animation:bob 6s ease-in-out infinite;-webkit-mask:linear-gradient(180deg,#000 82%,transparent 99%);mask:linear-gradient(180deg,#000 82%,transparent 99%)}
@@ -97,11 +134,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .waves svg:nth-child(3){animation-duration:18s;height:58%}
 @keyframes drift{to{transform:translateX(-50%)}}
 .dive{position:relative;z-index:6;text-align:center;padding-bottom:clamp(14px,3vh,28px);font-size:15px;font-weight:500}
-.dive i{display:block;width:2px;height:34px;margin:.5em auto 0;background:var(--navy);transform-origin:top;animation:line 2.2s ease-in-out infinite}
+.dive i{display:block;width:2px;height:34px;margin:.5em auto 0;background:#fff;transform-origin:top;animation:line 2.2s ease-in-out infinite}
 @keyframes line{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @media (max-width:820px){
  .stage{grid-template-columns:1fr;padding-top:8px}
- .bottle-box{height:44svh;order:-1;margin-bottom:-4svh}
+ .portrait{order:-1;width:min(62vw,30svh)}
+ .bottle-box{height:56svh}
+ .hero{padding-bottom:0}
  .waves{height:16%}
  .menu a:not(.m){display:none}
  .hero h1{max-width:13ch}
@@ -117,39 +156,39 @@ button{font:inherit;color:inherit;cursor:pointer}
         <path d="M16.5 3.5h7v10.2a12.3 12.3 0 1 1-7 0Z" fill="none" stroke="#0D2233" stroke-width="2"/>
         <rect x="15.6" y="1" width="8.8" height="3.6" rx="1.2" fill="#D9472F"/>
       </svg>
-      <span>balajourney<small>por Balajhones</small></span>
+      <span>balajourney<small><x-pt>por Balajhones</x-pt><x-en lang="en">by Balajhones</x-en></small></span>
     </a>
     <nav class="menu" aria-label="Seções">
-      <a href="#capitulos">Capítulos</a>
-      <a href="#viagem">A viagem</a>
-      <a class="m" href="sobre.html">Sobre mim</a>
+      <a href="#capitulos"><x-pt>Capítulos</x-pt><x-en lang="en">Chapters</x-en></a>
+      <a href="#viagem"><x-pt>A viagem</x-pt><x-en lang="en">The trip</x-en></a>
+      <a class="m" href="sobre.html"><x-pt>Sobre mim</x-pt><x-en lang="en">About me</x-en></a>
       <a href="rumo-financeiro.html" data-ts-keep>Rumo Financeiro</a>
     </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button data-set="pt" lang="pt-BR" aria-label="Português"><b>PT</b></button><button data-set="en" lang="en" aria-label="English"><b>EN</b></button></div>
   </div>
   <div class="stage">
     <div>
-      <h1>Viver a Colômbia por dentro</h1>
-      <p class="context">Ruas, música, gente nova e tropeços de uma viagem pelo Caribe. O espanhol vem junto, com as palavras que aprendo no caminho. Role para mergulhar: quanto mais fundo, mais antiga a história.</p>
+      <h1 class="sr"><x-pt>Viver a Colômbia por dentro</x-pt><x-en lang="en">Living Colombia from the inside</x-en></h1>
+      <p class="context"><x-pt>Ruas, música, gente nova e tropeços de uma viagem pelo Caribe. O espanhol vem junto, com as palavras que aprendo no caminho. Role para mergulhar: quanto mais fundo, mais antiga a história.</x-pt><x-en lang="en">Streets, music, new people and stumbles from a trip through the Caribbean. Spanish comes along, with the words I pick up on the way. Scroll to dive: the deeper you go, the older the story.</x-en></p>
+      <div class="me-intro" id="autor" role="group" aria-label="Sobre mim">
+        <p><x-pt>Sou o Henrique, também Balajhones. Quero construir uma vida que busca evoluir sem esquecer de viver. <a href="sobre.html">Ler mais</a></x-pt><x-en lang="en">I'm Henrique, also known as Balajhones. I want to build a life that keeps growing without forgetting to live. <a href="sobre.html">Read more</a></x-en></p>
+      </div>
       <div class="action">
-        <a class="ts-button" href="#capitulos">Ler o capítulo mais recente <span aria-hidden="true">↓</span></a>
+        <a class="ts-button" href="#capitulos"><x-pt>Ler o capítulo mais recente</x-pt><x-en lang="en">Read the latest chapter</x-en> <span aria-hidden="true">↓</span></a>
         <span id="count"></span>
       </div>
     </div>
-    <div class="bottle-box" id="bottleBox" aria-label="Garrafa com um navio dentro. Ao passar o mouse, o navio sai da garrafa e ganha o mar." role="img">
-      <div class="float" id="float">
-        <img class="bottle" src="balajourney/bottle.webp" width="720" height="738" alt="">
-        <img class="ship" src="balajourney/ship.webp" width="1400" height="975" alt="">
-      </div>
-    </div>
+    <img class="portrait" id="float" src="balajourney/henrique.webp" width="1080" height="1140" alt="Henrique de camiseta branca diante de um arco dourado com o letreiro Navidad en Cartagena">
   </div>
-  <p class="dive">Mergulhar<i aria-hidden="true"></i></p>
+  <p class="dive"><x-pt>Mergulhar</x-pt><x-en lang="en">Dive in</x-en><i aria-hidden="true"></i></p>
   <div class="waves" aria-hidden="true">
-    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 90C150 60 250 60 400 90S650 120 800 90 1050 60 1200 90 1450 120 1600 90 1850 60 2000 90 2250 120 2400 90V200H0Z" fill="#8FD3D2"/></svg>
-    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 100C100 80 200 80 300 100S500 120 600 100 800 80 900 100 1100 120 1200 100 1400 80 1500 100 1700 120 1800 100 2000 80 2100 100 2300 120 2400 100V200H0Z" fill="#A9DED9"/></svg>
-    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 110C200 85 400 85 600 110S1000 135 1200 110 1600 85 1800 110 2200 135 2400 110V200H0Z" fill="#CDEBE3"/></svg>
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 90C150 60 250 60 400 90S650 120 800 90 1050 60 1200 90 1450 120 1600 90 1850 60 2000 90 2250 120 2400 90V200H0Z" fill="#2A7F98"/></svg>
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 100C100 80 200 80 300 100S500 120 600 100 800 80 900 100 1100 120 1200 100 1400 80 1500 100 1700 120 1800 100 2000 80 2100 100 2300 120 2400 100V200H0Z" fill="#1E6C86"/></svg>
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 110C200 85 400 85 600 110S1000 135 1200 110 1600 85 1800 110 2200 135 2400 110V200H0Z" fill="#14546E"/></svg>
   </div>
 </header>
 
+<div class="dusk">
 <!-- 2. Entre dois mundos: o relevo 3D da sereia e do mergulhador, que gira com a rolagem -->
 <style>
 .encounter{position:relative;height:240vh}
@@ -164,11 +203,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .turn::after{content:"";position:absolute;left:18%;right:18%;bottom:1%;height:6%;border-radius:50%;background:radial-gradient(rgba(13,34,51,.28),transparent 70%);z-index:-1}
 @media (max-width:820px){.encounter{height:200vh}.enc-stage{grid-template-columns:1fr;align-content:center;gap:8px}.turn{height:58svh;order:-1}.enc-text p{max-width:none}}
 </style>
-<section class="encounter" id="encontro" data-depth="0.2" aria-labelledby="enc-t">
+<section class="encounter" id="encontro" data-depth="0.2" aria-label="A sereia e o mergulhador">
   <div class="enc-stage wrap">
     <div class="enc-text">
-      <h2 id="enc-t">Entre dois mundos</h2>
-      <p>Toda viagem é isto: alguém que desce da superfície, alguém que já mora lá embaixo e uma língua inventada entre os dois.</p>
+      <p><x-pt>Toda viagem é isto: alguém que desce da superfície, alguém que já mora lá embaixo e uma língua inventada entre os dois.</x-pt><x-en lang="en">Every trip is this: someone who comes down from the surface, someone who already lives below, and a language invented between the two.</x-en></p>
     </div>
     <div class="turn" id="turnM" role="img" aria-label="Relevo em 3D, pintado em aquarela, de uma sereia de cabelo vermelho beijando um mergulhador de escafandro entre algas e corais.">
       <div class="rig">
@@ -181,7 +219,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- 2b. O mergulhador existe: vídeo de 3 s com o polvo, o mergulhador, o drinque e a banda -->
+<!-- 2b. O mergulhador existe: vídeo em velocidade normal, do mergulhador ao polvo -->
 <style>
 .moment{padding:clamp(40px,6vw,90px) 0;color:var(--navy)}
 .moment .wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:center}
@@ -190,15 +228,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 .moment p{margin-top:1em;max-width:36ch;font-size:clamp(17px,1.5vw,21px)}
 @media (max-width:820px){.moment .wrap{grid-template-columns:1fr}}
 </style>
-<section class="moment" data-depth="0.215" aria-labelledby="mom-t">
+<section class="moment" data-depth="0.215" aria-label="O mergulhador do restaurante">
   <div class="wrap">
-    <video data-loop muted loop playsinline preload="none" poster="balajourney/cap2/momentos.webp" src="balajourney/cap2/momentos.mp4" width="720" height="1280" aria-label="Um polvo gigante de olhos vermelhos e, no canto do restaurante, um mergulhador de escafandro; depois um drinque sai de uma caixa com fumaça e uma banda toca ao vivo"></video>
+    <video data-loop muted loop playsinline preload="none" poster="balajourney/cap2/mergulhador-polvo.webp" src="balajourney/cap2/mergulhador-polvo.mp4" width="720" height="1280" aria-label="Num restaurante, a câmera vai de uma estátua de mergulhador com escafandro até um polvo gigante de olhos vermelhos"></video>
     <div>
-      <h2 id="mom-t">O mergulhador existe</h2>
-      <p>Encontrei este no canto de um restaurante em Cartagena, perto de um polvo de olhos vermelhos. A viagem ainda trouxe um drinque dentro de uma caixa com fumaça e uma banda ao vivo.</p>
+      <p><x-pt>Este restaurante é o mais recomendado para comer frutos do mar em Cartagena.</x-pt><x-en lang="en">This is the most recommended restaurant for seafood in Cartagena.</x-en></p>
     </div>
   </div>
 </section>
+
+<!-- 2c. A água-viva e o barco: a garrafa, que vira navio -->
+<style>
+.bottle-sec{padding:clamp(56px,8vw,120px) 0;color:var(--navy)}
+.bottle-sec .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.bottle-sec h2{font-size:clamp(36px,5.2vw,80px)}
+.bottle-sec p{margin-top:1em;max-width:32ch;font-size:clamp(17px,1.5vw,21px)}
+.bottle-sec .bottle-box{border:0;background:none;padding:0;width:100%;display:block}
+.bottle-sec .ts-button{margin-top:1.6em}
+@media (max-width:820px){.bottle-sec .wrap{grid-template-columns:1fr}.bottle-sec .bottle-box{order:-1}}
+</style>
+<section class="bottle-sec" id="garrafa" data-depth="0.23" aria-label="A água-viva e o barco">
+  <div class="wrap">
+    <div>
+      <p><x-pt>Uma se deixa levar pela corrente. O outro escolhe o rumo. Viajar pede um pouco dos dois.</x-pt><x-en lang="en">The jellyfish drifts with the current. The boat picks its course. Travel takes a little of both.</x-en></p>
+      <button class="ts-button" id="bottleBtn" aria-pressed="false"><x-pt>Soltar o barco</x-pt><x-en lang="en">Set the boat free</x-en></button>
+    </div>
+    <div class="bottle-box" id="bottleBox" role="img" aria-label="Aquarela de uma água-viva sobre uma garrafa com um barco dentro. O barco pode sair da garrafa e ganhar o mar.">
+      <img class="bottle" src="balajourney/bottle.webp" width="720" height="738" loading="lazy" alt="">
+      <img class="ship" src="balajourney/ship.webp" width="1400" height="975" loading="lazy" alt="">
+    </div>
+  </div>
+</section>
+
+</div>
 
 <!-- 3. Capítulos -->
 <style>
@@ -221,6 +283,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .line.in{opacity:1;transform:none}
 .line .who{font-size:13px;font-weight:600;margin:0 .9em .25em;opacity:.75}
 .bubble{padding:.75em 1.05em;border-radius:22px 22px 22px 6px;background:rgba(255,255,255,.88);color:var(--navy);font-size:clamp(17px,1.4vw,19px);box-shadow:0 8px 24px rgba(13,34,51,.08)}
+.cut{margin-top:clamp(28px,4vw,48px)}
+.cut:first-child{margin-top:0}
+.cut h3{font-size:clamp(24px,2.6vw,34px)}
 .me{align-self:flex-end}
 .me .who{text-align:right}
 .me .bubble{background:var(--navy);color:var(--light);border-radius:22px 22px 6px 22px}
@@ -277,6 +342,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scene.speaking .bubble{outline-offset:12px;border-radius:6px}
 .scene .pt,.scene .pop{font-size:16px}
 .scene .who{margin-left:0;font-weight:500}
+.trio{list-style:none}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.reel .line,.reel .line:nth-child(even){display:block;max-width:none}
+.shot{position:relative}
+.reel .shot{max-width:none!important}
+.reel img{aspect-ratio:3/4}
+.reel .bubble{margin-top:16px;font-size:clamp(18px,1.5vw,21px)}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 1em;border:0;border-radius:999px;background:rgba(6,20,32,.78);color:#fff;font-weight:600;font-size:15px}
+.snd svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.snd .on,.snd[aria-pressed=true] .off{display:none}.snd[aria-pressed=true] .on{display:inline}
+.snd[aria-pressed=true]{background:#fff;color:var(--navy)}
+.closed.has-trio .chat{display:flex}.closed .swap,.closed.has-trio .chat>.line{display:none}
+/* capítulo de noite: a água escurece e o toque acende o plâncton */
+.night{color:#fff;background:linear-gradient(180deg,rgba(5,20,34,0) 0,#051422 34vh,#051422 calc(100% - 34vh),rgba(5,20,34,0) 100%);padding-top:44vh;padding-bottom:44vh}
+.night .depth{color:#7FF0DC}.night .depth small{color:#fff}
+.night .bubble{color:#fff}.night .pop{color:var(--navy)}
+.night .switch i{background:rgba(255,255,255,.35)}
+.night .wlist li{border-color:rgba(255,255,255,.28)}
+.night .qcard{background:rgba(255,255,255,.94);color:var(--navy)}
+.night .tools .ts-button{background:#fff;color:var(--navy)}
+#glow{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;mix-blend-mode:screen}
+@media (max-width:820px){.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}.reel .line{flex:0 0 78%;scroll-snap-align:center}}
 .why{flex-basis:100%;font-size:15px;opacity:.85}
 @media (max-width:820px){.scene,.scene:nth-child(even){grid-template-columns:1fr}.scene:nth-child(even) .shot{order:0}.scene .shot{max-width:340px}}
 @media (max-width:820px){.words,.quiz{grid-template-columns:1fr}.post-head{grid-template-columns:1fr}.depth{text-align:left}}
@@ -300,8 +387,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="story" id="viagem" data-depth="0.44" aria-labelledby="historia-t">
   <div class="wrap">
     <div class="head">
-      <h2 id="historia-t">A viagem até aqui</h2>
-      <p>Cada capítulo é um pedaço do caminho. Uns são registros, com fotos e vídeos. Outros são conversas recriadas para praticar o espanhol.</p>
+      <h2 id="historia-t"><x-pt>A viagem até aqui</x-pt><x-en lang="en">The trip so far</x-en></h2>
+      <p><x-pt>Cada capítulo é um pedaço do caminho. Uns são registros, com fotos e vídeos. Outros são conversas recriadas para praticar o espanhol.</x-pt><x-en lang="en">Each chapter is a stretch of the road. Some are real records, with photos and videos. Others are conversations recreated to practice Spanish.</x-en></p>
     </div>
     <ol class="chapters" id="chapters"></ol>
   </div>
@@ -326,12 +413,12 @@ button{font:inherit;color:inherit;cursor:pointer}
   <img class="layer temple" src="balajourney/temple-sea.webp" width="1024" height="1024" loading="lazy" alt="">
   <img class="layer face" src="balajourney/face.webp" width="480" height="829" loading="lazy" alt="">
   <div class="wrap">
-    <h2 id="fundo-t">O fundo</h2>
-    <p>Onde ficam os capítulos mais antigos e as frases que já sei dizer sem pensar.</p>
+    <h2 id="fundo-t"><x-pt>O fundo</x-pt><x-en lang="en">The deep</x-en></h2>
+    <p><x-pt>Onde ficam os capítulos mais antigos e as frases que já sei dizer sem pensar.</x-pt><x-en lang="en">Where the oldest chapters rest, with the phrases I can now say without thinking.</x-en></p>
   </div>
   <div class="wrap"><div class="foot">
-    <span>Balajourney · Aprenda idiomas. Viva experiências. · <a href="sobre.html">Sobre mim</a> · <a href="rumo-financeiro.html">Rumo Financeiro</a></span>
-    <span>As fotos e os vídeos são da viagem. As ilustrações e o modelo 3D foram gerados por IA.</span>
+    <span>Balajourney · <x-pt>Aprenda idiomas. Viva experiências.</x-pt><x-en lang="en">Learn languages. Live experiences.</x-en> · <a href="sobre.html"><x-pt>Sobre mim</x-pt><x-en lang="en">About me</x-en></a> · <a href="rumo-financeiro.html">Rumo Financeiro</a></span>
+    <span><x-pt>As fotos e os vídeos são da viagem. As ilustrações e o modelo 3D foram gerados por IA.</x-pt><x-en lang="en">The photos and videos are from the trip. The illustrations and the 3D model were made with AI.</x-en></span>
   </div></div>
 </footer>
 
@@ -341,6 +428,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t = (pt, en) => `<x-pt>${esc(pt)}</x-pt><x-en lang="en">${esc(en || pt)}</x-en>`;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let posts = [];
 try { posts = await (await fetch('capitulos.json', {cache: 'no-cache'})).json(); }
@@ -348,10 +436,12 @@ catch (e) { document.getElementById('capitulos').innerHTML = '<p class="wrap" st
 const MAXM = 80, SURF = 0.16;
 const toM = d => Math.round(Math.max(0, d - SURF) / (1 - SURF) * MAXM);
 const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const monthsEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtEn = d => { const [y,m,dd] = d.split('-').map(Number); return `${monthsEn[m-1]} ${dd}, ${y}`; };
 const fmtDate = d => { const [y,m,dd] = d.split('-').map(Number); return `${dd} ${months[m-1]} ${y}`; };
-const postDepth = k => posts.length < 2 ? 0.26 : 0.24 + 0.14 * k / (posts.length - 1);
+const postDepth = k => posts.length < 2 ? 0.26 : 0.25 + 0.13 * k / (posts.length - 1);
 
-$('#count').textContent = posts.length === 1 ? '1 capítulo até agora' : `${posts.length} capítulos até agora`;
+$('#count').innerHTML = t(`${posts.length} capítulos até agora`, `${posts.length} chapters so far`);
 
 function markTerms(text, words, used){
   let html = esc(text);
@@ -366,48 +456,57 @@ function markTerms(text, words, used){
 }
 function renderPost(p, k){
   const used = new Set(), d = postDepth(k);
+  const clip = l => `<video data-loop muted loop playsinline preload="none" poster="${esc(l.img)}" src="${esc(l.video)}" width="720" height="1280" aria-label="${esc(l.alt)}"></video>
+        <button class="snd" data-act="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg><span>${t('Ligar o som', 'Sound on')}</span></button>`;
   const scene = l => `
     <li class="line scene ${l.cover ? 'cover' : ''}">
       <div class="shot">${l.video
-        ? `<video data-loop muted loop playsinline preload="none" poster="${esc(l.img)}" src="${esc(l.video)}" width="540" height="960" aria-label="${esc(l.alt)}"></video>`
+        ? clip(l)
         : `<img src="${esc(l.img)}" width="${l.w || 900}" height="${l.h || 1600}" loading="lazy" alt="${esc(l.alt)}">`}</div>
       <div><p class="who"><span lang="pt-BR">${esc(l.when || '')}</span> <button class="say tts" data-act="say" aria-label="Ouvir este trecho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none"/></svg></button></p>
-      <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt" lang="pt-BR">${esc(l.pt)}</p></div></div>
+      <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt">${t(l.pt, l.en)}</p></div></div>
     </li>`;
   /* duas fotos no mesmo lugar, que trocam conforme a rolagem */
   const swap = ls => `<li class="swap"><div class="stage"><div class="pics">${ls.map((l, i) => `<img class="${i ? '' : 'on'}" src="${esc(l.img)}" width="${l.w || 900}" height="${l.h || 1600}" alt="${esc(l.alt)}">`).join('')}</div>
     <div class="texts">${ls.map((l, i) => `<div class="line scene ${i ? '' : 'on'}"><p class="who"><button class="say tts" data-act="say" aria-label="Ouvir este trecho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none"/></svg></button></p>
-      <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt" lang="pt-BR">${esc(l.pt)}</p></div></div>`).join('')}</div></div></li>`;
+      <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt">${t(l.pt, l.en)}</p></div></div>`).join('')}</div></div></li>`;
+  /* três vídeos lado a lado, com o som real da noite a um toque */
+  const trio = ls => `<li class="trio"><div class="reel">${ls.map(l => `<div class="line scene">
+      <div class="shot">${l.video ? clip(l) : `<img src="${esc(l.img)}" width="${l.w || 900}" height="${l.h || 1600}" loading="lazy" alt="${esc(l.alt)}">`}</div>
+      <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt">${t(l.pt, l.en)}</p></div>
+    </div>`).join('')}</div></li>`;
+  const three = p.lines.filter(l => l.trio);
   const pair = p.lines.filter(l => l.swap);
-  const lines = p.lines.map(l => l.swap ? (l === pair[0] ? swap(pair) : '') : l.img ? scene(l) : `
+  const lines = p.lines.map(l => l.trio ? (l === three[0] ? trio(three) : '') : l.swap ? (l === pair[0] ? swap(pair) : '') : l.img ? scene(l) : `${l.head ? `<li class="cut" lang="pt-BR"><h3>${t(l.head, l.headEn)}</h3></li>` : ''}
     <li class="line ${l.who === p.me ? 'me' : ''}">
       <p class="who">${esc(l.who)} <button class="say tts" data-act="say" aria-label="Ouvir esta fala"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none"/></svg></button></p>
-      <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt" lang="pt-BR">${esc(l.pt)}</p></div>
+      <div class="bubble"><p>${markTerms(l.es, p.words, used)}</p><p class="pt">${t(l.pt, l.en)}</p></div>
     </li>`).join('');
-  const words = p.words.map(w => `<li><b lang="es">${esc(w.t)}</b><span>${esc(w.pt)}</span><em>${esc(w.note)}</em></li>`).join('');
+  const words = p.words.map(w => `<li><b lang="es">${esc(w.t)}</b><span>${t(w.pt, w.en)}</span><em>${t(w.note, w.noteEn)}</em></li>`).join('');
   return `
-  <article class="post ${k > 0 ? 'closed' : ''}" id="d${p.n}" data-depth="${d.toFixed(3)}" data-k="${k}" aria-labelledby="t${p.n}">
+  <article class="post ${k > 0 ? 'closed' : ''} ${three.length ? 'has-trio' : ''} ${p.night ? 'night' : ''}" id="d${p.n}" data-depth="${d.toFixed(3)}" data-k="${k}" aria-labelledby="t${p.n}">
     <div class="wrap">
       <div class="post-head">
         <div>
           <h2 id="t${p.n}" lang="es">${esc(p.title)}</h2>
-          <p class="meta">Capítulo ${p.n} · ${esc(p.place)} · ${fmtDate(p.date)}${p.tag ? ' · ' + esc(p.tag) : ''}</p>
+          <p class="meta">${t(`Capítulo ${p.n} · ${p.place}${p.date ? ' · ' + fmtDate(p.date) : ''}${p.tag ? ' · ' + p.tag : ''}`, `Chapter ${p.n} · ${p.placeEn || p.place}${p.date ? ' · ' + fmtEn(p.date) : ''}${p.tag ? ' · ' + (p.tagEn || p.tag) : ''}`)}</p>
         </div>
-        <p class="depth">${toM(d)} m<small>de profundidade</small></p>
+        <p class="depth">${toM(d)} m<small>${t('de profundidade', 'deep')}</small></p>
       </div>
       <div class="tools">
-        <button class="switch" aria-pressed="false" data-act="pt"><i aria-hidden="true"></i>Mostrar tradução</button>
-        <button class="pill tts" data-act="listen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg><span>Ouvir o capítulo</span></button>
-        <button class="pill" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg><span>Compartilhar</span></button>
-        ${k > 0 ? `<button class="ts-button" data-act="open">Ler o capítulo</button>` : ''}
+        <button class="switch" aria-pressed="false" data-act="pt"><i aria-hidden="true"></i>${t('Mostrar tradução', 'Show translation')}</button>
+        <div class="lang" role="group" aria-label="Idioma / Language"><button data-set="pt" lang="pt-BR" aria-label="Português"><b>PT</b></button><button data-set="en" lang="en" aria-label="English"><b>EN</b></button></div>
+        <button class="pill tts" data-act="listen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg><span>${t('Ouvir o capítulo', 'Listen to the chapter')}</span></button>
+        <button class="pill" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg><span>${t('Compartilhar', 'Share')}</span></button>
+        ${k > 0 ? `<button class="ts-button" data-act="open">${t('Ler o capítulo', 'Read the chapter')}</button>` : ''}
       </div>
       <ol class="chat ${p.lines[0].img ? 'scenes' : ''}" lang="es">${lines}</ol>
       <section class="words" aria-label="Palavras do diálogo" data-depth="${(d + .03).toFixed(3)}">
-        <div><h3>Palavras que ficam</h3><p class="side">Toque nas palavras sublinhadas no texto para ver o significado ali mesmo.</p></div>
+        <div><h3>${t('Palavras que ficam', 'Words that stay')}</h3><p class="side">${t('Toque nas palavras sublinhadas no texto para ver o significado ali mesmo.', 'Tap the underlined words in the text to see the meaning right there.')}</p></div>
         <ul class="wlist">${words}</ul>
       </section>
       <section class="quiz" aria-label="Exercício" data-depth="${(d + .08).toFixed(3)}">
-        <div><h3>Sua vez</h3><p class="side">${esc(p.quizIntro || 'Ela fala, você responde. Escolha a fala que continua a conversa.')}</p></div>
+        <div><h3>${t('Sua vez', 'Your turn')}</h3><p class="side">${t(p.quizIntro || 'Alguém fala, você responde. Escolha a fala que continua a conversa.', p.quizIntroEn || 'Someone speaks, you answer. Pick the line that keeps the conversation going.')}</p></div>
         <div class="qcard" data-quiz></div>
       </section>
     </div>
@@ -419,8 +518,8 @@ main.innerHTML = posts.map(renderPost).join('');
 
 /* a história até aqui: capítulos em ordem de leitura */
 $('#chapters').innerHTML = [...posts].sort((a, b) => a.n - b.n).map(p => `
-  <li class="chapter"><span class="n">${p.n}</span><div><h3 lang="es">${esc(p.title)}</h3><p>${esc(p.hook || '')}</p></div><button class="ts-button" data-read="${p.n}">Ler o capítulo</button></li>`).join('')
-  + `<li class="chapter soon"><span class="n">${posts.length + 1}</span><div><h3>Santa Marta</h3><p>A próxima parada, com aulas de salsa.</p></div></li>`;
+  <li class="chapter"><span class="n">${p.n}</span><div><h3 lang="es">${esc(p.title)}</h3><p>${t(p.hook || '', p.hookEn)}</p></div><button class="ts-button" data-read="${p.n}">${t('Ler o capítulo', 'Read the chapter')}</button></li>`).join('')
+  + `<li class="chapter soon"><span class="n">${posts.length + 1}</span><div><h3>${t('Salsa', 'Salsa')}</h3><p>${t('O próximo capítulo, ainda em Santa Marta.', 'The next chapter, still in Santa Marta.')}</p></div></li>`;
 $('#chapters').addEventListener('click', e => {
   const b = e.target.closest('[data-read]'); if (!b) return;
   const post = $('#d' + b.dataset.read); if (!post) return;
@@ -450,11 +549,11 @@ function stopAll(){
   if (!synth) return;
   playing = null; synth.cancel();
   document.querySelectorAll('.line.speaking').forEach(l => l.classList.remove('speaking'));
-  document.querySelectorAll('[data-act=listen][aria-pressed=true]').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.querySelector('span').textContent = 'Ouvir o capítulo'; });
+  document.querySelectorAll('[data-act=listen][aria-pressed=true]').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.querySelector('span').innerHTML = t('Ouvir o capítulo', 'Listen to the chapter'); });
 }
 function playAll(post, btn){
   const lines = [...post.querySelectorAll('.chat .line')], token = {};
-  playing = token; btn.setAttribute('aria-pressed', 'true'); btn.querySelector('span').textContent = 'Parar';
+  playing = token; btn.setAttribute('aria-pressed', 'true'); btn.querySelector('span').innerHTML = t('Parar', 'Stop');
   const next = i => {
     if (playing !== token) return;
     if (i >= lines.length){ stopAll(); return; }
@@ -472,14 +571,14 @@ async function share(p, btn){
   const url = SITE + '#d' + p.n, label = btn.querySelector('span');
   try { if (navigator.share){ await navigator.share({title: `${p.title} · Balajourney`, text: p.hook || '', url}); return; } }
   catch (e){ if (e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(url); label.textContent = 'Link copiado'; }
+  try { await navigator.clipboard.writeText(url); label.innerHTML = t('Link copiado', 'Link copied'); }
   catch { label.textContent = url; }
-  setTimeout(() => { label.textContent = 'Compartilhar'; }, 2600);
+  setTimeout(() => { label.innerHTML = t('Compartilhar', 'Share'); }, 2600);
 }
 /* abre o capítulo e vai direto até ele; confere de novo depois que as imagens carregam */
 function goTo(post){
   if (post.classList.contains('closed')) post.querySelector('[data-act=open]')?.click();
-  const jump = () => scrollTo({top: post.getBoundingClientRect().top + scrollY, behavior: 'instant'});
+  const jump = () => scrollTo({top: post.getBoundingClientRect().top + scrollY + (post.classList.contains('night') ? innerHeight * .38 : 0), behavior: 'instant'});
   jump(); requestAnimationFrame(jump);
   const y = scrollY; setTimeout(() => { if (Math.abs(scrollY - y) < 40) jump(); }, 350);
 }
@@ -496,6 +595,12 @@ main.addEventListener('click', e => {
   const post = b.closest('.post');
   if (b.dataset.act === 'say'){ const li = b.closest('.line'); stopAll(); speakLine(post, li); return; }
   if (b.dataset.act === 'listen'){ if (b.getAttribute('aria-pressed') === 'true'){ stopAll(); return; } stopAll(); playAll(post, b); return; }
+  if (b.dataset.act === 'sound'){
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    main.querySelectorAll('.snd').forEach(o => { const y = o === b && on, v = o.parentElement.querySelector('video'); v.muted = !y; o.setAttribute('aria-pressed', y); o.querySelector('span').innerHTML = y ? t('Desligar o som', 'Sound off') : t('Ligar o som', 'Sound on'); });
+    if (on){ stopAll(); const v = b.parentElement.querySelector('video'); v.currentTime = 0; v.play().catch(() => {}); }
+    return;
+  }
   if (b.dataset.act === 'share'){ share(posts[+post.dataset.k], b); return; }
   if (b.dataset.act === 'pt'){
     const on = b.getAttribute('aria-pressed') !== 'true';
@@ -510,8 +615,8 @@ main.addEventListener('click', e => {
     if (old) old.remove();
     if (!was){
       const w = posts[+post.dataset.k].words[+b.dataset.w];
-      const pop = document.createElement('p'); pop.className = 'pop'; pop.lang = 'pt-BR';
-      pop.innerHTML = `<b>${esc(w.pt)}</b> · ${esc(w.note)}`;
+      const pop = document.createElement('p'); pop.className = 'pop';
+      pop.innerHTML = `<b>${t(w.pt, w.en)}</b> · ${t(w.note, w.noteEn)}`;
       bubble.append(pop); b.setAttribute('aria-expanded','true');
     }
   }
@@ -526,14 +631,14 @@ document.querySelectorAll('[data-quiz]').forEach(card => {
   let r = 0, score = 0;
   function draw(){
     if (r >= rounds.length){
-      card.innerHTML = `<p class="qwho">Resultado</p><p class="qline">${score} de ${rounds.length} respostas certas.</p><button class="ts-button" data-q="again">Tentar de novo</button>`;
+      card.innerHTML = `<p class="qwho">${t('Resultado', 'Result')}</p><p class="qline">${t(`${score} de ${rounds.length} respostas certas.`, `${score} out of ${rounds.length} right.`)}</p><button class="ts-button" data-q="again">${t('Tentar de novo', 'Try again')}</button>`;
       return;
     }
     const q = p.quiz && rounds[r], [ask, ans] = q ? [{es: q.ask}, {es: q.ok}] : rounds[r];
     const opts = q ? [ans, ...q.no.map(es => ({es}))].sort(() => rand() - .5) : [ans, ...mine.filter(m => m !== ans).sort(() => rand() - .5).slice(0, 2)].sort(() => rand() - .5);
     card.innerHTML = `
-      <p class="qwho">${q ? 'Situação' : esc(ask.who) + ' diz'} · ${r+1} de ${rounds.length}</p>
-      <p class="qline" lang="${q ? 'pt-BR' : 'es'}">${esc(ask.es)}</p>
+      <p class="qwho">${q ? t(`Situação · ${r+1} de ${rounds.length}`, `Situation · ${r+1} of ${rounds.length}`) : t(`${ask.who} diz · ${r+1} de ${rounds.length}`, `${ask.who} says · ${r+1} of ${rounds.length}`)}</p>
+      <p class="qline" ${q ? '' : 'lang="es"'}>${q ? t(q.ask, q.askEn) : esc(ask.es)}</p>
       <div class="opts">${opts.map(o => `<button class="opt" lang="es" data-ok="${o === ans}">${esc(o.es)}</button>`).join('')}</div>
       <div class="qfoot"><p class="qfb" aria-live="polite"></p></div>`;
   }
@@ -546,10 +651,10 @@ document.querySelectorAll('[data-quiz]').forEach(card => {
     if (ok) score++;
     card.querySelectorAll('.opt').forEach(o => { if (o.dataset.ok === 'true') o.classList.add('right'); });
     if (!ok) b.classList.add('wrong');
-    card.querySelector('.qfb').textContent = ok ? '¡Muy bien! Era essa.' : 'Quase. A fala certa está destacada.';
-    if (p.quiz){ const w = document.createElement('p'); w.className = 'why'; w.textContent = rounds[r].why; card.querySelector('.qfoot').prepend(w); }
+    card.querySelector('.qfb').innerHTML = ok ? t('¡Muy bien! Era essa.', '¡Muy bien! That was it.') : t('Quase. A fala certa está destacada.', 'Almost. The right line is highlighted.');
+    if (p.quiz){ const w = document.createElement('p'); w.className = 'why'; w.innerHTML = t(rounds[r].why, rounds[r].whyEn); card.querySelector('.qfoot').prepend(w); }
     const nx = document.createElement('button'); nx.className = 'ts-button'; nx.dataset.q = 'next';
-    nx.textContent = r + 1 < rounds.length ? (p.quiz ? 'Próxima situação' : 'Próxima fala') : 'Ver resultado';
+    nx.innerHTML = r + 1 < rounds.length ? (p.quiz ? t('Próxima situação', 'Next one') : t('Próxima fala', 'Next line')) : t('Ver resultado', 'See result');
     card.querySelector('.qfoot').append(nx); nx.focus();
   });
   draw();
@@ -564,7 +669,7 @@ reveal(document);
 
 /* vídeos curtos: tocam sem som só enquanto aparecem na tela */
 const vio = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting}) => {
-  if (isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause();
+  if (isIntersecting) v.play().catch(() => { v.controls = true; }); else { v.pause(); if (!v.muted) v.parentElement.querySelector('.snd')?.click(); }
 }), {threshold: .35});
 document.querySelectorAll('[data-loop]').forEach(v => { if (reduce) v.controls = true; else vio.observe(v); });
 
@@ -621,7 +726,9 @@ document.querySelectorAll('[data-flip]').forEach(card => {
     card.setAttribute('aria-pressed', on); setCap(on);
   });
 });
-if (!canHover) $('#bottleBox').addEventListener('click', () => $('#bottleBox').classList.toggle('show'));
+const freeShip = () => { const on = $('#bottleBox').classList.toggle('show'); $('#bottleBtn').setAttribute('aria-pressed', on); $('#bottleBtn').innerHTML = on ? t('Voltar para a garrafa', 'Back to the bottle') : t('Soltar o barco', 'Set the boat free'); };
+$('#bottleBtn').addEventListener('click', freeShip);
+if (!canHover) $('#bottleBox').addEventListener('click', freeShip);
 document.querySelectorAll('.tilt-on-hover').forEach(fig => {
   const f = fig.querySelector('img') || fig;
   if (!canHover || reduce) return;
@@ -675,11 +782,11 @@ function onScroll(){
   root.style.setProperty('--sea', colorAt(d));
   root.style.setProperty('--rays', Math.max(0, .55 - d * .7).toFixed(3));
   meters.textContent = toM(d);
-  zone.textContent = d < .2 ? 'superfície' : d < .35 ? 'águas rasas' : d < .7 ? 'meia-água' : 'fundo';
+  const z = d < .2 ? ['superfície', 'surface'] : d < .35 ? ['águas rasas', 'shallow water'] : d < .7 ? ['meia-água', 'mid-water'] : ['fundo', 'the deep'];
+  if (zone.dataset.z !== z[0]){ zone.dataset.z = z[0]; zone.innerHTML = t(...z); }
   gauge.classList.toggle('on', scrollY > innerHeight * .35);
   const s = Math.min(scrollY / innerHeight, 1.2);
-  bottle.style.transform = `translateY(${s * 38}vh) rotate(${s * 24}deg) scale(${1 - s * .25})`;
-  bottle.style.opacity = Math.max(0, 1 - Math.max(0, s - .55) * 2.4);
+  if (!reduce) bottle.style.transform = `translateY(${s * 8}vh)`;
   turns.forEach(u => u());
 }
 addEventListener('scroll', onScroll, {passive: true});
@@ -709,6 +816,30 @@ function tick(){
   requestAnimationFrame(tick);
 }
 if (!reduce) requestAnimationFrame(tick);
+
+/* plâncton: no capítulo de noite, a água brilha onde o dedo ou o ponteiro passa */
+const night = document.querySelector('.night'), gl = $('#glow');
+if (night && !reduce){
+  const g = gl.getContext('2d'), k = Math.min(devicePixelRatio || 1, 2);
+  let sparks = [], live = false, run = false;
+  const fit = () => { gl.width = innerWidth * k; gl.height = innerHeight * k; }; fit(); addEventListener('resize', fit);
+  const dot = document.createElement('canvas'); dot.width = dot.height = 64;
+  { const d = dot.getContext('2d'), a = d.createRadialGradient(32,32,0,32,32,32); a.addColorStop(0,'rgba(225,255,250,1)'); a.addColorStop(.18,'rgba(110,245,225,.85)'); a.addColorStop(1,'rgba(20,150,190,0)'); d.fillStyle = a; d.fillRect(0,0,64,64); }
+  const inside = y => { const r = night.getBoundingClientRect(), m = innerHeight * .3; return y > r.top + m && y < r.bottom - m; };
+  const add = (x, y, n, spread) => { for (let i = 0; i < n && sparks.length < 260; i++){ const a = Math.random() * 6.28, v = Math.random() * spread; sparks.push({x: x + Math.cos(a) * v * 6, y: y + Math.sin(a) * v * 6, vx: Math.cos(a) * v * .25, vy: Math.sin(a) * v * .25 - .12, s: 4 + Math.random() * 12, l: 1, d: .008 + Math.random() * .014}); } };
+  const loop = () => {
+    g.clearRect(0, 0, gl.width, gl.height);
+    if (live && sparks.length < 46 && Math.random() < .28){ const y = Math.random() * innerHeight; if (inside(y)) { add(Math.random() * innerWidth, y, 1, 0); sparks.at(-1).s *= .7; } }
+    sparks = sparks.filter(p => { p.x += p.vx; p.y += p.vy; p.l -= p.d; if (p.l <= 0) return false; const s = p.s * k; g.globalAlpha = Math.sin(p.l * 3.14); g.drawImage(dot, p.x * k - s / 2, p.y * k - s / 2, s, s); return true; });
+    if (live || sparks.length) requestAnimationFrame(loop); else run = false;
+  };
+  const start = () => { if (!run){ run = true; requestAnimationFrame(loop); } };
+  new IntersectionObserver(es => { live = es[0].isIntersecting; if (live) start(); }).observe(night);
+  const touch = (e, n, sp) => { if (inside(e.clientY)){ add(e.clientX, e.clientY, n, sp); start(); } };
+  addEventListener('pointermove', e => touch(e, 3, 2.4), {passive: true});
+  addEventListener('pointerdown', e => touch(e, 26, 7), {passive: true});
+  addEventListener('touchmove', e => touch(e.touches[0], 4, 3), {passive: true});
+}
 }
 </script>
 <script>
