@@ -1,5 +1,180 @@
 [
  {
+  "n": 6,
+  "title": "Fin de año",
+  "place": "Palomino",
+  "date": "2026-12-31",
+  "me": "Yo",
+  "tag": "registro real",
+  "tagEn": "real footage",
+  "hook": "Mar, piscina e fogo: o último dia de 2026 em três tempos.",
+  "hookEn": "Sea, pool and fire: the last day of 2026 in three beats.",
+  "quizIntro": "Cinco situações de uma virada de ano. Escolha o que dizer em espanhol.",
+  "quizIntroEn": "Five moments from New Year's Eve. Pick what to say in Spanish.",
+  "lines": [
+   {
+    "who": "Yo",
+    "es": "El último día del año, un masaje frente al mar. Las olas ponen la música.",
+    "pt": "No último dia do ano, uma massagem de frente para o mar. As ondas fazem a música.",
+    "en": "On the last day of the year, a massage facing the sea. The waves provide the music.",
+    "img": "balajourney/cap6/masaje.webp",
+    "alt": "Uma massagem nas costas num quiosque de madeira, com o mar verde e a praia ao fundo",
+    "w": 720,
+    "h": 1280,
+    "video": "balajourney/cap6/masaje.mp4",
+    "trio": true,
+    "mute": true
+   },
+   {
+    "who": "Yo",
+    "es": "Por la tarde, la piscina está vacía. Techos de palma, flores y cero afán.",
+    "pt": "À tarde, a piscina está vazia. Telhados de palha, flores e zero pressa.",
+    "en": "In the afternoon, the pool is empty. Thatched roofs, flowers and no rush at all.",
+    "img": "balajourney/cap6/piscina.webp",
+    "alt": "Piscina vazia vista de baixo de um pergolado de madeira, com jardim e telhado de palha ao fundo",
+    "w": 720,
+    "h": 1280,
+    "video": "balajourney/cap6/piscina.mp4",
+    "trio": true,
+    "mute": true
+   },
+   {
+    "who": "Yo",
+    "es": "De madrugada, un hombre escupe fuego entre tambores y humo de colores. ¡Feliz año!",
+    "pt": "De madrugada, um homem cospe fogo entre tambores e fumaça colorida. Feliz ano!",
+    "en": "In the early hours, a man breathes fire among drums and colored smoke. Happy New Year!",
+    "img": "balajourney/cap6/fuego.webp",
+    "alt": "À noite, um artista cospe uma labareda enorme diante do público, sob o letreiro do Praba Hostel",
+    "w": 720,
+    "h": 1280,
+    "video": "balajourney/cap6/fuego.mp4",
+    "trio": true
+   }
+  ],
+  "words": [
+   {
+    "t": "frente al mar",
+    "pt": "de frente para o mar",
+    "note": "Serve para pedir quarto ou mesa: ¿Tienen algo frente al mar?",
+    "en": "facing the sea",
+    "noteEn": "Handy for a room or a table: ¿Tienen algo frente al mar?"
+   },
+   {
+    "t": "olas",
+    "pt": "ondas",
+    "note": "Onda existe, mas é vibe: ¡qué buena onda!",
+    "en": "waves",
+    "noteEn": "Onda exists too, but it means vibe: ¡qué buena onda!"
+   },
+   {
+    "t": "Por la tarde",
+    "pt": "à tarde",
+    "note": "Em português é à tarde; em espanhol, por la tarde.",
+    "en": "in the afternoon",
+    "noteEn": "Same pattern: por la mañana, por la noche."
+   },
+   {
+    "t": "Techos de palma",
+    "pt": "telhados de palha",
+    "note": "Techo é teto e também telhado.",
+    "en": "thatched roofs",
+    "noteEn": "Techo is both ceiling and roof."
+   },
+   {
+    "t": "cero afán",
+    "pt": "zero pressa",
+    "note": "Afán, na Colômbia, é pressa. Tengo afán: estou com pressa.",
+    "en": "no rush at all",
+    "noteEn": "In Colombia, afán is hurry. Tengo afán: I'm in a hurry."
+   },
+   {
+    "t": "De madrugada",
+    "pt": "de madrugada",
+    "note": "Igual ao português. Madrugar é acordar bem cedo.",
+    "en": "in the early hours",
+    "noteEn": "Madrugar means to get up very early."
+   },
+   {
+    "t": "escupe fuego",
+    "pt": "cospe fogo",
+    "note": "Escupir é cuspir. O artista é um escupefuegos.",
+    "en": "breathes fire",
+    "noteEn": "Escupir is to spit. The performer is an escupefuegos."
+   },
+   {
+    "t": "humo",
+    "pt": "fumaça",
+    "note": "O h não se pronuncia: umo.",
+    "en": "smoke",
+    "noteEn": "The h is silent: umo."
+   },
+   {
+    "t": "¡Feliz año!",
+    "pt": "feliz ano novo!",
+    "note": "Na Colômbia se diz assim, curto, e vale por vários dias de janeiro.",
+    "en": "happy New Year!",
+    "noteEn": "In Colombia people keep it short, and say it well into January."
+   }
+  ],
+  "quiz": [
+   {
+    "ask": "Você encontra um conhecido no dia 1º de janeiro.",
+    "askEn": "You run into someone you know on January 1.",
+    "ok": "¡Feliz año! ¿Cómo la pasaste?",
+    "no": [
+     "¡Feliz año! ¿Cómo lo pisaste?",
+     "¡Feliz ano! ¿Cómo te pasas?"
+    ],
+    "why": "Pasarla bien é divertir-se. E atenção ao ñ: ano, sem til, é outra coisa.",
+    "whyEn": "Pasarla bien is to have a good time. And mind the ñ: ano, without it, is something else."
+   },
+   {
+    "ask": "Você quer saber quanto dura a massagem.",
+    "askEn": "You want to know how long the massage is.",
+    "ok": "¿Cuánto dura el masaje?",
+    "no": [
+     "¿Cuánto duro el masaje?",
+     "¿Cuándo dura el mensaje?"
+    ],
+    "why": "Masaje é massagem. Mensaje é mensagem.",
+    "whyEn": "Masaje is a massage. Mensaje is a message."
+   },
+   {
+    "ask": "Você quer uma mesa com vista para o mar.",
+    "askEn": "You want a table facing the sea.",
+    "ok": "¿Tienen una mesa frente al mar?",
+    "no": [
+     "¿Tienen una mesa dentro del mar?",
+     "¿Tienen un mar en la mesa?"
+    ],
+    "why": "Frente a é de frente para.",
+    "whyEn": "Frente a means facing."
+   },
+   {
+    "ask": "Perguntam se você está com pressa. Não está.",
+    "askEn": "They ask if you are in a hurry. You are not.",
+    "ok": "No, tranquilo, no tengo afán.",
+    "no": [
+     "No, tranquilo, no tengo fuego.",
+     "No, tranquilo, no soy afán."
+    ],
+    "why": "Tener afán é estar com pressa, bem colombiano.",
+    "whyEn": "Tener afán is to be in a hurry, very Colombian."
+   },
+   {
+    "ask": "Você quer saber a que horas começa o show de fogo.",
+    "askEn": "You want to know when the fire show starts.",
+    "ok": "¿A qué hora empieza el show de fuego?",
+    "no": [
+     "¿Qué hora es el fuego de show?",
+     "¿A qué hora apaga el humo?"
+    ],
+    "why": "¿A qué hora empieza...? serve para aula, festa e filme.",
+    "whyEn": "¿A qué hora empieza...? works for classes, parties and films."
+   }
+  ]
+ },
+ {
   "n": 5,
   "title": "Echando pereza",
   "place": "Santa Marta",

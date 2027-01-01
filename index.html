@@ -457,7 +457,7 @@ function markTerms(text, words, used){
 function renderPost(p, k){
   const used = new Set(), d = postDepth(k);
   const clip = l => `<video data-loop muted loop playsinline preload="none" poster="${esc(l.img)}" src="${esc(l.video)}" width="720" height="1280" aria-label="${esc(l.alt)}"></video>
-        <button class="snd" data-act="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg><span>${t('Ligar o som', 'Sound on')}</span></button>`;
+        ${l.mute ? '' : `<button class="snd" data-act="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg><span>${t('Ligar o som', 'Sound on')}</span></button>`}`;
   const scene = l => `
     <li class="line scene ${l.cover ? 'cover' : ''}">
       <div class="shot">${l.video
@@ -519,7 +519,7 @@ main.innerHTML = posts.map(renderPost).join('');
 /* a história até aqui: capítulos em ordem de leitura */
 $('#chapters').innerHTML = [...posts].sort((a, b) => a.n - b.n).map(p => `
   <li class="chapter"><span class="n">${p.n}</span><div><h3 lang="es">${esc(p.title)}</h3><p>${t(p.hook || '', p.hookEn)}</p></div><button class="ts-button" data-read="${p.n}">${t('Ler o capítulo', 'Read the chapter')}</button></li>`).join('')
-  + `<li class="chapter soon"><span class="n">${posts.length + 1}</span><div><h3>${t('Salsa', 'Salsa')}</h3><p>${t('O próximo capítulo, ainda em Santa Marta.', 'The next chapter, still in Santa Marta.')}</p></div></li>`;
+  + `<li class="chapter soon"><span class="n">${posts.length + 1}</span><div><h3>${t('Salsa', 'Salsa')}</h3><p>${t('O próximo capítulo, ainda no Caribe.', 'The next chapter, still in the Caribbean.')}</p></div></li>`;
 $('#chapters').addEventListener('click', e => {
   const b = e.target.closest('[data-read]'); if (!b) return;
   const post = $('#d' + b.dataset.read); if (!post) return;
