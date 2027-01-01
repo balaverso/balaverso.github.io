@@ -384,6 +384,18 @@
   "lines": [
    {
     "who": "Yo",
+    "es": "La mañana empieza así: los pies en el agua y un vaso bien frío.",
+    "pt": "A manhã começa assim: os pés na água e um copo bem gelado.",
+    "en": "The morning starts like this: feet in the water and an ice-cold glass.",
+    "img": "balajourney/cap4/manana.webp",
+    "alt": "O autor sentado na beira de uma piscina, de camiseta branca, tomando uma bebida gelada",
+    "w": 720,
+    "h": 1280,
+    "video": "balajourney/cap4/manana.mp4",
+    "mute": true
+   },
+   {
+    "who": "Yo",
     "es": "Otra vez los paraguas, ahora a plena luz. El sol pasa por la tela y pinta la calle.",
     "pt": "Os guarda-chuvas de novo, agora em plena luz. O sol passa pelo tecido e pinta a rua.",
     "en": "The umbrellas again, now in full daylight. The sun comes through the fabric and paints the street.",
@@ -441,10 +453,22 @@
     "es": "Y una terraza entre tejados de barro, con algo frío para aguantar el calor.",
     "pt": "E um terraço entre telhados de barro, com algo gelado para aguentar o calor.",
     "en": "And a terrace among clay roofs, with something cold to beat the heat.",
-    "img": "balajourney/cap4/terraza.webp",
-    "alt": "O autor num terraço, com um drinque gelado na mesa e telhados de barro atrás",
+    "img": "balajourney/cap4/terraza-vista.webp",
+    "alt": "O autor sorri num terraço, com telhados de barro, palmeiras e céu azul atrás",
     "w": 1100,
-    "h": 1467
+    "h": 1467,
+    "swap": true
+   },
+   {
+    "who": "Yo",
+    "es": "Detrás de mí, la bandera de Cartagena: roja, amarilla y verde, con una estrella blanca.",
+    "pt": "Atrás de mim, a bandeira de Cartagena: vermelha, amarela e verde, com uma estrela branca.",
+    "en": "Behind me, the flag of Cartagena: red, yellow and green, with a white star.",
+    "img": "balajourney/cap4/terraza.webp",
+    "alt": "O autor no terraço, com um drinque na mesa e a bandeira de Cartagena atrás",
+    "w": 1100,
+    "h": 1467,
+    "swap": true
    }
   ],
   "words": [

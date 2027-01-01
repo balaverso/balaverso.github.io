@@ -2,7 +2,7 @@
 
 Página inicial: **Monitor de Mercado**, um painel educacional sobre o mercado financeiro brasileiro.
 
-- `index.html`: Balajourney, o blog de diálogos em espanhol (página inicial). Os capítulos ficam em `capitulos.json`.
+- `index.html`: Balajourney, o blog de diálogos em espanhol (página inicial). Os capítulos ficam em `capitulos.json`. Depois de mudar os capítulos, rode `python3 scripts/previas.py` para atualizar `c/<n>/`, a prévia de cada link compartilhado.
 - `rumo-financeiro.html`: o painel (só leitura de `dados/mercado.json`, sem chaves nem APIs no navegador).
 - `projecao.html`: projeção da inflação (Focus) e simulador de rendimento real.
 - `manifest.webmanifest` e `sw.js`: permitem instalar o site no celular (funciona sem conexão com a última versão guardada).
