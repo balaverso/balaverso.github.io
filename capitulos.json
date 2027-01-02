@@ -1,6 +1,6 @@
 [
  {
-  "n": 7,
+  "n": 8,
   "title": "Feliz año",
   "place": "Palomino",
   "date": "2027-01-01",
@@ -31,11 +31,11 @@
     "es": "De madrugada, un hombre escupe fuego entre tambores y humo de colores. ¡Feliz año!",
     "pt": "De madrugada, um homem cospe fogo entre tambores e fumaça colorida. Feliz ano!",
     "en": "In the early hours, a man breathes fire among drums and colored smoke. Happy New Year!",
-    "img": "balajourney/cap7/fuego.webp",
+    "img": "balajourney/cap8/fuego.webp",
     "alt": "À noite, um artista cospe uma labareda enorme diante do público, sob o letreiro do Praba Hostel",
     "w": 720,
     "h": 1280,
-    "video": "balajourney/cap7/fuego.mp4"
+    "video": "balajourney/cap8/fuego.mp4"
    },
    {
     "who": "Yo",
@@ -145,7 +145,7 @@
   "night": true
  },
  {
-  "n": 6,
+  "n": 7,
   "title": "El último día",
   "place": "Palomino",
   "date": "2026-12-31",
@@ -162,11 +162,11 @@
     "es": "31 de diciembre. Antes de la fiesta, un masaje frente al mar. Las olas ponen la música.",
     "pt": "31 de dezembro. Antes da festa, uma massagem de frente para o mar. As ondas fazem a música.",
     "en": "December 31. Before the party, a massage facing the sea. The waves provide the music.",
-    "img": "balajourney/cap6/masaje.webp",
+    "img": "balajourney/cap7/masaje.webp",
     "alt": "Uma massagem nas costas num quiosque de madeira, com o mar verde e a praia ao fundo",
     "w": 720,
     "h": 1280,
-    "video": "balajourney/cap6/masaje.mp4",
+    "video": "balajourney/cap7/masaje.mp4",
     "mute": true
    },
    {
@@ -174,11 +174,11 @@
     "es": "Por la tarde, la piscina está vacía. Techos de palma, flores y cero afán: guardo energía para la noche.",
     "pt": "À tarde, a piscina está vazia. Telhados de palha, flores e zero pressa: guardo energia para a noite.",
     "en": "In the afternoon, the pool is empty. Thatched roofs, flowers and no rush at all: I'm saving energy for the night.",
-    "img": "balajourney/cap6/piscina.webp",
+    "img": "balajourney/cap7/piscina.webp",
     "alt": "Piscina vazia vista de baixo de um pergolado de madeira, com jardim e telhado de palha ao fundo",
     "w": 720,
     "h": 1280,
-    "video": "balajourney/cap6/piscina.mp4",
+    "video": "balajourney/cap7/piscina.mp4",
     "mute": true
    }
   ],
@@ -274,7 +274,7 @@
   ]
  },
  {
-  "n": 5,
+  "n": 6,
   "title": "Echando pereza",
   "place": "Santa Marta",
   "date": "2026-12-29",
@@ -291,7 +291,7 @@
     "es": "En la sala, un cuadro: un gaitero con sombrero vueltiao y una guacamaya.",
     "pt": "Na sala, um quadro: um gaiteiro de sombrero vueltiao e uma arara.",
     "en": "In the living room, a painting: a gaita player in a sombrero vueltiao and a macaw.",
-    "img": "balajourney/cap5/gaitero.webp",
+    "img": "balajourney/cap6/gaitero.webp",
     "alt": "Sala com parede cor de mostarda e um quadro de um músico com chapéu típico e uma arara azul",
     "w": 1100,
     "h": 1467,
@@ -302,7 +302,7 @@
     "es": "Santa Marta me recibe con un sofá, una pared de ladrillo y los pies en alto.",
     "pt": "Santa Marta me recebe com um sofá, uma parede de tijolo e os pés para o alto.",
     "en": "Santa Marta welcomes me with a sofa, a brick wall and my feet up.",
-    "img": "balajourney/cap5/sala.webp",
+    "img": "balajourney/cap6/sala.webp",
     "alt": "Os pés do autor num sofá claro, diante de uma parede de tijolo com retratos antigos e um nicho azul",
     "w": 1100,
     "h": 1467,
@@ -313,7 +313,7 @@
     "es": "Afuera, una piscina larga y una casa amarilla al sol.",
     "pt": "Lá fora, uma piscina comprida e uma casa amarela ao sol.",
     "en": "Outside, a long pool and a yellow house in the sun.",
-    "img": "balajourney/cap5/piscina.webp",
+    "img": "balajourney/cap6/piscina.webp",
     "alt": "Piscina comprida de azulejos azuis diante de um prédio amarelo com escada preta",
     "w": 1100,
     "h": 1467,
@@ -324,7 +324,7 @@
     "es": "Y otro pulpo. El de Cartagena tenía los ojos rojos; este vive en una fachada.",
     "pt": "E outro polvo. O de Cartagena tinha os olhos vermelhos; este mora numa fachada.",
     "en": "And another octopus. The one in Cartagena had red eyes; this one lives on a façade.",
-    "img": "balajourney/cap5/pulpo.webp",
+    "img": "balajourney/cap6/pulpo.webp",
     "alt": "Tentáculos de um polvo pintados na fachada verde-água do restaurante",
     "w": 690,
     "h": 915
@@ -440,7 +440,7 @@
   ]
  },
  {
-  "n": 4,
+  "n": 5,
   "title": "A plena luz",
   "place": "Cartagena",
   "date": "2026-12-27",
@@ -457,11 +457,11 @@
     "es": "La mañana empieza así: los pies en el agua y un vaso bien frío.",
     "pt": "A manhã começa assim: os pés na água e um copo bem gelado.",
     "en": "The morning starts like this: feet in the water and an ice-cold glass.",
-    "img": "balajourney/cap4/manana.webp",
+    "img": "balajourney/cap5/manana.webp",
     "alt": "O autor sentado na beira de uma piscina, de camiseta branca, tomando uma bebida gelada",
     "w": 720,
     "h": 1280,
-    "video": "balajourney/cap4/manana.mp4",
+    "video": "balajourney/cap5/manana.mp4",
     "mute": true,
     "once": true
    },
@@ -470,7 +470,7 @@
     "es": "Otra vez los paraguas, ahora a plena luz. El sol pasa por la tela y pinta la calle.",
     "pt": "Os guarda-chuvas de novo, agora em plena luz. O sol passa pelo tecido e pinta a rua.",
     "en": "The umbrellas again, now in full daylight. The sun comes through the fabric and paints the street.",
-    "img": "balajourney/cap4/paraguas.webp",
+    "img": "balajourney/cap5/paraguas.webp",
     "alt": "Guarda-chuvas coloridos e uma bandeira da Colômbia pendurados sobre uma rua estreita",
     "w": 850,
     "h": 1133,
@@ -481,7 +481,7 @@
     "es": "Las Bóvedas: un arco amarillo tras otro, pegados a la muralla. Al fondo, el mar.",
     "pt": "Las Bóvedas: um arco amarelo atrás do outro, colados à muralha. Ao fundo, o mar.",
     "en": "Las Bóvedas: one yellow arch after another, built into the city wall. Behind them, the sea.",
-    "img": "balajourney/cap4/bovedas.webp",
+    "img": "balajourney/cap5/bovedas.webp",
     "alt": "Vista do alto de uma longa fileira de arcos amarelos ao lado da muralha, com o mar ao fundo",
     "w": 1100,
     "h": 1467,
@@ -492,7 +492,7 @@
     "es": "Abajo, a la sombra, venden artesanías, mochilas y vestidos de colores.",
     "pt": "Embaixo, à sombra, vendem artesanato, bolsas e vestidos coloridos.",
     "en": "Down below, in the shade, they sell crafts, woven bags and colorful dresses.",
-    "img": "balajourney/cap4/arcos.webp",
+    "img": "balajourney/cap5/arcos.webp",
     "alt": "Corredor de arcos amarelos com lojas de artesanato; uma mulher de costas usa vestido amarelo, azul e vermelho",
     "w": 1100,
     "h": 1467,
@@ -503,11 +503,11 @@
     "es": "En la Plaza de San Diego pasan los coches de caballos. La plaza parece una película.",
     "pt": "Na Plaza de San Diego passam as charretes. A praça parece um filme.",
     "en": "In Plaza de San Diego, horse-drawn carriages go by. The square looks like a film.",
-    "img": "balajourney/cap4/coches.webp",
+    "img": "balajourney/cap5/coches.webp",
     "alt": "A câmera percorre a praça, com charretes paradas junto ao convento",
     "w": 720,
     "h": 1280,
-    "video": "balajourney/cap4/coches.mp4"
+    "video": "balajourney/cap5/coches.mp4"
    }
   ],
   "words": [
@@ -634,7 +634,7 @@
   ]
  },
  {
-  "n": 3,
+  "n": 4,
   "title": "Hay ambiente",
   "place": "Cartagena",
   "date": "2026-12-26",
@@ -646,8 +646,8 @@
     "trio": true,
     "es": "En el bar hay ambiente: cuadros por todas partes, sofás de cuero y tragos con humo. Al rato ya estoy amañado.",
     "pt": "No bar tem clima: quadros por todo lado, sofás de couro e drinques com fumaça. Pouco depois já me sinto em casa.",
-    "video": "balajourney/cap2/quadros.mp4",
-    "img": "balajourney/cap2/quadros.webp",
+    "video": "balajourney/cap4/quadros.mp4",
+    "img": "balajourney/cap4/quadros.webp",
     "alt": "A câmera percorre a parede de um bar escuro, coberta de retratos pintados, sobre sofás de couro",
     "en": "The bar has a real vibe: paintings everywhere, leather sofas and smoking cocktails. Before long I feel right at home."
    },
@@ -656,8 +656,8 @@
     "trio": true,
     "es": "Alguien toma el micrófono y canta entre los cuadros. ¡Qué nota!",
     "pt": "Alguém pega o microfone e canta entre os quadros. Que demais!",
-    "video": "balajourney/cap2/canto.mp4",
-    "img": "balajourney/cap2/canto.webp",
+    "video": "balajourney/cap4/canto.mp4",
+    "img": "balajourney/cap4/canto.webp",
     "alt": "Uma pessoa canta ao microfone na penumbra, diante de quadros grandes",
     "en": "Someone picks up the microphone and sings among the paintings. So good!"
    },
@@ -666,8 +666,8 @@
     "trio": true,
     "es": "Y música en vivo: voz, guitarra, teclado y congas bajo las luces de Navidad.",
     "pt": "E música ao vivo: voz, violão, teclado e congas sob as luzes de Natal.",
-    "video": "balajourney/cap2/banda.mp4",
-    "img": "balajourney/cap2/banda.webp",
+    "video": "balajourney/cap4/banda.mp4",
+    "img": "balajourney/cap4/banda.webp",
     "alt": "Uma banda de quatro músicos de camisa clara toca num bar com luzes e flocos de neve de Natal",
     "en": "And live music: vocals, guitar, keyboard and congas under the Christmas lights."
    },
@@ -675,7 +675,7 @@
     "who": "Yo",
     "es": "El fin de la noche, en una calle de Cartagena. Arriba, paraguas de colores y bombillos. Abajo, la gente conversa sin afán.",
     "pt": "O fim da noite, numa rua de Cartagena. Em cima, guarda-chuvas coloridos e lâmpadas. Embaixo, as pessoas conversam sem pressa.",
-    "img": "balajourney/cap2/rua.webp",
+    "img": "balajourney/cap4/rua.webp",
     "alt": "O autor de costas numa rua de Cartagena à noite, sob guarda-chuvas coloridos e um varal de luzes",
     "w": 1325,
     "h": 1950,
@@ -686,7 +686,7 @@
     "who": "Yo",
     "es": "Y este soy yo, todavía con la pinta puesta: camisa y pantaloneta del mismo color.",
     "pt": "E este sou eu, ainda no estilo: camisa e bermuda da mesma cor.",
-    "img": "balajourney/cap2/eu.webp",
+    "img": "balajourney/cap4/eu.webp",
     "alt": "O autor de frente, no meio da mesma rua, de camisa e bermuda marrons listradas",
     "swap": true,
     "w": 1325,
@@ -840,6 +840,169 @@
   "tagEn": "real footage",
   "hookEn": "A bar full of paintings, live music and a street of umbrellas at the end of the night.",
   "quizIntroEn": "Six moments from a night out. Pick what to say in Spanish."
+ },
+ {
+  "n": 3,
+  "title": "La calle es una galería",
+  "place": "Getsemaní, Cartagena",
+  "date": "2026-12-25",
+  "me": "Yo",
+  "tag": "registro real",
+  "tagEn": "real footage",
+  "hook": "Natal em Getsemaní: quadros na calçada, um pintor e um mural.",
+  "hookEn": "Christmas Day in Getsemaní: paintings on the sidewalk, a painter and a mural.",
+  "quizIntro": "Cinco situações de um passeio pelo bairro. Escolha o que dizer em espanhol.",
+  "quizIntroEn": "Five moments from a walk around the neighborhood. Pick what to say in Spanish.",
+  "lines": [
+   {
+    "who": "Yo",
+    "es": "25 de diciembre. Camino por el barrio de Getsemaní y la calle es una galería.",
+    "pt": "25 de dezembro. Caminho pelo bairro de Getsemaní e a rua é uma galeria.",
+    "en": "December 25. I walk through the Getsemaní neighborhood and the street is a gallery.",
+    "img": "balajourney/cap3/galeria.webp",
+    "alt": "Quadros coloridos encostados numa parede laranja, com janelas de madeira e trepadeiras floridas",
+    "w": 1100,
+    "h": 1467,
+    "trio": true
+   },
+   {
+    "who": "Yo",
+    "es": "En la Calle de Lomba, un pintor da un paso atrás y mira su cuadro: un jinete entre montañas.",
+    "pt": "Na Calle de Lomba, um pintor dá um passo para trás e olha o seu quadro: um cavaleiro entre montanhas.",
+    "en": "On Calle de Lomba, a painter takes a step back and looks at his canvas: a rider among mountains.",
+    "img": "balajourney/cap3/pintor.webp",
+    "alt": "Um pintor de costas, com o pincel na mão, olha no cavalete o quadro de um homem a cavalo",
+    "w": 1100,
+    "h": 1467,
+    "trio": true
+   },
+   {
+    "who": "Yo",
+    "es": "Y en la pared, un mural con un corazón para Getsemaní.",
+    "pt": "E na parede, um mural com um coração para Getsemaní.",
+    "en": "And on the wall, a mural with a heart for Getsemaní.",
+    "img": "balajourney/cap3/mural.webp",
+    "alt": "Mural colorido de ArtesPalencia, com folhas, um coração e o começo da palavra Getsemaní, ao lado de retratos pintados",
+    "w": 1100,
+    "h": 1467,
+    "trio": true
+   },
+   {
+    "who": "Yo",
+    "es": "Un cuadro muestra una calle llena de paraguas. Todavía no sé que mañana voy a terminar la noche ahí.",
+    "pt": "Um quadro mostra uma rua cheia de guarda-chuvas. Ainda não sei que amanhã vou terminar a noite ali.",
+    "en": "One painting shows a street full of umbrellas. I don't know yet that tomorrow I'll end the night there.",
+    "tale": true
+   }
+  ],
+  "words": [
+   {
+    "t": "el barrio",
+    "pt": "o bairro",
+    "note": "Getsemaní é um bairro histórico de Cartagena.",
+    "en": "the neighborhood",
+    "noteEn": "Getsemaní is a historic neighborhood of Cartagena."
+   },
+   {
+    "t": "un pintor",
+    "pt": "um pintor",
+    "note": "Serve para o artista e para quem pinta paredes.",
+    "en": "a painter",
+    "noteEn": "Same word for the artist and for someone who paints walls."
+   },
+   {
+    "t": "da un paso atrás",
+    "pt": "dá um passo para trás",
+    "note": "Atrás vem direto, sem para.",
+    "en": "takes a step back",
+    "noteEn": "Literally, gives a step back."
+   },
+   {
+    "t": "cuadro",
+    "pt": "quadro",
+    "note": "Quadro de parede. O da sala de aula é tablero.",
+    "en": "painting",
+    "noteEn": "A classroom board is a tablero."
+   },
+   {
+    "t": "un jinete",
+    "pt": "um cavaleiro",
+    "note": "Quem monta a cavalo. Caballero é cavalheiro.",
+    "en": "a rider",
+    "noteEn": "Someone on horseback. Caballero is a gentleman."
+   },
+   {
+    "t": "la pared",
+    "pt": "a parede",
+    "note": "Muro é o de fora, que cerca.",
+    "en": "the wall",
+    "noteEn": "Muro is an outer, enclosing wall."
+   },
+   {
+    "t": "Todavía no sé",
+    "pt": "ainda não sei",
+    "note": "Todavía no é ainda não.",
+    "en": "I don't know yet",
+    "noteEn": "Todavía no means not yet."
+   }
+  ],
+  "quiz": [
+   {
+    "ask": "Você gostou de um quadro e quer saber o preço.",
+    "askEn": "You like a painting and want the price.",
+    "ok": "¿Cuánto vale este cuadro?",
+    "no": [
+     "¿Cuánto pesa este cuarto?",
+     "¿Cuándo vale este cuadro?"
+    ],
+    "why": "Cuánto pergunta o valor. Cuándo pergunta o dia.",
+    "whyEn": "Cuánto asks how much. Cuándo asks when."
+   },
+   {
+    "ask": "Você quer saber se foi ele quem pintou.",
+    "askEn": "You want to know if he painted it.",
+    "ok": "¿Lo pintó usted?",
+    "no": [
+     "¿Lo pinto usted?",
+     "¿Usted es pintado?"
+    ],
+    "why": "Pintó, com acento no fim, é passado.",
+    "whyEn": "Pintó, stressed at the end, is the past tense."
+   },
+   {
+    "ask": "Você quer fotografar e prefere pedir antes.",
+    "askEn": "You want to take a photo and would rather ask first.",
+    "ok": "¿Puedo tomar una foto?",
+    "no": [
+     "¿Puedo beber una foto?",
+     "¿Puedo ser una foto?"
+    ],
+    "why": "Foto se toma. Na Colômbia, evite tirar.",
+    "whyEn": "In Spanish you take a photo with tomar."
+   },
+   {
+    "ask": "Você quer saber o nome do bairro.",
+    "askEn": "You want to know the name of the neighborhood.",
+    "ok": "¿Cómo se llama este barrio?",
+    "no": [
+     "¿Cómo se llama este barro?",
+     "¿Quién llama a este barrio?"
+    ],
+    "why": "Barrio é bairro. Barro é barro mesmo.",
+    "whyEn": "Barrio is neighborhood. Barro is mud."
+   },
+   {
+    "ask": "O quadro é grande demais para a mala.",
+    "askEn": "The painting is too big for your suitcase.",
+    "ok": "¿Tiene uno más pequeño?",
+    "no": [
+     "¿Tiene uno más lejos?",
+     "¿Tiene una maleta más cuadro?"
+    ],
+    "why": "Más pequeño é menor.",
+    "whyEn": "Más pequeño means smaller."
+   }
+  ]
  },
  {
   "n": 2,
