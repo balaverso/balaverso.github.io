@@ -123,7 +123,9 @@ html:not([data-lang=en]) .lang [data-set=pt] b,html[data-lang=en] .lang [data-se
 .hero .action{margin-top:1.8em;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
 .hero .action span{font-size:15px;opacity:.75}
 .portrait{display:block;width:min(100%,64svh);height:auto;margin:0 auto;border-radius:28px;position:relative;z-index:3;will-change:transform}
-.me-intro{margin-top:1.6em;max-width:42ch}
+.me-intro{max-width:42ch}
+.me-intro .lead{font-size:clamp(30px,4vw,60px);line-height:1.14;font-weight:630;letter-spacing:-.025em;margin-top:0;text-wrap:balance}
+.me-intro .lead+p{margin-top:1em}
 .me-intro h2{font-size:clamp(22px,2vw,28px)}
 .me-intro p{margin-top:.4em;font-size:clamp(17px,1.5vw,20px)}
 .bottle-box{position:relative;height:min(72svh,640px);perspective:1100px;z-index:3}
@@ -163,7 +165,6 @@ html:not([data-lang=en]) .lang [data-set=pt] b,html[data-lang=en] .lang [data-se
         <path d="M16.5 3.5h7v10.2a12.3 12.3 0 1 1-7 0Z" fill="none" stroke="#0D2233" stroke-width="2"/>
         <rect x="15.6" y="1" width="8.8" height="3.6" rx="1.2" fill="#D9472F"/>
       </svg>
-      <span>balajhones</span>
     </a>
     <nav class="menu" aria-label="Seções">
       <a href="#capitulos"><x-pt>Capítulos</x-pt><x-en lang="en">Chapters</x-en></a>
@@ -175,10 +176,10 @@ html:not([data-lang=en]) .lang [data-set=pt] b,html[data-lang=en] .lang [data-se
   </div>
   <div class="stage">
     <div>
-      <h1><x-pt>Viver a Colômbia por dentro</x-pt><x-en lang="en">Living Colombia from the inside</x-en></h1>
-      <p class="context"><x-pt>Ruas, música e gente nova pelo Caribe. Role para mergulhar: quanto mais fundo, mais antiga a história.</x-pt><x-en lang="en">Streets, music and new people around the Caribbean. Scroll to dive: the deeper you go, the older the story.</x-en></p>
+      <h1 class="sr"><x-pt>Viver a Colômbia por dentro</x-pt><x-en lang="en">Living Colombia from the inside</x-en></h1>
       <div class="me-intro" id="autor" role="group" aria-label="Sobre mim">
-        <p><x-pt>Quero construir uma vida que busca evoluir sem esquecer de viver. <a href="sobre.html">Ler mais</a></x-pt><x-en lang="en">I want to build a life that keeps growing without forgetting to live. <a href="sobre.html">Read more</a></x-en> · <a href="https://www.instagram.com/balajhones/" rel="noopener">Instagram</a></p>
+        <p class="lead"><x-pt>Quero construir uma vida que busca evoluir sem esquecer de viver.</x-pt><x-en lang="en">I want to build a life that keeps growing without forgetting to live.</x-en></p>
+        <p><a href="sobre.html"><x-pt>Ler mais</x-pt><x-en lang="en">Read more</x-en></a> · <a href="https://www.instagram.com/balajhones/" rel="noopener">Instagram</a></p>
       </div>
       <div class="action">
         <a class="ts-button" href="#capitulos"><x-pt>Ler o capítulo mais recente</x-pt><x-en lang="en">Read the latest chapter</x-en> <span aria-hidden="true">↓</span></a>
@@ -293,7 +294,7 @@ html:not([data-lang=en]) .lang [data-set=pt] b,html[data-lang=en] .lang [data-se
 /* capítulo de noite: a água escurece e o toque acende o plâncton */
 .night{color:#fff;background:linear-gradient(180deg,rgba(5,20,34,0) 0,#051422 34vh,#051422 calc(100% - 34vh),rgba(5,20,34,0) 100%);padding-top:44vh;padding-bottom:44vh}
 /* emenda com a abertura: o primeiro capítulo começa na cor da água */
-.post:first-child{background:linear-gradient(180deg,#14546E 0,rgba(20,84,110,0) 46vh);padding-top:54vh}
+.post:first-child{background:linear-gradient(180deg,#14546E 0,rgba(20,84,110,0) 34vh);padding-top:40vh}
 .post.night:first-child{background:linear-gradient(180deg,#14546E 0,#051422 30vh,#051422 calc(100% - 34vh),rgba(5,20,34,0) 100%);padding-top:36vh}
 .night .depth{color:#7FF0DC}.night .depth small{color:#fff}
 .night .bubble{color:#fff}.night .pop{color:var(--navy)}
@@ -407,7 +408,7 @@ html:not([data-lang=en]) .lang [data-set=pt] b,html[data-lang=en] .lang [data-se
         <svg viewBox="0 0 1290 774" aria-hidden="true"><path d="M405 387C470 300 530 190 640 165S770 165 798 234C840 200 900 205 960 249"/></svg>
         <button class="stop left" style="left:31.4%;top:50%" data-read="1"><span>Cartagena</span></button>
         <button class="stop up" style="left:61.9%;top:30.2%" data-read="6"><span>Santa Marta</span></button>
-        <button class="stop down" style="left:74.4%;top:32.2%" data-read="7"><span>Palomino</span></button>
+        <button class="stop down" style="left:74.4%;top:32.2%" data-read="4"><span>Palomino</span></button>
       </div>
       <figcaption><x-pt>Toque numa parada para abrir o capítulo. O mapa é de Willem Blaeu, feito em Amsterdã no século XVII, e estava numa parede da viagem. Palomino não aparece nele: a posição é aproximada.</x-pt><x-en lang="en">Tap a stop to open its chapter. The map is by Willem Blaeu, made in Amsterdam in the 17th century, and it was hanging on a wall along the way. Palomino is not on it: its position is approximate.</x-en></figcaption>
     </figure>
