@@ -11,10 +11,10 @@ for c in json.load(open('capitulos.json', encoding='utf-8')):
     os.makedirs(f'c/{n}', exist_ok=True)
     open(f'c/{n}/index.html', 'w', encoding='utf-8').write(f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t} · Balajourney</title>
+<title>{t} · Balajhones</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{S}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Balajourney">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Balajhones">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
 <meta property="og:url" content="{S}c/{n}/"><meta property="og:image" content="{img}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
