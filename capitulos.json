@@ -163,7 +163,7 @@
     "pt": "31 de dezembro. Antes da festa, uma massagem de frente para o mar. As ondas fazem a música.",
     "en": "December 31. Before the party, a massage facing the sea. The waves provide the music.",
     "img": "balajourney/cap7/masaje.webp",
-    "alt": "Uma massagem nas costas num quiosque de madeira, com o mar verde e a praia ao fundo",
+    "alt": "O autor deitado numa maca recebe uma massagem nas costas, num quiosque de madeira de frente para o mar",
     "w": 720,
     "h": 1280,
     "video": "balajourney/cap7/masaje.mp4",
@@ -281,8 +281,8 @@
   "me": "Yo",
   "tag": "registro real",
   "tagEn": "real footage",
-  "hook": "Um sofá, uma piscina e um polvo na parede.",
-  "hookEn": "A sofa, a pool and an octopus on the wall.",
+  "hook": "Um quadro, um sofá e uma piscina ao sol.",
+  "hookEn": "A painting, a sofa and a pool in the sun.",
   "quizIntro": "Cinco situações de um dia sem pressa. Escolha o que dizer em espanhol.",
   "quizIntroEn": "Five moments from a slow day. Pick what to say in Spanish.",
   "lines": [
@@ -318,16 +318,6 @@
     "w": 1100,
     "h": 1467,
     "trio": true
-   },
-   {
-    "who": "Yo",
-    "es": "Y otro pulpo. El de Cartagena tenía los ojos rojos; este vive en una fachada.",
-    "pt": "E outro polvo. O de Cartagena tinha os olhos vermelhos; este mora numa fachada.",
-    "en": "And another octopus. The one in Cartagena had red eyes; this one lives on a façade.",
-    "img": "balajourney/cap6/pulpo.webp",
-    "alt": "Tentáculos de um polvo pintados na fachada verde-água do restaurante",
-    "w": 690,
-    "h": 915
    }
   ],
   "words": [
@@ -365,20 +355,6 @@
     "note": "Papagaio é loro.",
     "en": "macaw",
     "noteEn": "A parrot is a loro."
-   },
-   {
-    "t": "pulpo",
-    "pt": "polvo",
-    "note": "Falso amigo: polvo, em espanhol, é pó.",
-    "en": "octopus",
-    "noteEn": "Watch out: polvo in Spanish is dust."
-   },
-   {
-    "t": "una fachada",
-    "pt": "uma fachada",
-    "note": "Igual ao português, com som de ch de tchau.",
-    "en": "a façade",
-    "noteEn": "The ch sounds like the one in church."
    }
   ],
   "quiz": [
@@ -447,8 +423,8 @@
   "me": "Yo",
   "tag": "registro real",
   "tagEn": "real footage",
-  "hook": "Guarda-chuvas, arcos amarelos e charretes na praça: Cartagena de dia.",
-  "hookEn": "Umbrellas, yellow arches and carriages in the square: Cartagena by day.",
+  "hook": "Piscina de manhã, guarda-chuvas e arcos amarelos: Cartagena de dia.",
+  "hookEn": "A morning pool, umbrellas and yellow arches: Cartagena by day.",
   "quizIntro": "Cinco situações de um dia de passeio. Escolha o que dizer em espanhol.",
   "quizIntroEn": "Five moments from a day out. Pick what to say in Spanish.",
   "lines": [
@@ -497,17 +473,6 @@
     "w": 1100,
     "h": 1467,
     "trio": true
-   },
-   {
-    "who": "Yo",
-    "es": "En la Plaza de San Diego pasan los coches de caballos. La plaza parece una película.",
-    "pt": "Na Plaza de San Diego passam as charretes. A praça parece um filme.",
-    "en": "In Plaza de San Diego, horse-drawn carriages go by. The square looks like a film.",
-    "img": "balajourney/cap5/coches.webp",
-    "alt": "A câmera percorre a praça, com charretes paradas junto ao convento",
-    "w": 720,
-    "h": 1280,
-    "video": "balajourney/cap5/coches.mp4"
    }
   ],
   "words": [
@@ -552,13 +517,6 @@
     "note": "Na Colômbia, a mochila mais famosa é a wayuu, feita à mão.",
     "en": "woven shoulder bags",
     "noteEn": "In Colombia the most famous mochila is the handmade wayuu bag."
-   },
-   {
-    "t": "coches de caballos",
-    "pt": "charretes",
-    "note": "Na Colômbia, carro é carro. Coche lembra carruagem.",
-    "en": "horse-drawn carriages",
-    "noteEn": "In Colombia a car is a carro. Coche brings a carriage to mind."
    },
    {
     "t": "bien frío",

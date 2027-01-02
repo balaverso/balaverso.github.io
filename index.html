@@ -360,35 +360,42 @@ html:not([data-lang=en]) .lang [data-set=pt] b,html[data-lang=en] .lang [data-se
 <main class="posts" id="capitulos" aria-label="Capítulos"></main>
 
 <!-- 4. A história até aqui -->
-<!-- Restaurantes: um cartão por lugar. Para trocar uma foto por vídeo, copie o <video> do último cartão -->
+<!-- Restaurantes: um bloco por lugar. Para incluir mídia, acrescente <img> ou <video> dentro de .pics -->
 <style>
 .rest{padding:clamp(56px,9vw,120px) 0 clamp(24px,4vw,56px);color:var(--navy)}
 .rest h2{font-size:clamp(34px,5.2vw,72px);margin-bottom:clamp(24px,3.5vw,48px)}
-.rest ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.rest .pic img,.rest .pic video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px;background:var(--navy)}
-.rest h3{margin-top:16px;font-size:clamp(20px,1.7vw,24px)}
-.rest .where{font-size:15px;opacity:.8}
-.rest .say-es{margin-top:.7em;font-size:17px;line-height:1.4}
-.rest .tr{margin-top:.4em;font-size:15px;line-height:1.45;opacity:.8}
-@media (max-width:820px){.rest ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}.rest ul::-webkit-scrollbar{display:none}.rest li{flex:0 0 78%;scroll-snap-align:center}}
+.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(16px,4vw,56px);padding:clamp(24px,3.5vw,44px) 0;border-top:1.5px solid rgba(13,34,51,.25)}
+.place h3{font-size:clamp(24px,2.4vw,34px)}
+.place .where{font-size:15px;opacity:.8;margin-top:.2em}
+.place .say-es{margin-top:.8em;font-size:clamp(18px,1.5vw,20px);line-height:1.4}
+.place .tr{margin-top:.5em;font-size:15px;line-height:1.45;opacity:.8}
+.place .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.place .pics>*{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px;background:var(--navy)}
+@media (max-width:820px){.place{grid-template-columns:minmax(0,1fr)}.place .pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}.place .pics::-webkit-scrollbar{display:none}.place .pics>*{flex:0 0 72%;width:72%;scroll-snap-align:center}}
 </style>
 <section class="rest" id="restaurantes" data-depth="0.42" aria-labelledby="rest-t">
   <div class="wrap">
     <h2 id="rest-t"><x-pt>Restaurantes</x-pt><x-en lang="en">Restaurants</x-en></h2>
-    <ul>
-      <li><div class="pic"><img src="balajourney/rest/chucho.webp" width="1100" height="1467" loading="lazy" alt="Restaurante ao ar livre sob uma árvore enorme, com guarda-sóis verdes e fachada colorida"></div>
-        <h3 lang="es">Donde Chucho</h3><p class="where">Santa Marta</p>
-        <p class="say-es" lang="es">Al almuerzo, una mesa bajo un árbol enorme, en Donde Chucho.</p><p class="tr"><x-pt>No almoço, uma mesa debaixo de uma árvore enorme, no Donde Chucho.</x-pt><x-en lang="en">For lunch, a table under a huge tree, at Donde Chucho.</x-en></p></li>
-      <li><div class="pic"><video data-loop muted loop playsinline preload="none" poster="balajourney/rest/almuerzo.webp" src="balajourney/rest/almuerzo.mp4" width="720" height="1280" aria-label="O autor almoça numa mesa da Plaza de San Diego e faz sinal de positivo, com o antigo convento vermelho e branco atrás"></video></div>
-        <h3 lang="es">Juan del Mar</h3><p class="where">Plaza de San Diego, Cartagena</p>
-        <p class="say-es" lang="es">En la Plaza de San Diego encuentro una mesa a la sombra, frente al antiguo convento.</p><p class="tr"><x-pt>Na Plaza de San Diego encontro uma mesa à sombra, em frente ao antigo convento.</x-pt><x-en lang="en">In Plaza de San Diego I find a table in the shade, facing the old convent.</x-en></p></li>
-      <li><div class="pic"><img src="balajourney/rest/terraza.webp" width="1100" height="1467" loading="lazy" alt="O autor come um petisco no palito num terraço, com a bandeira de Cartagena atrás"></div>
-        <h3 lang="es">Buena Vida</h3><p class="where">Cartagena</p>
-        <p class="say-es" lang="es">Un bocado en la terraza, con la bandera de Cartagena detrás.</p><p class="tr"><x-pt>Um petisco no terraço, com a bandeira de Cartagena atrás.</x-pt><x-en lang="en">A bite on the terrace, with the flag of Cartagena behind me.</x-en></p></li>
-      <li><div class="pic"><video data-loop muted loop playsinline preload="none" poster="balajourney/rest/buzo.webp" src="balajourney/rest/buzo.mp4" width="720" height="1280" aria-label="Num restaurante, a câmera vai de uma estátua de mergulhador com escafandro até um polvo gigante de olhos vermelhos"></video></div>
-        <h3 lang="es">El buzo y el pulpo</h3><p class="where">Cartagena</p>
-        <p class="say-es" lang="es">Un buzo antiguo, un pulpo de ojos rojos y muchos mariscos.</p><p class="tr"><x-pt>Um mergulhador antigo, um polvo de olhos vermelhos e muitos frutos do mar. É o mais recomendado para isso em Cartagena.</x-pt><x-en lang="en">An old diver, a red-eyed octopus and plenty of seafood. The most recommended place for it in Cartagena.</x-en></p></li>
-    </ul>
+    <article class="place">
+      <div><h3 lang="es">Donde Chucho</h3><p class="where">Santa Marta</p>
+        <p class="say-es" lang="es">Al almuerzo, una mesa bajo un árbol enorme, en Donde Chucho. En la fachada vive un pulpo.</p><p class="tr"><x-pt>No almoço, uma mesa debaixo de uma árvore enorme, no Donde Chucho. Na fachada mora um polvo.</x-pt><x-en lang="en">For lunch, a table under a huge tree, at Donde Chucho. An octopus lives on the façade.</x-en></p></div>
+      <div class="pics" tabindex="0" role="group" aria-label="Fotos e vídeos: Donde Chucho"><img src="balajourney/rest/chucho.webp" width="1100" height="1467" loading="lazy" alt="Restaurante ao ar livre sob uma árvore enorme, com guarda-sóis verdes e fachada colorida"><img src="balajourney/rest/pulpo.webp" width="690" height="915" loading="lazy" alt="Tentáculos de um polvo pintados na fachada verde-água do restaurante"></div>
+    </article>
+    <article class="place">
+      <div><h3 lang="es">Juan del Mar</h3><p class="where">Plaza de San Diego, Cartagena</p>
+        <p class="say-es" lang="es">En la Plaza de San Diego encuentro una mesa a la sombra, frente al antiguo convento. Pasan los coches de caballos.</p><p class="tr"><x-pt>Na Plaza de San Diego encontro uma mesa à sombra, em frente ao antigo convento. Passam as charretes.</x-pt><x-en lang="en">In Plaza de San Diego I find a table in the shade, facing the old convent. Horse-drawn carriages go by.</x-en></p></div>
+      <div class="pics" tabindex="0" role="group" aria-label="Fotos e vídeos: Juan del Mar"><video data-loop muted loop playsinline preload="none" poster="balajourney/rest/almuerzo.webp" src="balajourney/rest/almuerzo.mp4" width="720" height="1280" aria-label="O autor almoça na Plaza de San Diego e faz sinal de positivo, com o antigo convento atrás"></video><img src="balajourney/rest/san-diego.webp" width="1100" height="1467" loading="lazy" alt="Fachada vermelha e branca do antigo convento de San Diego, vista de uma mesa na praça"><video data-loop muted loop playsinline preload="none" poster="balajourney/rest/coches.webp" src="balajourney/rest/coches.mp4" width="720" height="1280" aria-label="A câmera percorre a praça, com charretes paradas junto ao convento"></video></div>
+    </article>
+    <article class="place">
+      <div><h3 lang="es">Buena Vida</h3><p class="where">Cartagena</p>
+        <p class="say-es" lang="es">Un bocado en la terraza, con la bandera de Cartagena detrás.</p><p class="tr"><x-pt>Um petisco no terraço, com a bandeira de Cartagena atrás.</x-pt><x-en lang="en">A bite on the terrace, with the flag of Cartagena behind me.</x-en></p></div>
+      <div class="pics" tabindex="0" role="group" aria-label="Fotos e vídeos: Buena Vida"><img src="balajourney/rest/terraza.webp" width="1100" height="1467" loading="lazy" alt="O autor come um petisco no palito num terraço, com a bandeira de Cartagena atrás"><img src="balajourney/rest/terraza-2.webp" width="1100" height="1467" loading="lazy" alt="O autor sentado no terraço, com um drinque escuro na mesa e telhados de barro atrás"><img src="balajourney/rest/terraza-3.webp" width="1100" height="1467" loading="lazy" alt="O autor mostra o petisco no palito, com o drinque na mesa"></div>
+    </article>
+    <article class="place">
+      <div><h3 lang="es">El buzo y el pulpo</h3><p class="where">Cartagena</p>
+        <p class="say-es" lang="es">Un buzo antiguo, un pulpo de ojos rojos y muchos mariscos.</p><p class="tr"><x-pt>Um mergulhador antigo, um polvo de olhos vermelhos e muitos frutos do mar.</x-pt><x-en lang="en">An old diver, a red-eyed octopus and plenty of seafood.</x-en></p></div>
+      <div class="pics" tabindex="0" role="group" aria-label="Fotos e vídeos: El buzo y el pulpo"><video data-loop muted loop playsinline preload="none" poster="balajourney/rest/buzo.webp" src="balajourney/rest/buzo.mp4" width="720" height="1280" aria-label="Num restaurante, a câmera vai de uma estátua de mergulhador com escafandro até um polvo gigante de olhos vermelhos"></video></div>
+    </article>
   </div>
 </section>
 
