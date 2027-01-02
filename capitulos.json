@@ -1,54 +1,185 @@
 [
  {
-  "n": 6,
-  "title": "Fin de año",
+  "n": 7,
+  "title": "Feliz año",
   "place": "Palomino",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "me": "Yo",
   "tag": "registro real",
   "tagEn": "real footage",
-  "hook": "Mar, piscina e fogo: o último dia de 2026 em três tempos.",
-  "hookEn": "Sea, pool and fire: the last day of 2026 in three beats.",
-  "quizIntro": "Cinco situações de uma virada de ano. Escolha o que dizer em espanhol.",
-  "quizIntroEn": "Five moments from New Year's Eve. Pick what to say in Spanish.",
+  "hook": "Dois franceses, caipirinhas e fogo na madrugada: a virada.",
+  "hookEn": "Two French travelers, caipirinhas and fire before dawn: New Year.",
+  "quizIntro": "Quatro situações de uma virada de ano. Escolha o que dizer em espanhol.",
+  "quizIntroEn": "Four moments from New Year's Eve. Pick what to say in Spanish.",
   "lines": [
    {
     "who": "Yo",
-    "es": "El último día del año, un masaje frente al mar. Las olas ponen la música.",
-    "pt": "No último dia do ano, uma massagem de frente para o mar. As ondas fazem a música.",
-    "en": "On the last day of the year, a massage facing the sea. The waves provide the music.",
-    "img": "balajourney/cap6/masaje.webp",
-    "alt": "Uma massagem nas costas num quiosque de madeira, com o mar verde e a praia ao fundo",
-    "w": 720,
-    "h": 1280,
-    "video": "balajourney/cap6/masaje.mp4",
-    "trio": true,
-    "mute": true
+    "es": "Cae la noche del 31. Conozco a dos franceses y terminamos brindando con caipirinhas.",
+    "pt": "Cai a noite do dia 31. Conheço dois franceses e acabamos brindando com caipirinhas.",
+    "en": "Night falls on the 31st. I meet two French travelers and we end up toasting with caipirinhas.",
+    "tale": true
    },
    {
     "who": "Yo",
-    "es": "Por la tarde, la piscina está vacía. Techos de palma, flores y cero afán.",
-    "pt": "À tarde, a piscina está vazia. Telhados de palha, flores e zero pressa.",
-    "en": "In the afternoon, the pool is empty. Thatched roofs, flowers and no rush at all.",
-    "img": "balajourney/cap6/piscina.webp",
-    "alt": "Piscina vazia vista de baixo de um pergolado de madeira, com jardim e telhado de palha ao fundo",
-    "w": 720,
-    "h": 1280,
-    "video": "balajourney/cap6/piscina.mp4",
-    "trio": true,
-    "mute": true
+    "es": "Hablamos en español, cada uno con su acento. Más tarde nos vamos juntos a una fiesta en la playa.",
+    "pt": "Falamos em espanhol, cada um com o seu sotaque. Mais tarde vamos juntos a uma festa na praia.",
+    "en": "We speak Spanish, each with our own accent. Later we head to a beach party together.",
+    "tale": true
    },
    {
     "who": "Yo",
     "es": "De madrugada, un hombre escupe fuego entre tambores y humo de colores. ¡Feliz año!",
     "pt": "De madrugada, um homem cospe fogo entre tambores e fumaça colorida. Feliz ano!",
     "en": "In the early hours, a man breathes fire among drums and colored smoke. Happy New Year!",
-    "img": "balajourney/cap6/fuego.webp",
+    "img": "balajourney/cap7/fuego.webp",
     "alt": "À noite, um artista cospe uma labareda enorme diante do público, sob o letreiro do Praba Hostel",
     "w": 720,
     "h": 1280,
-    "video": "balajourney/cap6/fuego.mp4",
-    "trio": true
+    "video": "balajourney/cap7/fuego.mp4"
+   },
+   {
+    "who": "Yo",
+    "es": "Todavía me falta español, pero nos entendemos. Así empieza mi 2027.",
+    "pt": "Ainda me falta espanhol, mas a gente se entende. Assim começa o meu 2027.",
+    "en": "I still have Spanish to learn, but we understand each other. That is how my 2027 begins.",
+    "tale": true
+   }
+  ],
+  "words": [
+   {
+    "t": "Cae la noche",
+    "pt": "cai a noite",
+    "note": "Cair a noite, como em português.",
+    "en": "night falls",
+    "noteEn": "Same image as in English."
+   },
+   {
+    "t": "brindando",
+    "pt": "brindando",
+    "note": "Na hora do brinde se diz ¡salud!",
+    "en": "toasting",
+    "noteEn": "The toast itself is ¡salud!"
+   },
+   {
+    "t": "De madrugada",
+    "pt": "de madrugada",
+    "note": "Igual ao português. Madrugar é acordar bem cedo.",
+    "en": "in the early hours",
+    "noteEn": "Madrugar means to get up very early."
+   },
+   {
+    "t": "escupe fuego",
+    "pt": "cospe fogo",
+    "note": "Escupir é cuspir. O artista é um escupefuegos.",
+    "en": "breathes fire",
+    "noteEn": "Escupir is to spit. The performer is an escupefuegos."
+   },
+   {
+    "t": "humo",
+    "pt": "fumaça",
+    "note": "O h não se pronuncia: umo.",
+    "en": "smoke",
+    "noteEn": "The h is silent: umo."
+   },
+   {
+    "t": "¡Feliz año!",
+    "pt": "feliz ano novo!",
+    "note": "Na Colômbia se diz assim, curto, e vale por vários dias de janeiro.",
+    "en": "happy New Year!",
+    "noteEn": "In Colombia people keep it short, and say it well into January."
+   },
+   {
+    "t": "Todavía me falta",
+    "pt": "ainda me falta",
+    "note": "Todavía é ainda. Não é o nosso todavia.",
+    "en": "I still need",
+    "noteEn": "Todavía means still or yet."
+   }
+  ],
+  "quiz": [
+   {
+    "ask": "Você encontra um conhecido no dia 1º de janeiro.",
+    "askEn": "You run into someone you know on January 1.",
+    "ok": "¡Feliz año! ¿Cómo la pasaste?",
+    "no": [
+     "¡Feliz año! ¿Cómo lo pisaste?",
+     "¡Feliz ano! ¿Cómo te pasas?"
+    ],
+    "why": "Pasarla bien é divertir-se. E atenção ao ñ: ano, sem til, é outra coisa.",
+    "whyEn": "Pasarla bien is to have a good time. And mind the ñ: ano, without it, is something else."
+   },
+   {
+    "ask": "Você quer saber a que horas começa o show de fogo.",
+    "askEn": "You want to know when the fire show starts.",
+    "ok": "¿A qué hora empieza el show de fuego?",
+    "no": [
+     "¿Qué hora es el fuego de show?",
+     "¿A qué hora apaga el humo?"
+    ],
+    "why": "¿A qué hora empieza...? serve para aula, festa e filme.",
+    "whyEn": "¿A qué hora empieza...? works for classes, parties and films."
+   },
+   {
+    "ask": "Todo mundo levanta o copo.",
+    "askEn": "Everyone raises a glass.",
+    "ok": "¡Salud!",
+    "no": [
+     "¡Saludos cordiales!",
+     "¡Salida!"
+    ],
+    "why": "¡Salud! vale para o brinde e para o espirro.",
+    "whyEn": "¡Salud! works for a toast and for a sneeze."
+   },
+   {
+    "ask": "O grupo vai para a praia e você quer ir junto.",
+    "askEn": "The group is heading to the beach and you want to join.",
+    "ok": "¿Puedo ir con ustedes?",
+    "no": [
+     "¿Puedo ir sin ustedes?",
+     "¿Ustedes van conmigo mismo?"
+    ],
+    "why": "Ustedes é vocês, na Colômbia toda.",
+    "whyEn": "Ustedes is you, plural, all over Colombia."
+   }
+  ],
+  "night": true
+ },
+ {
+  "n": 6,
+  "title": "El último día",
+  "place": "Palomino",
+  "date": "2026-12-31",
+  "me": "Yo",
+  "tag": "registro real",
+  "tagEn": "real footage",
+  "hook": "31 de dezembro, de dia: descansar antes da festa.",
+  "hookEn": "December 31, by day: resting before the party.",
+  "quizIntro": "Quatro situações de um dia de descanso. Escolha o que dizer em espanhol.",
+  "quizIntroEn": "Four moments from a day of rest. Pick what to say in Spanish.",
+  "lines": [
+   {
+    "who": "Yo",
+    "es": "31 de diciembre. Antes de la fiesta, un masaje frente al mar. Las olas ponen la música.",
+    "pt": "31 de dezembro. Antes da festa, uma massagem de frente para o mar. As ondas fazem a música.",
+    "en": "December 31. Before the party, a massage facing the sea. The waves provide the music.",
+    "img": "balajourney/cap6/masaje.webp",
+    "alt": "Uma massagem nas costas num quiosque de madeira, com o mar verde e a praia ao fundo",
+    "w": 720,
+    "h": 1280,
+    "video": "balajourney/cap6/masaje.mp4",
+    "mute": true
+   },
+   {
+    "who": "Yo",
+    "es": "Por la tarde, la piscina está vacía. Techos de palma, flores y cero afán: guardo energía para la noche.",
+    "pt": "À tarde, a piscina está vazia. Telhados de palha, flores e zero pressa: guardo energia para a noite.",
+    "en": "In the afternoon, the pool is empty. Thatched roofs, flowers and no rush at all: I'm saving energy for the night.",
+    "img": "balajourney/cap6/piscina.webp",
+    "alt": "Piscina vazia vista de baixo de um pergolado de madeira, com jardim e telhado de palha ao fundo",
+    "w": 720,
+    "h": 1280,
+    "video": "balajourney/cap6/piscina.mp4",
+    "mute": true
    }
   ],
   "words": [
@@ -88,46 +219,14 @@
     "noteEn": "In Colombia, afán is hurry. Tengo afán: I'm in a hurry."
    },
    {
-    "t": "De madrugada",
-    "pt": "de madrugada",
-    "note": "Igual ao português. Madrugar é acordar bem cedo.",
-    "en": "in the early hours",
-    "noteEn": "Madrugar means to get up very early."
-   },
-   {
-    "t": "escupe fuego",
-    "pt": "cospe fogo",
-    "note": "Escupir é cuspir. O artista é um escupefuegos.",
-    "en": "breathes fire",
-    "noteEn": "Escupir is to spit. The performer is an escupefuegos."
-   },
-   {
-    "t": "humo",
-    "pt": "fumaça",
-    "note": "O h não se pronuncia: umo.",
-    "en": "smoke",
-    "noteEn": "The h is silent: umo."
-   },
-   {
-    "t": "¡Feliz año!",
-    "pt": "feliz ano novo!",
-    "note": "Na Colômbia se diz assim, curto, e vale por vários dias de janeiro.",
-    "en": "happy New Year!",
-    "noteEn": "In Colombia people keep it short, and say it well into January."
+    "t": "guardo energía",
+    "pt": "guardo energia",
+    "note": "Guardar é economizar e também pôr no lugar.",
+    "en": "I'm saving energy",
+    "noteEn": "Guardar is to save and also to put away."
    }
   ],
   "quiz": [
-   {
-    "ask": "Você encontra um conhecido no dia 1º de janeiro.",
-    "askEn": "You run into someone you know on January 1.",
-    "ok": "¡Feliz año! ¿Cómo la pasaste?",
-    "no": [
-     "¡Feliz año! ¿Cómo lo pisaste?",
-     "¡Feliz ano! ¿Cómo te pasas?"
-    ],
-    "why": "Pasarla bien é divertir-se. E atenção ao ñ: ano, sem til, é outra coisa.",
-    "whyEn": "Pasarla bien is to have a good time. And mind the ñ: ano, without it, is something else."
-   },
    {
     "ask": "Você quer saber quanto dura a massagem.",
     "askEn": "You want to know how long the massage is.",
@@ -162,15 +261,15 @@
     "whyEn": "Tener afán is to be in a hurry, very Colombian."
    },
    {
-    "ask": "Você quer saber a que horas começa o show de fogo.",
-    "askEn": "You want to know when the fire show starts.",
-    "ok": "¿A qué hora empieza el show de fuego?",
+    "ask": "Você vai entrar na piscina e precisa de uma toalha.",
+    "askEn": "You are about to get in the pool and need a towel.",
+    "ok": "¿Me regala una toalla, por favor?",
     "no": [
-     "¿Qué hora es el fuego de show?",
-     "¿A qué hora apaga el humo?"
+     "¿Me regala una talla, por favor?",
+     "¿Me toalla, por favor?"
     ],
-    "why": "¿A qué hora empieza...? serve para aula, festa e filme.",
-    "whyEn": "¿A qué hora empieza...? works for classes, parties and films."
+    "why": "Toalla é toalha. Talla é tamanho de roupa.",
+    "whyEn": "Toalla is a towel. Talla is a clothing size."
    }
   ]
  },
@@ -182,11 +281,22 @@
   "me": "Yo",
   "tag": "registro real",
   "tagEn": "real footage",
-  "hook": "Um sofá, uma piscina e um almoço debaixo de uma árvore enorme.",
-  "hookEn": "A sofa, a pool and lunch under a huge tree.",
+  "hook": "Um sofá, uma piscina e um polvo na parede.",
+  "hookEn": "A sofa, a pool and an octopus on the wall.",
   "quizIntro": "Cinco situações de um dia sem pressa. Escolha o que dizer em espanhol.",
   "quizIntroEn": "Five moments from a slow day. Pick what to say in Spanish.",
   "lines": [
+   {
+    "who": "Yo",
+    "es": "En la sala, un cuadro: un gaitero con sombrero vueltiao y una guacamaya.",
+    "pt": "Na sala, um quadro: um gaiteiro de sombrero vueltiao e uma arara.",
+    "en": "In the living room, a painting: a gaita player in a sombrero vueltiao and a macaw.",
+    "img": "balajourney/cap5/gaitero.webp",
+    "alt": "Sala com parede cor de mostarda e um quadro de um músico com chapéu típico e uma arara azul",
+    "w": 1100,
+    "h": 1467,
+    "trio": true
+   },
    {
     "who": "Yo",
     "es": "Santa Marta me recibe con un sofá, una pared de ladrillo y los pies en alto.",
@@ -194,17 +304,6 @@
     "en": "Santa Marta welcomes me with a sofa, a brick wall and my feet up.",
     "img": "balajourney/cap5/sala.webp",
     "alt": "Os pés do autor num sofá claro, diante de uma parede de tijolo com retratos antigos e um nicho azul",
-    "w": 1100,
-    "h": 1467,
-    "trio": true
-   },
-   {
-    "who": "Yo",
-    "es": "En el cuadro, un gaitero con sombrero vueltiao y una guacamaya.",
-    "pt": "No quadro, um gaiteiro de sombrero vueltiao e uma arara.",
-    "en": "In the painting, a gaita player in a sombrero vueltiao and a macaw.",
-    "img": "balajourney/cap5/gaitero.webp",
-    "alt": "Sala com parede cor de mostarda e um quadro de um músico com chapéu típico e uma arara azul",
     "w": 1100,
     "h": 1467,
     "trio": true
@@ -222,35 +321,13 @@
    },
    {
     "who": "Yo",
-    "es": "El plan del día: echar pereza con los pies en el agua.",
-    "pt": "O plano do dia: ficar de preguiça com os pés na água.",
-    "en": "The plan for the day: be lazy with my feet in the water.",
-    "img": "balajourney/cap5/agua.webp",
-    "alt": "O autor sentado na beira de uma piscina, com os pés na água e buganvílias atrás",
-    "w": 1080,
-    "h": 1916
-   },
-   {
-    "who": "Yo",
-    "es": "Al almuerzo, una mesa bajo un árbol enorme, en Donde Chucho.",
-    "pt": "No almoço, uma mesa debaixo de uma árvore enorme, no Donde Chucho.",
-    "en": "For lunch, a table under a huge tree, at Donde Chucho.",
-    "img": "balajourney/cap5/arbol.webp",
-    "alt": "Restaurante ao ar livre sob uma árvore enorme, com guarda-sóis verdes e fachada colorida",
-    "w": 1100,
-    "h": 1467,
-    "swap": true
-   },
-   {
-    "who": "Yo",
-    "es": "Y otro pulpo. El de Cartagena tenía los ojos rojos; este vive en la fachada.",
-    "pt": "E outro polvo. O de Cartagena tinha os olhos vermelhos; este mora na fachada.",
-    "en": "And another octopus. The one in Cartagena had red eyes; this one lives on the facade.",
+    "es": "Y otro pulpo. El de Cartagena tenía los ojos rojos; este vive en una fachada.",
+    "pt": "E outro polvo. O de Cartagena tinha os olhos vermelhos; este mora numa fachada.",
+    "en": "And another octopus. The one in Cartagena had red eyes; this one lives on a façade.",
     "img": "balajourney/cap5/pulpo.webp",
     "alt": "Tentáculos de um polvo pintados na fachada verde-água do restaurante",
     "w": 690,
-    "h": 915,
-    "swap": true
+    "h": 915
    }
   ],
   "words": [
@@ -290,25 +367,18 @@
     "noteEn": "A parrot is a loro."
    },
    {
-    "t": "echar pereza",
-    "pt": "ficar de preguiça",
-    "note": "Bem colombiano. Hoy voy a echar pereza: hoje não vou fazer nada.",
-    "en": "to laze around",
-    "noteEn": "Very Colombian. Hoy voy a echar pereza: today I am doing nothing."
-   },
-   {
-    "t": "Al almuerzo",
-    "pt": "no almoço",
-    "note": "Almorzar é almoçar. ¿Ya almorzaste?",
-    "en": "at lunch",
-    "noteEn": "Almorzar is to have lunch. ¿Ya almorzaste?"
-   },
-   {
     "t": "pulpo",
     "pt": "polvo",
     "note": "Falso amigo: polvo, em espanhol, é pó.",
     "en": "octopus",
     "noteEn": "Watch out: polvo in Spanish is dust."
+   },
+   {
+    "t": "una fachada",
+    "pt": "uma fachada",
+    "note": "Igual ao português, com som de ch de tchau.",
+    "en": "a façade",
+    "noteEn": "The ch sounds like the one in church."
    }
   ],
   "quiz": [
@@ -377,8 +447,8 @@
   "me": "Yo",
   "tag": "registro real",
   "tagEn": "real footage",
-  "hook": "Guarda-chuvas, arcos amarelos e uma mesa à sombra: Cartagena de dia.",
-  "hookEn": "Umbrellas, yellow arches and a table in the shade: Cartagena by day.",
+  "hook": "Guarda-chuvas, arcos amarelos e charretes na praça: Cartagena de dia.",
+  "hookEn": "Umbrellas, yellow arches and carriages in the square: Cartagena by day.",
   "quizIntro": "Cinco situações de um dia de passeio. Escolha o que dizer em espanhol.",
   "quizIntroEn": "Five moments from a day out. Pick what to say in Spanish.",
   "lines": [
@@ -392,7 +462,8 @@
     "w": 720,
     "h": 1280,
     "video": "balajourney/cap4/manana.mp4",
-    "mute": true
+    "mute": true,
+    "once": true
    },
    {
     "who": "Yo",
@@ -429,46 +500,14 @@
    },
    {
     "who": "Yo",
-    "es": "En la Plaza de San Diego encuentro una mesa a la sombra, frente al antiguo convento.",
-    "pt": "Na Plaza de San Diego encontro uma mesa à sombra, em frente ao antigo convento.",
-    "en": "In Plaza de San Diego I find a table in the shade, facing the old convent.",
-    "img": "balajourney/cap4/plaza.webp",
-    "alt": "Fachada vermelha e branca do antigo convento de San Diego, vista de uma mesa na praça",
-    "w": 1100,
-    "h": 1467
-   },
-   {
-    "who": "Yo",
-    "es": "Pasan los coches de caballos. Desde la mesa, la plaza parece una película.",
-    "pt": "Passam as charretes. Da mesa, a praça parece um filme.",
-    "en": "Horse-drawn carriages go by. From the table, the square looks like a film.",
+    "es": "En la Plaza de San Diego pasan los coches de caballos. La plaza parece una película.",
+    "pt": "Na Plaza de San Diego passam as charretes. A praça parece um filme.",
+    "en": "In Plaza de San Diego, horse-drawn carriages go by. The square looks like a film.",
     "img": "balajourney/cap4/coches.webp",
     "alt": "A câmera percorre a praça, com charretes paradas junto ao convento",
     "w": 720,
     "h": 1280,
     "video": "balajourney/cap4/coches.mp4"
-   },
-   {
-    "who": "Yo",
-    "es": "Y una terraza entre tejados de barro, con algo frío para aguantar el calor.",
-    "pt": "E um terraço entre telhados de barro, com algo gelado para aguentar o calor.",
-    "en": "And a terrace among clay roofs, with something cold to beat the heat.",
-    "img": "balajourney/cap4/terraza-vista.webp",
-    "alt": "O autor sorri num terraço, com telhados de barro, palmeiras e céu azul atrás",
-    "w": 1100,
-    "h": 1467,
-    "swap": true
-   },
-   {
-    "who": "Yo",
-    "es": "Detrás de mí, la bandera de Cartagena: roja, amarilla y verde, con una estrella blanca.",
-    "pt": "Atrás de mim, a bandeira de Cartagena: vermelha, amarela e verde, com uma estrela branca.",
-    "en": "Behind me, the flag of Cartagena: red, yellow and green, with a white star.",
-    "img": "balajourney/cap4/terraza.webp",
-    "alt": "O autor no terraço, com um drinque na mesa e a bandeira de Cartagena atrás",
-    "w": 1100,
-    "h": 1467,
-    "swap": true
    }
   ],
   "words": [
@@ -522,18 +561,18 @@
     "noteEn": "In Colombia a car is a carro. Coche brings a carriage to mind."
    },
    {
-    "t": "tejados de barro",
-    "pt": "telhados de barro",
-    "note": "Tejado é o telhado de telhas. Teto é techo.",
-    "en": "clay roofs",
-    "noteEn": "Tejado is a tiled roof. A ceiling is techo."
+    "t": "bien frío",
+    "pt": "bem gelado",
+    "note": "Bien reforça: bien frío, bien rico.",
+    "en": "ice-cold",
+    "noteEn": "Bien adds emphasis: bien frío, bien rico."
    },
    {
-    "t": "aguantar el calor",
-    "pt": "aguentar o calor",
-    "note": "Aguantar serve para calor, dor e gente.",
-    "en": "to put up with the heat",
-    "noteEn": "Aguantar works for heat, pain and people."
+    "t": "artesanías",
+    "pt": "artesanato",
+    "note": "Em espanhol, quase sempre no plural.",
+    "en": "crafts",
+    "noteEn": "Usually plural in Spanish."
    }
   ],
   "quiz": [
@@ -596,433 +635,6 @@
  },
  {
   "n": 3,
-  "title": "¿Tiene cambio?",
-  "place": "Caribe colombiano",
-  "me": "Tú",
-  "tag": "diálogos para praticar",
-  "hook": "Táxi, loja, reserva e restaurante: quatro conversas curtas para se virar em espanhol.",
-  "quizIntro": "Seis situações de um dia na rua. Escolha o que dizer em espanhol.",
-  "lines": [
-   {
-    "who": "Tú",
-    "es": "¿Cuánto le debo por la carrera?",
-    "pt": "Quanto lhe devo pela corrida?",
-    "head": "No táxi",
-    "en": "How much do I owe you for the ride?",
-    "headEn": "In the taxi"
-   },
-   {
-    "who": "Conductor",
-    "es": "Son cincuenta mil pesos.",
-    "pt": "São cinquenta mil pesos.",
-    "en": "Fifty thousand pesos."
-   },
-   {
-    "who": "Tú",
-    "es": "Perfecto. Tengo un billete de cien mil. ¿Tiene cambio?",
-    "pt": "Perfeito. Tenho uma nota de cem mil. Tem troco?",
-    "en": "Perfect. I have a hundred-thousand bill. Do you have change?"
-   },
-   {
-    "who": "Conductor",
-    "es": "Déjeme revisar.",
-    "pt": "Deixe-me ver.",
-    "en": "Let me check."
-   },
-   {
-    "who": "Tú",
-    "es": "¿Me puede devolver el cambio, por favor?",
-    "pt": "Pode me devolver o troco, por favor?",
-    "en": "Could you give me my change, please?"
-   },
-   {
-    "who": "Conductor",
-    "es": "Claro, aquí tiene.",
-    "pt": "Claro, aqui está.",
-    "en": "Of course, here you go."
-   },
-   {
-    "who": "Tú",
-    "es": "Muchas gracias. ¿Me puede repetir cuánto fue exactamente?",
-    "pt": "Muito obrigado. Pode me repetir quanto foi exatamente?",
-    "en": "Thank you very much. Could you repeat how much it was exactly?"
-   },
-   {
-    "who": "Conductor",
-    "es": "Cincuenta mil.",
-    "pt": "Cinquenta mil.",
-    "en": "Fifty thousand."
-   },
-   {
-    "who": "Tú",
-    "es": "¡Perfecto! Muchas gracias. ¡Que tenga un buen día!",
-    "pt": "Perfeito! Muito obrigado. Tenha um bom dia!",
-    "en": "Perfect! Thank you very much. Have a good day!"
-   },
-   {
-    "who": "Tú",
-    "es": "Hola, buenas tardes. Estoy buscando un cargador para mi celular Samsung.",
-    "pt": "Olá, boa tarde. Estou procurando um carregador para o meu celular Samsung.",
-    "head": "Na loja",
-    "en": "Hello, good afternoon. I'm looking for a charger for my Samsung phone.",
-    "headEn": "At the shop"
-   },
-   {
-    "who": "Vendedor",
-    "es": "¿Qué tipo de cargador necesita?",
-    "pt": "De que tipo de carregador precisa?",
-    "en": "What kind of charger do you need?"
-   },
-   {
-    "who": "Tú",
-    "es": "Uno de carga rápida, por favor. ¿Cuánto cuesta?",
-    "pt": "Um de carregamento rápido, por favor. Quanto custa?",
-    "en": "A fast charger, please. How much is it?"
-   },
-   {
-    "who": "Vendedor",
-    "es": "Cuesta cuarenta mil pesos.",
-    "pt": "Custa quarenta mil pesos.",
-    "en": "It's forty thousand pesos."
-   },
-   {
-    "who": "Tú",
-    "es": "¿Me puede confirmar que es compatible con mi celular?",
-    "pt": "Pode me confirmar que é compatível com o meu celular?",
-    "en": "Can you confirm it's compatible with my phone?"
-   },
-   {
-    "who": "Vendedor",
-    "es": "Sí, es compatible.",
-    "pt": "Sim, é compatível.",
-    "en": "Yes, it's compatible."
-   },
-   {
-    "who": "Tú",
-    "es": "Me gusta este. Lo quiero.",
-    "pt": "Gosto deste. Vou levar.",
-    "en": "I like this one. I'll take it."
-   },
-   {
-    "who": "Vendedor",
-    "es": "¿Cómo va a pagar?",
-    "pt": "Como vai pagar?",
-    "en": "How are you going to pay?"
-   },
-   {
-    "who": "Tú",
-    "es": "En efectivo. Tengo un billete de cien mil. ¿Tiene cambio?",
-    "pt": "Em dinheiro. Tenho uma nota de cem mil. Tem troco?",
-    "en": "In cash. I have a hundred-thousand bill. Do you have change?"
-   },
-   {
-    "who": "Vendedor",
-    "es": "Sí, claro.",
-    "pt": "Sim, claro.",
-    "en": "Yes, of course."
-   },
-   {
-    "who": "Tú",
-    "es": "Perfecto. ¿Me puede devolver sesenta mil de cambio, por favor?",
-    "pt": "Perfeito. Pode me devolver sessenta mil de troco, por favor?",
-    "en": "Perfect. Could you give me sixty thousand in change, please?"
-   },
-   {
-    "who": "Vendedor",
-    "es": "Claro.",
-    "pt": "Claro.",
-    "en": "Of course."
-   },
-   {
-    "who": "Tú",
-    "es": "Muchas gracias.",
-    "pt": "Muito obrigado.",
-    "en": "Thank you very much."
-   },
-   {
-    "who": "Tú",
-    "es": "Hola, buenas tardes. Quisiera hacer una reserva para mañana.",
-    "pt": "Olá, boa tarde. Gostaria de fazer uma reserva para amanhã.",
-    "head": "Na recepção",
-    "en": "Hello, good afternoon. I'd like to make a booking for tomorrow.",
-    "headEn": "At the front desk"
-   },
-   {
-    "who": "Recepción",
-    "es": "Claro, ¿para cuántas personas?",
-    "pt": "Claro, para quantas pessoas?",
-    "en": "Of course, for how many people?"
-   },
-   {
-    "who": "Tú",
-    "es": "Para una persona.",
-    "pt": "Para uma pessoa.",
-    "en": "For one person."
-   },
-   {
-    "who": "Recepción",
-    "es": "¿A qué hora?",
-    "pt": "A que horas?",
-    "en": "At what time?"
-   },
-   {
-    "who": "Tú",
-    "es": "Me gustaría reservar para las siete de la noche.",
-    "pt": "Gostaria de reservar para as sete da noite.",
-    "en": "I'd like to book for seven in the evening."
-   },
-   {
-    "who": "Recepción",
-    "es": "Sí, tenemos disponibilidad.",
-    "pt": "Sim, temos disponibilidade.",
-    "en": "Yes, we have availability."
-   },
-   {
-    "who": "Tú",
-    "es": "¡Qué bueno! ¿Cuánto cuesta?",
-    "pt": "Que bom! Quanto custa?",
-    "en": "Great! How much is it?"
-   },
-   {
-    "who": "Recepción",
-    "es": "Cuesta sesenta mil pesos.",
-    "pt": "Custa sessenta mil pesos.",
-    "en": "It's sixty thousand pesos."
-   },
-   {
-    "who": "Tú",
-    "es": "Perfecto. ¿Me puede confirmar la reserva, por favor?",
-    "pt": "Perfeito. Pode me confirmar a reserva, por favor?",
-    "en": "Perfect. Could you confirm the booking, please?"
-   },
-   {
-    "who": "Recepción",
-    "es": "Claro.",
-    "pt": "Claro.",
-    "en": "Of course."
-   },
-   {
-    "who": "Tú",
-    "es": "¿Tengo que pagar algo por adelantado?",
-    "pt": "Preciso pagar alguma coisa adiantado?",
-    "en": "Do I have to pay anything in advance?"
-   },
-   {
-    "who": "Recepción",
-    "es": "No, señor. Paga al llegar.",
-    "pt": "Não, senhor. Paga quando chegar.",
-    "en": "No, sir. You pay when you arrive."
-   },
-   {
-    "who": "Tú",
-    "es": "¡Excelente! Voy a estar pendiente. Muchas gracias.",
-    "pt": "Excelente! Vou ficar atento. Muito obrigado.",
-    "en": "Excellent! I'll keep an eye out. Thank you very much."
-   },
-   {
-    "who": "Tú",
-    "es": "Disculpe, una pregunta. Yo pedí un pescado.",
-    "pt": "Desculpe, uma pergunta. Eu pedi um peixe.",
-    "head": "À mesa",
-    "en": "Excuse me, a question. I ordered fish.",
-    "headEn": "At the table"
-   },
-   {
-    "who": "Mesero",
-    "es": "Sí, señor.",
-    "pt": "Sim, senhor.",
-    "en": "Yes, sir."
-   },
-   {
-    "who": "Tú",
-    "es": "Ya terminé la sopa, pero todavía falta el plato principal, ¿verdad?",
-    "pt": "Já terminei a sopa, mas ainda falta o prato principal, certo?",
-    "en": "I've finished the soup, but the main course is still missing, right?"
-   },
-   {
-    "who": "Mesero",
-    "es": "Sí, señor. Ya lo estamos preparando.",
-    "pt": "Sim, senhor. Já estamos preparando.",
-    "en": "Yes, sir. We're preparing it now."
-   },
-   {
-    "who": "Tú",
-    "es": "Ah, perfecto. Pensé que se habían olvidado de mi pedido. 😂",
-    "pt": "Ah, perfeito. Pensei que tinham esquecido do meu pedido. 😂",
-    "en": "Ah, perfect. I thought you had forgotten my order. 😂"
-   },
-   {
-    "who": "Mesero",
-    "es": "No se preocupe.",
-    "pt": "Não se preocupe.",
-    "en": "Don't worry."
-   },
-   {
-    "who": "Tú",
-    "es": "¿Me puede traer el pescado, por favor?",
-    "pt": "Pode me trazer o peixe, por favor?",
-    "en": "Could you bring me the fish, please?"
-   },
-   {
-    "who": "Mesero",
-    "es": "Claro que sí.",
-    "pt": "Claro que sim.",
-    "en": "Of course."
-   },
-   {
-    "who": "Tú",
-    "es": "Muchas gracias. ¡Qué rica está la comida! ¿Me puede traer la cuenta cuando pueda?",
-    "pt": "Muito obrigado. Que comida gostosa! Pode me trazer a conta quando puder?",
-    "en": "Thank you very much. The food is delicious! Could you bring me the bill when you can?"
-   }
-  ],
-  "words": [
-   {
-    "t": "la carrera",
-    "pt": "a corrida",
-    "note": "A corrida de táxi. Também é corrida de rua e curso universitário.",
-    "en": "the ride, the fare",
-    "noteEn": "A taxi ride. It is also a race and a university degree."
-   },
-   {
-    "t": "¿Tiene cambio?",
-    "pt": "tem troco?",
-    "note": "O troco que volta também se chama las vueltas ou la devuelta.",
-    "en": "do you have change?",
-    "noteEn": "The change you get back is also called las vueltas or la devuelta."
-   },
-   {
-    "t": "Déjeme revisar",
-    "pt": "deixe-me ver",
-    "note": "Revisar é conferir. Tratamento de usted.",
-    "en": "let me check",
-    "noteEn": "Revisar is to check. The usted form."
-   },
-   {
-    "t": "cargador",
-    "pt": "carregador",
-    "note": "Carga rápida é o carregamento rápido.",
-    "en": "charger",
-    "noteEn": "Carga rápida is fast charging."
-   },
-   {
-    "t": "En efectivo",
-    "pt": "em dinheiro vivo",
-    "note": "O contrário de con tarjeta.",
-    "en": "in cash",
-    "noteEn": "The opposite of con tarjeta."
-   },
-   {
-    "t": "por adelantado",
-    "pt": "adiantado",
-    "note": "Vale perguntar antes de reservar qualquer coisa.",
-    "en": "in advance",
-    "noteEn": "Worth asking before you book anything."
-   },
-   {
-    "t": "Voy a estar pendiente",
-    "pt": "vou ficar atento",
-    "note": "Estar pendiente é ficar de olho, não ficar devendo.",
-    "en": "I'll keep an eye out",
-    "noteEn": "Estar pendiente is to stay alert, not to be pending."
-   },
-   {
-    "t": "todavía",
-    "pt": "ainda",
-    "note": "Não é o nosso todavia. Para porém, use pero ou sin embargo.",
-    "en": "still",
-    "noteEn": "Todavía with a negative verb means not yet: todavía no."
-   },
-   {
-    "t": "Pensé que se habían olvidado",
-    "pt": "pensei que tinham esquecido",
-    "note": "Dito com um sorriso, cobra sem brigar.",
-    "en": "I thought you had forgotten",
-    "noteEn": "Said with a smile, it nudges without a fight."
-   },
-   {
-    "t": "cuando pueda",
-    "pt": "quando puder",
-    "note": "Deixa o pedido mais gentil.",
-    "en": "when you can",
-    "noteEn": "It makes the request gentler."
-   }
-  ],
-  "quiz": [
-   {
-    "ask": "O taxista diz: cincuenta mil. Você só tem uma nota de cem mil.",
-    "ok": "Tengo un billete de cien mil. ¿Tiene cambio?",
-    "no": [
-     "Tengo que irme. ¿Tiene cambio?",
-     "Quisiera hacer una reserva."
-    ],
-    "why": "Avise o valor da nota antes de entregar. Evita confusão com o troco.",
-    "askEn": "The driver says: cincuenta mil. You only have a hundred-thousand bill.",
-    "whyEn": "Say how big the bill is before you hand it over. It avoids confusion with the change."
-   },
-   {
-    "ask": "Você quer ter certeza de que o carregador serve.",
-    "ok": "¿Me puede confirmar que es compatible?",
-    "no": [
-     "¿Me puede traer la cuenta?",
-     "¿Me puede repetir la sopa?"
-    ],
-    "why": "¿Me puede...? serve para quase tudo: confirmar, repetir, devolver, traer.",
-    "askEn": "You want to be sure the charger fits your phone.",
-    "whyEn": "¿Me puede...? works for almost anything: confirmar, repetir, devolver, traer."
-   },
-   {
-    "ask": "Você quer saber se paga antes.",
-    "ok": "¿Tengo que pagar algo por adelantado?",
-    "no": [
-     "¿Tengo que pagar la comida rica?",
-     "¿Cuánto tengo que esperar?"
-    ],
-    "why": "Por adelantado é adiantado.",
-    "askEn": "You want to know if you pay first.",
-    "whyEn": "Por adelantado is in advance."
-   },
-   {
-    "ask": "A sopa acabou e o peixe não veio.",
-    "ok": "Ya terminé la sopa, pero todavía falta el plato principal.",
-    "no": [
-     "Todavía terminé la sopa, pero ya falta.",
-     "No quiero la sopa ni la cuenta."
-    ],
-    "why": "Ya é já. Todavía é ainda.",
-    "askEn": "The soup is gone and the fish hasn't come.",
-    "whyEn": "Ya is already. Todavía is still."
-   },
-   {
-    "ask": "Alguém diz: no sé hablar español. Você também não.",
-    "ok": "Yo tampoco.",
-    "no": [
-     "Yo también.",
-     "Además."
-    ],
-    "why": "Tampoco é o também não.",
-    "askEn": "Someone says: no sé hablar español. Neither do you.",
-    "whyEn": "Tampoco is neither."
-   },
-   {
-    "ask": "Você precisa passar entre duas pessoas.",
-    "ok": "Permiso.",
-    "no": [
-     "Lo siento mucho.",
-     "De todas formas."
-    ],
-    "why": "Lo siento é para lamentar. Para passar, permiso.",
-    "askEn": "You need to get past two people.",
-    "whyEn": "Lo siento is for regret. To get past, permiso."
-   }
-  ],
-  "tagEn": "dialogues for practice",
-  "hookEn": "Taxi, shop, booking and restaurant: four short conversations to get by in Spanish.",
-  "quizIntroEn": "Six moments from a day out. Pick what to say in Spanish.",
-  "placeEn": "Colombian Caribbean"
- },
- {
-  "n": 2,
   "title": "Hay ambiente",
   "place": "Cartagena",
   "date": "2026-12-26",
@@ -1230,6 +842,309 @@
   "quizIntroEn": "Six moments from a night out. Pick what to say in Spanish."
  },
  {
+  "n": 2,
+  "title": "¿Tiene cambio?",
+  "place": "Cartagena",
+  "me": "Tú",
+  "tag": "aconteceu; falas recriadas",
+  "hook": "Com o táxi pago, faltavam o check-in, o café da manhã e um carregador.",
+  "quizIntro": "Seis situações da chegada ao hotel. Escolha o que dizer em espanhol.",
+  "lines": [
+   {
+    "who": "Tú",
+    "es": "Listo, ya le pagué al taxista. Fueron treinta mil pesos. Se los devuelvo hoy mismo.",
+    "pt": "Pronto, já paguei o taxista. Foram trinta mil pesos. Devolvo ainda hoje.",
+    "en": "Done, I paid the driver. It was thirty thousand pesos. I'll pay you back today.",
+    "head": "De volta à recepção",
+    "headEn": "Back at the front desk"
+   },
+   {
+    "who": "Recepcionista",
+    "es": "Tranquilo, no hay afán.",
+    "pt": "Tranquilo, não tem pressa.",
+    "en": "No worries, there's no rush."
+   },
+   {
+    "who": "Tú",
+    "es": "Gracias. Tengo una reserva en Booking, a nombre de Henrique.",
+    "pt": "Obrigado. Tenho uma reserva no Booking, em nome de Henrique.",
+    "en": "Thank you. I have a Booking reservation under the name Henrique."
+   },
+   {
+    "who": "Recepcionista",
+    "es": "Déjeme revisar. Sí, aquí está.",
+    "pt": "Deixe-me ver. Sim, aqui está.",
+    "en": "Let me check. Yes, here it is."
+   },
+   {
+    "who": "Tú",
+    "es": "¿Hasta qué hora es el desayuno?",
+    "pt": "Até que horas é o café da manhã?",
+    "en": "What time does breakfast end?"
+   },
+   {
+    "who": "Recepcionista",
+    "es": "Hasta las diez.",
+    "pt": "Até as dez.",
+    "en": "At ten."
+   },
+   {
+    "who": "Tú",
+    "es": "Perfecto. Otra cosa: ¿me puede indicar dónde venden un cargador de celular?",
+    "pt": "Perfeito. Outra coisa: pode me indicar onde vendem um carregador de celular?",
+    "en": "Perfect. One more thing: can you tell me where they sell phone chargers?"
+   },
+   {
+    "who": "Recepcionista",
+    "es": "Claro. Al salir, voltee a la derecha y después a la izquierda. Más adelante va a ver una tienda de electrónicos.",
+    "pt": "Claro. Ao sair, vire à direita e depois à esquerda. Mais à frente vai ver uma loja de eletrônicos.",
+    "en": "Sure. When you go out, turn right and then left. Further ahead you'll see an electronics shop."
+   },
+   {
+    "who": "Tú",
+    "es": "A ver si entendí: derecha, izquierda y más adelante.",
+    "pt": "Deixa eu ver se entendi: direita, esquerda e mais à frente.",
+    "en": "Let me see if I got it: right, left and further ahead."
+   },
+   {
+    "who": "Recepcionista",
+    "es": "Exacto. No se pierde.",
+    "pt": "Exato. Não tem como se perder.",
+    "en": "Exactly. You can't miss it."
+   },
+   {
+    "who": "Tú",
+    "es": "¡Mil gracias!",
+    "pt": "Muitíssimo obrigado!",
+    "en": "Thanks a million!"
+   },
+   {
+    "who": "Tú",
+    "es": "Hola, buenas tardes. Estoy buscando un cargador para mi celular Samsung.",
+    "pt": "Olá, boa tarde. Estou procurando um carregador para o meu celular Samsung.",
+    "head": "Na loja",
+    "en": "Hello, good afternoon. I'm looking for a charger for my Samsung phone.",
+    "headEn": "At the shop"
+   },
+   {
+    "who": "Vendedor",
+    "es": "¿Qué tipo de cargador necesita?",
+    "pt": "De que tipo de carregador precisa?",
+    "en": "What kind of charger do you need?"
+   },
+   {
+    "who": "Tú",
+    "es": "Uno de carga rápida, por favor. ¿Cuánto cuesta?",
+    "pt": "Um de carregamento rápido, por favor. Quanto custa?",
+    "en": "A fast charger, please. How much is it?"
+   },
+   {
+    "who": "Vendedor",
+    "es": "Cuesta cuarenta mil pesos.",
+    "pt": "Custa quarenta mil pesos.",
+    "en": "It's forty thousand pesos."
+   },
+   {
+    "who": "Tú",
+    "es": "¿Me puede confirmar que es compatible con mi celular?",
+    "pt": "Pode me confirmar que é compatível com o meu celular?",
+    "en": "Can you confirm it's compatible with my phone?"
+   },
+   {
+    "who": "Vendedor",
+    "es": "Sí, es compatible.",
+    "pt": "Sim, é compatível.",
+    "en": "Yes, it's compatible."
+   },
+   {
+    "who": "Tú",
+    "es": "Me gusta este. Lo quiero.",
+    "pt": "Gosto deste. Vou levar.",
+    "en": "I like this one. I'll take it."
+   },
+   {
+    "who": "Vendedor",
+    "es": "¿Cómo va a pagar?",
+    "pt": "Como vai pagar?",
+    "en": "How are you going to pay?"
+   },
+   {
+    "who": "Tú",
+    "es": "En efectivo. Tengo un billete de cien mil. ¿Tiene cambio?",
+    "pt": "Em dinheiro. Tenho uma nota de cem mil. Tem troco?",
+    "en": "In cash. I have a hundred-thousand bill. Do you have change?"
+   },
+   {
+    "who": "Vendedor",
+    "es": "Sí, claro.",
+    "pt": "Sim, claro.",
+    "en": "Yes, of course."
+   },
+   {
+    "who": "Tú",
+    "es": "Perfecto. ¿Me puede devolver sesenta mil de cambio, por favor?",
+    "pt": "Perfeito. Pode me devolver sessenta mil de troco, por favor?",
+    "en": "Perfect. Could you give me sixty thousand in change, please?"
+   },
+   {
+    "who": "Vendedor",
+    "es": "Claro.",
+    "pt": "Claro.",
+    "en": "Of course."
+   },
+   {
+    "who": "Tú",
+    "es": "Muchas gracias.",
+    "pt": "Muito obrigado.",
+    "en": "Thank you very much."
+   }
+  ],
+  "words": [
+   {
+    "t": "no hay afán",
+    "pt": "não tem pressa",
+    "note": "Afán, na Colômbia, é pressa.",
+    "en": "there's no rush",
+    "noteEn": "In Colombia, afán is hurry."
+   },
+   {
+    "t": "a nombre de",
+    "pt": "em nome de",
+    "note": "Use para reservas, pedidos e mesas.",
+    "en": "under the name",
+    "noteEn": "Use it for bookings, orders and tables."
+   },
+   {
+    "t": "el desayuno",
+    "pt": "o café da manhã",
+    "note": "Almuerzo é o almoço; cena, o jantar.",
+    "en": "breakfast",
+    "noteEn": "Almuerzo is lunch; cena is dinner."
+   },
+   {
+    "t": "¿me puede indicar",
+    "pt": "pode me indicar",
+    "note": "Mais gentil do que ir direto ao ¿dónde está?",
+    "en": "can you tell me",
+    "noteEn": "Gentler than going straight to ¿dónde está?"
+   },
+   {
+    "t": "voltee",
+    "pt": "vire",
+    "note": "Muito usado na Colômbia. Em outros países, gire ou doble.",
+    "en": "turn",
+    "noteEn": "Very common in Colombia. Elsewhere, gire or doble."
+   },
+   {
+    "t": "Más adelante",
+    "pt": "mais à frente",
+    "note": "Serve para distância e para tempo.",
+    "en": "further ahead",
+    "noteEn": "It works for distance and for time."
+   },
+   {
+    "t": "¿Tiene cambio?",
+    "pt": "tem troco?",
+    "note": "O troco que volta também se chama las vueltas ou la devuelta.",
+    "en": "do you have change?",
+    "noteEn": "The change you get back is also called las vueltas or la devuelta."
+   },
+   {
+    "t": "Déjeme revisar",
+    "pt": "deixe-me ver",
+    "note": "Revisar é conferir. Tratamento de usted.",
+    "en": "let me check",
+    "noteEn": "Revisar is to check. The usted form."
+   },
+   {
+    "t": "cargador",
+    "pt": "carregador",
+    "note": "Carga rápida é o carregamento rápido.",
+    "en": "charger",
+    "noteEn": "Carga rápida is fast charging."
+   },
+   {
+    "t": "En efectivo",
+    "pt": "em dinheiro vivo",
+    "note": "O contrário de con tarjeta.",
+    "en": "in cash",
+    "noteEn": "The opposite of con tarjeta."
+   }
+  ],
+  "quiz": [
+   {
+    "ask": "Você chega à recepção com uma reserva feita.",
+    "askEn": "You reach the front desk with a booking.",
+    "ok": "Tengo una reserva a nombre de Henrique.",
+    "no": [
+     "Tengo una reservación de mi nombre Henrique es.",
+     "Quiero un nombre para la reserva."
+    ],
+    "why": "A nombre de é a fórmula para reservas.",
+    "whyEn": "A nombre de is the set phrase for bookings."
+   },
+   {
+    "ask": "Você quer dormir mais, mas sem perder o café da manhã.",
+    "askEn": "You want to sleep in without missing breakfast.",
+    "ok": "¿Hasta qué hora es el desayuno?",
+    "no": [
+     "¿Qué hora es el desayuno hasta?",
+     "¿Cuántas horas dura la cena?"
+    ],
+    "why": "¿Hasta qué hora...? pergunta o limite.",
+    "whyEn": "¿Hasta qué hora...? asks for the cutoff."
+   },
+   {
+    "ask": "Você precisa de um carregador e não conhece o bairro.",
+    "askEn": "You need a charger and don't know the area.",
+    "ok": "¿Me puede indicar dónde venden cargadores?",
+    "no": [
+     "¿Me puede vender dónde indican cargadores?",
+     "¿Dónde me venden a mí?"
+    ],
+    "why": "Venden, sem sujeito, é como o nosso vendem.",
+    "whyEn": "Venden with no subject means they sell."
+   },
+   {
+    "ask": "Ela explicou o caminho e você quer confirmar.",
+    "askEn": "She gave you directions and you want to confirm.",
+    "ok": "A ver si entendí: derecha, izquierda y más adelante.",
+    "no": [
+     "No entendí, gracias, adiós.",
+     "Derecho, izquierdo y antes."
+    ],
+    "why": "Derecha é direita. Derecho é reto, em frente.",
+    "whyEn": "Derecha is right. Derecho is straight ahead."
+   },
+   {
+    "ask": "Você quer ter certeza de que o carregador serve.",
+    "ok": "¿Me puede confirmar que es compatible?",
+    "no": [
+     "¿Me puede traer la cuenta?",
+     "¿Me puede repetir la sopa?"
+    ],
+    "why": "¿Me puede...? serve para quase tudo: confirmar, repetir, devolver, traer.",
+    "askEn": "You want to be sure the charger fits your phone.",
+    "whyEn": "¿Me puede...? works for almost anything: confirmar, repetir, devolver, traer."
+   },
+   {
+    "ask": "O vendedor diz: cuarenta mil. Você só tem uma nota de cem mil.",
+    "ok": "Tengo un billete de cien mil. ¿Tiene cambio?",
+    "no": [
+     "Tengo que irme. ¿Tiene cambio?",
+     "Quisiera hacer una reserva."
+    ],
+    "why": "Avise o valor da nota antes de entregar. Evita confusão com o troco.",
+    "askEn": "The seller says: cuarenta mil. All you have is a 100,000 note.",
+    "whyEn": "Say how big the bill is before you hand it over. It avoids confusion with the change."
+   }
+  ],
+  "tagEn": "it happened; lines recreated",
+  "hookEn": "With the taxi paid, what was left was check-in, breakfast and a charger.",
+  "quizIntroEn": "Six moments from arriving at the hotel. Pick what to say in Spanish.",
+  "date": "2026-12-24"
+ },
+ {
   "n": 1,
   "title": "Solo efectivo",
   "place": "Cartagena",
@@ -1247,39 +1162,27 @@
    },
    {
     "who": "Taxista",
-    "es": "Claro, súbase. ¿Primera vez en Cartagena?",
-    "pt": "Claro, pode entrar. Primeira vez em Cartagena?",
-    "en": "Sure, get in. First time in Cartagena?"
+    "es": "Claro, súbase.",
+    "pt": "Claro, pode entrar.",
+    "en": "Sure, hop in."
    },
    {
     "who": "Tú",
-    "es": "Sí, primera vez. Y casi no llego: hace dos días no me dejaron subir al avión.",
-    "pt": "Sim, primeira vez. E quase não chego: há dois dias não me deixaram embarcar.",
-    "en": "Yes, first time. And I almost didn't make it: two days ago they wouldn't let me board."
+    "es": "¡Gracias! Es aquí. ¿Cuánto le debo?",
+    "pt": "Obrigado! É aqui. Quanto lhe devo?",
+    "en": "Thanks! It's here. How much do I owe you?"
    },
    {
     "who": "Taxista",
-    "es": "¿Cómo así?",
-    "pt": "Como assim?",
-    "en": "How come?"
+    "es": "Treinta mil pesos.",
+    "pt": "Trinta mil pesos.",
+    "en": "Thirty thousand pesos."
    },
    {
     "who": "Tú",
-    "es": "Llevé la licencia de conducir como documento, y no servía. Me tocó cambiar el vuelo.",
-    "pt": "Levei a carteira de motorista como documento, e não servia. Tive que remarcar o voo.",
-    "en": "I brought my driver's license as ID, and it wasn't valid. I had to change my flight."
-   },
-   {
-    "who": "Taxista",
-    "es": "Uy, qué vaina. Pero ya llegó, eso es lo importante. Mire, este es su hotel.",
-    "pt": "Poxa, que coisa. Mas já chegou, isso é o que importa. Olha, este é o seu hotel.",
-    "en": "Oh, what a hassle. But you're here now, that's what matters. Look, this is your hotel."
-   },
-   {
-    "who": "Tú",
-    "es": "¡Gracias! ¿Puedo pagar con tarjeta?",
-    "pt": "Obrigado! Posso pagar com cartão?",
-    "en": "Thank you! Can I pay by card?"
+    "es": "¿Puedo pagar con tarjeta?",
+    "pt": "Posso pagar com cartão?",
+    "en": "Can I pay by card?"
    },
    {
     "who": "Taxista",
@@ -1345,32 +1248,11 @@
     "noteEn": "The usted form, common between driver and passenger."
    },
    {
-    "t": "casi no llego",
-    "pt": "quase não cheguei",
-    "note": "Casi com o verbo no presente conta um quase do passado.",
-    "en": "I almost didn't make it",
-    "noteEn": "Casi plus a present-tense verb tells a near miss in the past."
-   },
-   {
-    "t": "¿Cómo así?",
-    "pt": "como assim?",
-    "note": "Muito colombiano. Pede que a pessoa conte mais.",
-    "en": "how come?",
-    "noteEn": "Very Colombian. It asks the person to tell you more."
-   },
-   {
-    "t": "Me tocó",
-    "pt": "tive que, não teve jeito",
-    "note": "Me tocó + verbo: algo que você não escolheu.",
-    "en": "I had to, there was no choice",
-    "noteEn": "Me tocó + verb: something you didn't choose."
-   },
-   {
-    "t": "qué vaina",
-    "pt": "que coisa, que chato",
-    "note": "Informal. Vaina serve para quase tudo na Colômbia.",
-    "en": "what a hassle",
-    "noteEn": "Informal. In Colombia, vaina can mean almost anything."
+    "t": "¿Cuánto le debo?",
+    "pt": "quanto lhe devo?",
+    "note": "Serve no táxi, no bar e na loja.",
+    "en": "how much do I owe you?",
+    "noteEn": "It works in a taxi, a bar or a shop."
    },
    {
     "t": "Solo efectivo",
